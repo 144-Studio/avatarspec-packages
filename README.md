@@ -8,6 +8,7 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
   - every CC0 DiceBear face style, given the eight core states, three moods and two events, as `dicebear-definition/3` generator packages (`<style>-states/`);
   - `minimal-l0/`, the smallest complete package;
   - `toon-adventurer/`, an embodied 2D (L2) sprite;
+  - `blockbuddies/`, three published Block Buddies as instance packages, one folder each;
   - `polybot-l3/`, a rigged 3D (L3) robot. It has no `checks.json`; the specification's conformance run checks it.
 - [`PACKAGES.md`](PACKAGES.md): what each package is, what the builds check, and how to rebuild them.
 - [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.

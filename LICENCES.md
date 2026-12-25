@@ -45,3 +45,4 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | [`minimal-l0/`](minimal-l0/) | 144 Studio, drawn by hand in [`tools/convert/inputs/minimal-l0/make.mjs`](tools/convert/inputs/minimal-l0/make.mjs) | `CC0 1.0` |
 | [`polybot-l3/`](polybot-l3/) | Polybot; provenance in [`polybot-l3/LICENCES.md`](polybot-l3/LICENCES.md) | `CC0 1.0` |
 | [`toon-adventurer/`](toon-adventurer/) | Toon Adventurer; provenance in [`toon-adventurer/LICENCES.md`](toon-adventurer/LICENCES.md) | `CC0 1.0` |
+| [`blockbuddies/`](blockbuddies/) | Gritty Sphinx, Heavy Kakapo, Trench Trawler; provenance in [`tools/convert/inputs/blockbuddies/LICENCES.md`](tools/convert/inputs/blockbuddies/LICENCES.md) | `CC0 1.0` |
