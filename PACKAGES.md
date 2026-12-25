@@ -1,6 +1,6 @@
 # Sample packages
 
-Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), and an L2 sprite built by [`tools/sprite/`](tools/sprite/). Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
+Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), and an L3 robot whose clips and images come from [`tools/vrm/`](tools/vrm/). Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
 
 | Package | Kind | Levels | Sizes | What it shows |
 |---|---|---|---|---|
@@ -31,8 +31,9 @@ Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a
 | [`marbles-states/`](marbles-states/) | generator, `dicebear-definition/3` | L0, L1 | every size | DiceBear's Marbles style. L0 stills ship as SVG and 64 px PNG: the SVG is the vector, and 512 px PNGs of its gradients would exceed the L0 budget. |
 | [`minimal-l0/`](minimal-l0/) | instance | L0 | every size | The smallest complete package: a hand-drawn disc face |
 | [`toon-adventurer/`](toon-adventurer/) | instance | L0, L1, L2 | 48 px and up (`display.minPx`) | An embodied 2D sprite: Kenney's Toon Characters adventurer with a TexturePacker atlas, walking, the eight core states as body clips, and a greet |
+| [`polybot-l3/`](polybot-l3/) | instance | L0, L1, L3 | 64 px and up (`display.minPx`) | A rigged 3D robot (VRM 0.x), with stills and loops rendered from the model |
 
-Each package folder holds an `avatar.json` and a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
+Each package folder holds an `avatar.json` and, except `polybot-l3/`, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
 
 ## The generator packages
 
@@ -61,6 +62,8 @@ The other styles follow the same pattern; the table above says which read at eve
 ## The L2 sprite package
 
 `toon-adventurer/` is the L2 (embodied 2D) sample: one sprite atlas, a `body` block (SPEC.md §7.6) and, under it, the L0 stills and L1 loops lower hosts need, all cut from the same frames. It is built by [`tools/sprite/build.mjs`](tools/sprite/build.mjs), not the converter. Its own [README](toon-adventurer/README.md) maps each clip to its frames, and its `checks.json` lists its checks.
+
+`polybot-l3/` is the L3 (rigged 3D) sample: one VRM 0.x model, its clips as VRM Animation files, and the L0 stills and L1 loops lower hosts need, drawn from the same model and clips. Its [README](polybot-l3/README.md) covers the format, the budget and the design choices.
 
 ## What the converter checks
 
@@ -94,6 +97,8 @@ node convert.mjs --all --seeds 100   # a quicker run of rules a and b
 `--deps <dir>` points the converter at a different folder whose `node_modules` holds the same dependencies. The converter validates each manifest against the specification's schema, which it reads from the Avatar Spec checkout this repository is mounted in (the folder above it); run standalone, pass `--spec <dir>` or set `AVATARSPEC_SPEC` to a checkout of the specification. Builds are deterministic: the same inputs give byte-identical packages.
 
 The sprite package rebuilds with `node tools/sprite/build.mjs --src <the pack's Tilesheet folder>`, using the same dependencies and the same `--spec`; see its [README](toon-adventurer/README.md).
+
+The 3D package rebuilds from a checkout of the specification with this repository at `packages/`, because its clip data and its renderer's stage are in the specification's `demo/3d/`: `node packages/tools/vrm/export-clips.mjs`, then `node packages/tools/vrm/render-fallbacks.mjs --browser <path to Chromium>`.
 
 To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the state table, `expressionParts`, `attentionMarks`, `talkFrames`, `talkPart`, `hostMotion`, `display` and `bake`) and its remix under `tools/convert/inputs/`, then run `node convert.mjs <style>`. Several styles build in one gated run with `node convert.mjs bears cats dogs`, or `--batch <file>` (a JSON array of names, or one per line); the run exits non-zero if any check fails in any style.
 

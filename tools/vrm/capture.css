@@ -1,0 +1,3 @@
+/* The drawing size. render-fallbacks.mjs averages it down to each output size, so it is a multiple of all of them. */
+html, body { margin: 0; }
+#stage { display: block; width: 1536px; height: 1536px; }

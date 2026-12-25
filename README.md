@@ -7,11 +7,13 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
 - One folder per package, each with its `avatar.json` at the root and a `checks.json` reporting the checks it passed when it was built:
   - every CC0 DiceBear face style, given the eight core states, three moods and two events, as `dicebear-definition/3` generator packages (`<style>-states/`);
   - `minimal-l0/`, the smallest complete package;
-  - `toon-adventurer/`, an embodied 2D (L2) sprite.
+  - `toon-adventurer/`, an embodied 2D (L2) sprite;
+  - `polybot-l3/`, a rigged 3D (L3) robot. It has no `checks.json`; the specification's conformance run checks it.
 - [`PACKAGES.md`](PACKAGES.md): what each package is, what the builds check, and how to rebuild them.
 - [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.
 - [`tools/convert/`](tools/convert/): the converter that turns a DiceBear style and a state table into a generator package.
 - [`tools/sprite/`](tools/sprite/): the build of the sprite package.
+- [`tools/vrm/`](tools/vrm/): the clip exporter and the still and loop renderer of the 3D package.
 
 ## Licences
 
