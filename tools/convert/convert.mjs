@@ -45,6 +45,13 @@ const targets = [...new Set(ALL ? [...readdirSync(join(HERE, 'styles')).filter((
 if (!targets.length) { console.error('usage: convert.mjs --all | --batch <file> | <style>… | minimal-l0  [--seeds n] [--deps dir] [--spec dir]'); process.exit(2); }
 const unknown = targets.filter((t) => t !== 'minimal-l0' && !existsSync(join(HERE, 'styles', `${t}.json`)));
 if (unknown.length) { console.error(`no state table in tools/convert/styles/ for: ${unknown.join(', ')}`); process.exit(2); }
+// A build deletes and rewrites the folder its state table names, so every name is checked before the first build:
+// a-z, 0-9 and - only, which keeps it directly under the package root, and never tools/, which holds this converter.
+const badNames = targets.filter((t) => t !== 'minimal-l0').flatMap((t) => {
+  const name = JSON.parse(readFileSync(join(HERE, 'styles', `${t}.json`), 'utf8')).package;
+  return typeof name === 'string' && /^[a-z0-9-]+$/.test(name) && name !== 'tools' ? [] : [`${t}.json: ${JSON.stringify(name) ?? 'missing'}`];
+});
+if (badNames.length) { console.error(`"package" must be a folder name of a-z, 0-9 and -, other than "tools":\n  ${badNames.join('\n  ')}`); process.exit(2); }
 
 function readBatch(file) {
   const text = readFileSync(file, 'utf8');
