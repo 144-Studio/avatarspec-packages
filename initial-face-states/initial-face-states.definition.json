@@ -1,0 +1,657 @@
+{
+  "$schema": "https://cdn.hopjs.net/npm/@dicebear/schema@3.2.0/dist/definition.min.json",
+  "$comment": "Written by hand. The text elements have no Figma counterpart, so this file does not round-trip through DiceBear Studio. Remix for Avatar Spec states by 144 Studio (Avatar Spec): adds only a probability-0 'mark' component with weight-0 variants, and part timelines (SPEC.md §7.3 rule e).",
+  "meta": {
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Remix of „Initial Face” (https://www.dicebear.com) by „DiceBear”, licensed under „CC0 1.0”. States remix for Avatar Spec, CC0 1.0."
+    },
+    "creator": {
+      "name": "DiceBear",
+      "url": "https://www.dicebear.com"
+    },
+    "source": {
+      "name": "Initial Face",
+      "url": "https://www.dicebear.com"
+    }
+  },
+  "canvas": {
+    "elements": [
+      {
+        "name": "head",
+        "type": "component",
+        "attributes": {
+          "transform": "translate(13 16)"
+        }
+      },
+      {
+        "name": "mark",
+        "type": "component",
+        "attributes": {
+          "transform": "translate(40.95 -0.91) scale(0.1027)"
+        }
+      }
+    ],
+    "width": 70,
+    "height": 70
+  },
+  "attributes": {
+    "fill": "none",
+    "shape-rendering": "auto"
+  },
+  "components": {
+    "eyes": {
+      "width": 16,
+      "height": 16,
+      "translate": {
+        "x": {
+          "min": -20,
+          "max": 10
+        },
+        "y": {
+          "min": 0,
+          "max": 30
+        }
+      },
+      "variants": {
+        "variant01": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M.25 8.12C1.66 11.86 12 16 12 16s5.17-9.58 3.76-13.32c0 0-1.41-3.74-5.3-2.38-3.87 1.36-2.7 4.48-2.7 4.48S6.6 1.66 2.73 3.02.25 8.12.25 8.12",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant02": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M9.5 10c-3.88 0-7.11-4.23-6.4-4.85s2.63 1.3 6.4 1.3 5.69-2 6.4-1.3S13.38 10 9.5 10",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant03": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M11.86 7.5c0-1.42-4.14-2.85-4.82-4.98C6.34.4 16 5.37 16 7.5s-9.65 7.11-8.96 4.98 4.82-3.56 4.82-4.98",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant04": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M8 8.36S8 4 12 4s4 4.36 4 4.36v2.91s0 .73-.67.73c-.66 0-.66-2.9-3.33-2.9S9.33 12 8.67 12 8 11.27 8 11.27z",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant05": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M16 8c0 2.2-1.34 4-3 4s-3-1.8-3-4 1.34-4 3-4 3 1.8 3 4",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant06": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M16 8c0 3.31-1.34 6-3 6s-3-2.69-3-6 1.34-6 3-6 3 2.69 3 6",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant07": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M11.5 6C8.29 6 7 7.36 7 8.04c0 3.4 1.29 1.35 4.5 1.35S16 11.43 16 8.04C16 7.36 14.71 6 11.5 6",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        },
+        "variant08": {
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M16 8c0 1.66-1.12 3-2.5 3S11 9.66 11 8s1.12-3 2.5-3S16 6.34 16 8",
+                "fill": {
+                  "type": "color",
+                  "name": "eyes"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "face": {
+      "width": 44,
+      "height": 44,
+      "variants": {
+        "default": {
+          "elements": [
+            {
+              "name": "g",
+              "type": "element",
+              "animations": [
+                {
+                  "name": "blink",
+                  "duration": 6.5,
+                  "origin": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "tracks": {
+                    "scaleY": {
+                      "keyframes": [
+                        {
+                          "at": 0,
+                          "value": 1
+                        },
+                        {
+                          "at": 97.23079999999999,
+                          "value": 1,
+                          "easing": "easeIn"
+                        },
+                        {
+                          "at": 98.1539,
+                          "value": 0.1,
+                          "easing": "hold"
+                        },
+                        {
+                          "at": 98.6154,
+                          "value": 0.1,
+                          "easing": "easeOut"
+                        },
+                        {
+                          "at": 100,
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "name": "eyes",
+                  "type": "component"
+                }
+              ]
+            },
+            {
+              "name": "g",
+              "type": "element",
+              "animations": [
+                {
+                  "name": "blink",
+                  "duration": 6.5,
+                  "origin": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "tracks": {
+                    "scaleY": {
+                      "keyframes": [
+                        {
+                          "at": 0,
+                          "value": 1
+                        },
+                        {
+                          "at": 97.23079999999999,
+                          "value": 1,
+                          "easing": "easeIn"
+                        },
+                        {
+                          "at": 98.1539,
+                          "value": 0.1,
+                          "easing": "hold"
+                        },
+                        {
+                          "at": 98.6154,
+                          "value": 0.1,
+                          "easing": "easeOut"
+                        },
+                        {
+                          "at": 100,
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "name": "eyes",
+                  "type": "component",
+                  "attributes": {
+                    "transform": "matrix(-1 0 0 1 44 0)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "mouth",
+              "type": "component",
+              "attributes": {
+                "transform": "translate(12 30)"
+              },
+              "animations": [
+                {
+                  "name": "talk",
+                  "duration": 0.25,
+                  "origin": {
+                    "x": 50,
+                    "y": 20
+                  },
+                  "tracks": {
+                    "scaleY": {
+                      "keyframes": [
+                        {
+                          "at": 0,
+                          "value": 1,
+                          "easing": "easeOut"
+                        },
+                        {
+                          "at": 45,
+                          "value": 1.45,
+                          "easing": "easeIn"
+                        },
+                        {
+                          "at": 100,
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "head": {
+      "width": 44,
+      "height": 44,
+      "rotate": {
+        "min": -15,
+        "max": 15
+      },
+      "translate": {
+        "x": {
+          "min": -3,
+          "max": 3
+        }
+      },
+      "variants": {
+        "alt": {
+          "elements": [
+            {
+              "name": "face",
+              "type": "component"
+            }
+          ],
+          "weight": 0
+        },
+        "default": {
+          "elements": [
+            {
+              "name": "g",
+              "type": "element",
+              "attributes": {
+                "style": "mix-blend-mode:overlay"
+              },
+              "children": [
+                {
+                  "name": "face",
+                  "type": "component"
+                }
+              ]
+            },
+            {
+              "name": "g",
+              "type": "element",
+              "attributes": {
+                "opacity": ".5"
+              },
+              "children": [
+                {
+                  "name": "face",
+                  "type": "component"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mouth": {
+      "width": 20,
+      "height": 14,
+      "translate": {
+        "y": {
+          "min": -30,
+          "max": 0
+        }
+      },
+      "variants": {
+        "default": {
+          "elements": [
+            {
+              "name": "text",
+              "type": "element",
+              "attributes": {
+                "x": "10",
+                "y": "7",
+                "font-family": {
+                  "type": "variable",
+                  "name": "fontFamily"
+                },
+                "font-weight": "600",
+                "font-size": "14",
+                "fill": {
+                  "type": "color",
+                  "name": "mouth"
+                },
+                "text-anchor": "middle",
+                "dominant-baseline": "middle"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "value": {
+                    "type": "variable",
+                    "name": "initial"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mark": {
+      "width": 300,
+      "height": 300,
+      "probability": 0,
+      "variants": {
+        "question": {
+          "weight": 0,
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M100.1 246.9L30 272L47.8 199A118 118 0 1 1 100.1 246.9Z",
+                "fill": "#ffffff",
+                "stroke": "#1e293b",
+                "stroke-width": "20",
+                "stroke-linejoin": "round"
+              }
+            },
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M106 112q2-50 46-50 44 2 42 44-2 30-40 40l-2 22",
+                "stroke": "#1e293b",
+                "stroke-width": "32",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "fill": "none"
+              }
+            },
+            {
+              "name": "circle",
+              "type": "element",
+              "attributes": {
+                "cx": "152",
+                "cy": "208",
+                "r": "19.8",
+                "fill": "#1e293b"
+              }
+            }
+          ]
+        },
+        "bang": {
+          "weight": 0,
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M100.1 246.9L30 272L47.8 199A118 118 0 1 1 100.1 246.9Z",
+                "fill": "#ffffff",
+                "stroke": "#1e293b",
+                "stroke-width": "20",
+                "stroke-linejoin": "round"
+              }
+            },
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M152 70v94",
+                "stroke": "#1e293b",
+                "stroke-width": "32",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "fill": "none"
+              }
+            },
+            {
+              "name": "circle",
+              "type": "element",
+              "attributes": {
+                "cx": "152",
+                "cy": "208",
+                "r": "19.8",
+                "fill": "#1e293b"
+              }
+            }
+          ]
+        },
+        "dots": {
+          "weight": 0,
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M150 22a118 118 0 1 1 0 236a118 118 0 1 1 0-236ZM58 248a20 20 0 1 1 0 .1ZM24 284a11 11 0 1 1 0 .1Z",
+                "fill": "#ffffff",
+                "stroke": "#1e293b",
+                "stroke-width": "20",
+                "stroke-linejoin": "round"
+              }
+            },
+            {
+              "name": "circle",
+              "type": "element",
+              "attributes": {
+                "cx": "100",
+                "cy": "140",
+                "r": "19.8",
+                "fill": "#1e293b"
+              }
+            },
+            {
+              "name": "circle",
+              "type": "element",
+              "attributes": {
+                "cx": "150",
+                "cy": "140",
+                "r": "19.8",
+                "fill": "#1e293b"
+              }
+            },
+            {
+              "name": "circle",
+              "type": "element",
+              "attributes": {
+                "cx": "200",
+                "cy": "140",
+                "r": "19.8",
+                "fill": "#1e293b"
+              }
+            }
+          ]
+        },
+        "cross": {
+          "weight": 0,
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M150.0 4.0L177.6 46.0L223.5 25.6L224.1 75.8L273.7 83.5L247.0 126.1L284.6 159.4L239.1 180.7L252.8 229.1L203.0 222.4L188.3 270.5L150.0 238.0L111.7 270.5L97.0 222.4L47.2 229.1L60.9 180.7L15.4 159.4L53.0 126.1L26.3 83.5L75.9 75.8L76.5 25.6L122.4 46.0Z",
+                "fill": "#ffffff",
+                "stroke": "#1e293b",
+                "stroke-width": "20",
+                "stroke-linejoin": "round"
+              }
+            },
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M116 106l68 68M184 106l-68 68",
+                "stroke": "#1e293b",
+                "stroke-width": "32",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "fill": "none"
+              }
+            }
+          ]
+        },
+        "zzz": {
+          "weight": 0,
+          "elements": [
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M100.1 246.9L30 272L47.8 199A118 118 0 1 1 100.1 246.9Z",
+                "fill": "#ffffff",
+                "stroke": "#1e293b",
+                "stroke-width": "20",
+                "stroke-linejoin": "round"
+              }
+            },
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M88 116h66l-66 72h66",
+                "stroke": "#1e293b",
+                "stroke-width": "25.6",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "fill": "none"
+              }
+            },
+            {
+              "name": "path",
+              "type": "element",
+              "attributes": {
+                "d": "M170 70h40l-40 42h40",
+                "stroke": "#1e293b",
+                "stroke-width": "17.6",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "fill": "none"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "colors": {
+    "background": {
+      "values": [
+        "#7fd4f5",
+        "#86eadf",
+        "#9cbeff",
+        "#a8f0b0",
+        "#cfbeff",
+        "#e2f299",
+        "#ffa3b5",
+        "#ffb382",
+        "#ffe08a"
+      ]
+    },
+    "eyes": {
+      "notEqualTo": [],
+      "contrastTo": "background",
+      "values": [
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    "mouth": {
+      "notEqualTo": [],
+      "contrastTo": "background",
+      "values": [
+        "#000000",
+        "#ffffff"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "avatarSpec": "0.1",
+  "package": "clay-states",
+  "seed": {
+    "input": "name",
+    "derive": "sha256"
+  },
+  "avatars": [
+    {
+      "name": "scout",
+      "hash": "3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b",
+      "index": "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json",
+      "sha256": "bbcf94a83ace200d547ae8410d1aac0bb675356efa3f48ac6155f1aea43be2e3"
+    },
+    {
+      "name": "nova",
+      "hash": "19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a",
+      "index": "samples/19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a/index.json",
+      "sha256": "b55d234a0de58002146a7f6091f11b8204e08c34316a1511d8187d8434d35778"
+    },
+    {
+      "name": "echo",
+      "hash": "092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d",
+      "index": "samples/092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d/index.json",
+      "sha256": "fbebe193210a2ac8bb6a91b3f145f740b1d570266e4332f2b01d887142e1df72"
+    },
+    {
+      "name": "moss",
+      "hash": "9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057",
+      "index": "samples/9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057/index.json",
+      "sha256": "eaf13858cda42e95c736001d1686c86b3ab40e02efff049adb52de151616007f"
+    },
+    {
+      "name": "pip",
+      "hash": "fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9",
+      "index": "samples/fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9/index.json",
+      "sha256": "355379e076c00702ccfe12cb77bab9e3ee80495d265efd4064fc01ad27590a96"
+    },
+    {
+      "name": "quill",
+      "hash": "c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2",
+      "index": "samples/c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2/index.json",
+      "sha256": "6b160c0558da37003607daa1191d7b234762f4b8dbfa360c95dc26465cea96c5"
+    },
+    {
+      "name": "juniper",
+      "hash": "17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569",
+      "index": "samples/17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569/index.json",
+      "sha256": "e4c0a84fb8140f9909f19c16ca2353c629e71a76dfb07c2d1dceed0fd869a35a"
+    },
+    {
+      "name": "atlas",
+      "hash": "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9",
+      "index": "samples/7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9/index.json",
+      "sha256": "0110476d9596f438b1df59e5892c5664a0b1a6e9401a541f63607c2ca037bba3"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "package": "bears-states",
+  "tool": "tools/convert/convert.mjs",
+  "core": "11.2.1",
+  "styles": "11.2.1",
+  "seeds": 1000,
+  "result": "pass",
+  "checks": [
+    {
+      "id": "pin",
+      "status": "pass",
+      "detail": "@dicebear/core 11.2.1, @dicebear/styles 11.2.1"
+    },
+    {
+      "id": "licence",
+      "status": "pass",
+      "detail": "upstream meta.license is \"CC0 1.0\", creator \"DiceBear\" kept"
+    },
+    {
+      "id": "svg-definition",
+      "status": "pass",
+      "detail": "no script, handler, external reference, foreignObject or SMIL in any definition fragment"
+    },
+    {
+      "id": "rule-e",
+      "status": "pass",
+      "detail": "structure unchanged apart from 1 new probability-0 component(s), 5 weight-0 variant(s) and 1 canvas reference(s) to them"
+    },
+    {
+      "id": "timelines",
+      "status": "pass",
+      "detail": "10 added timeline(s) [blink, talk]: each named, switchable, first keyframe at rest, fill none"
+    },
+    {
+      "id": "expression-parts",
+      "status": "pass",
+      "detail": "eyes/mouth/mark are components of the remix; identity parts cheeks are not among them"
+    },
+    {
+      "id": "descriptor",
+      "status": "pass",
+      "detail": "options and all 13 expressions validate against bears-states.options.json"
+    },
+    {
+      "id": "rule-b-names",
+      "status": "pass",
+      "detail": "expressions name only eyes/mouth/mark (Variant, Probability of the state-only part) and animation switches"
+    },
+    {
+      "id": "rule-c",
+      "status": "pass",
+      "detail": "no tags"
+    },
+    {
+      "id": "rule-d",
+      "status": "pass",
+      "detail": "no pinned variant hides an identity part; no colour group set"
+    },
+    {
+      "id": "marks-talk",
+      "status": "pass",
+      "detail": "attentionMarks name mark variants; talkFrames name mouthVariant values and open matches the speaking still"
+    },
+    {
+      "id": "rule-a",
+      "status": "pass",
+      "detail": "idle with animation off is byte-identical to upstream bears 11.2.1 for 1000/1000 seeds (<metadata> excluded)"
+    },
+    {
+      "id": "rule-b-presence",
+      "status": "warn",
+      "detail": "4344 identity keys appear or disappear with a pinned variant (not counted as leaks), e.g. listening:confettiVariant, listening:confettiRotate, listening:confettiTranslateX, listening:confettiTranslateY, listening:confettiScale"
+    },
+    {
+      "id": "rule-b",
+      "status": "pass",
+      "detail": "across 13 rows × 1000 seeds, only eyes/mouth/mark (and animation switches) differ in the resolved record"
+    },
+    {
+      "id": "rule-a-frame0",
+      "status": "pass",
+      "detail": "400 animated renders (100 seeds): all 500 wrappers at the rest transform at t = 0 with fill none, and with <style> and wrappers removed each is byte-equal to its still"
+    },
+    {
+      "id": "svg-output",
+      "status": "pass",
+      "detail": "all 104 still SVGs and every animated render pass the §7.4 content rule"
+    },
+    {
+      "id": "l1-frame0",
+      "status": "pass",
+      "detail": "frame 0 of all 208 loops (WebP and APNG) equals the 512 px L0 still, pixel for pixel; the baked frame 0 SVG is byte-equal to the still"
+    },
+    {
+      "id": "l1-loops",
+      "status": "pass",
+      "detail": "208 loops (104 per format), each 4 s at 24 fps with identical frames merged and seamless; 30 per format move (part timelines; speaking swaps talkFrames every 125 ms), 74 hold one frame because the state has no part timeline; host moves are not baked"
+    },
+    {
+      "id": "budget",
+      "status": "pass",
+      "detail": "largest: 64 px still 4.0 KB (≤ 20 KB), 512 px still 31.2 KB (≤ 100 KB), SVG 8.3 KB (≤ 128 KB), L0 set per avatar (8 core states) 248.0 KB PNG and 63.4 KB SVG (≤ 512 KB per format), loop 31.3 KB (≤ 512 KiB), L1 set per avatar and format 282.6 KB (≤ 2 MB)"
+    },
+    {
+      "id": "budget-clips",
+      "status": "warn",
+      "detail": "13 L1 clips per avatar (8 states + 5 moods and events) against the §8.4 \"≤ 8 clips\"; the budget does not say whether moods and events count"
+    },
+    {
+      "id": "schema",
+      "status": "pass",
+      "detail": "avatar.json validates against schema/0.1/avatar.json (JSON Schema 2020-12, ajv)"
+    },
+    {
+      "id": "paths",
+      "status": "pass",
+      "detail": "11 manifest paths are relative, safe (§7.1) and exist"
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "detail": "11 integrity entries match the files"
+    },
+    {
+      "id": "json",
+      "status": "pass",
+      "detail": "all 12 JSON files parse"
+    },
+    {
+      "id": "size",
+      "status": "pass",
+      "detail": "533 files, 7.02 MB"
+    }
+  ]
+}

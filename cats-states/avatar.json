@@ -1,0 +1,263 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "avatarSpec": "0.1",
+  "kind": "generator",
+  "id": "urn:avatarspec:generator:dicebear-cats-states",
+  "name": "Cats (DiceBear) with states",
+  "description": "The CC0 DiceBear Cats style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of cats 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+  "levels": [
+    "L0",
+    "L1"
+  ],
+  "seed": {
+    "input": "name",
+    "derive": "sha256"
+  },
+  "renderer": {
+    "type": "dicebear-definition/3",
+    "definition": "cats-states.definition.json",
+    "core": "11",
+    "upstream": {
+      "style": "cats",
+      "version": "11.2.1",
+      "license": "CC0-1.0",
+      "url": "https://www.dicebear.com/styles/cats/",
+      "remixer": "144 Studio (Avatar Spec)"
+    },
+    "descriptor": "cats-states.options.json",
+    "expressionParts": [
+      "eyes",
+      "mouth",
+      "mark"
+    ],
+    "version": "cats-states 0.1.0",
+    "options": {
+      "blinkAnimationDelay": [
+        0,
+        6.5
+      ]
+    },
+    "expressions": {
+      "idle": {
+        "blinkAnimation": true
+      },
+      "listening": {
+        "eyesVariant": [
+          "round"
+        ],
+        "mouthVariant": [
+          "smile"
+        ],
+        "blinkAnimation": true
+      },
+      "thinking": {
+        "eyesVariant": [
+          "sideeye"
+        ],
+        "mouthVariant": [
+          "cat"
+        ],
+        "markVariant": [
+          "dots"
+        ],
+        "markProbability": 100
+      },
+      "working": {
+        "eyesVariant": [
+          "squint"
+        ],
+        "mouthVariant": [
+          "blep"
+        ],
+        "blinkAnimation": true
+      },
+      "speaking": {
+        "eyesVariant": [
+          "wide"
+        ],
+        "mouthVariant": [
+          "open"
+        ],
+        "blinkAnimation": true,
+        "talkAnimation": true
+      },
+      "needs-you": {
+        "eyesVariant": [
+          "dilated"
+        ],
+        "mouthVariant": [
+          "ooh"
+        ],
+        "markVariant": [
+          "question"
+        ],
+        "markProbability": 100
+      },
+      "error": {
+        "eyesVariant": [
+          "slit"
+        ],
+        "mouthVariant": [
+          "grin"
+        ],
+        "markVariant": [
+          "cross"
+        ],
+        "markProbability": 100
+      },
+      "offline": {
+        "eyesVariant": [
+          "relaxed"
+        ],
+        "mouthVariant": [
+          "cat"
+        ],
+        "markVariant": [
+          "zzz"
+        ],
+        "markProbability": 100
+      },
+      "glad": {
+        "eyesVariant": [
+          "happy"
+        ],
+        "mouthVariant": [
+          "smile"
+        ]
+      },
+      "curious": {
+        "eyesVariant": [
+          "up"
+        ],
+        "mouthVariant": [
+          "ooh"
+        ]
+      },
+      "sheepish": {
+        "eyesVariant": [
+          "down"
+        ],
+        "mouthVariant": [
+          "blep"
+        ]
+      },
+      "greet": {
+        "eyesVariant": [
+          "happy"
+        ],
+        "mouthVariant": [
+          "smile"
+        ]
+      },
+      "celebrate": {
+        "eyesVariant": [
+          "happy"
+        ],
+        "mouthVariant": [
+          "smile"
+        ]
+      }
+    },
+    "bake": {
+      "seconds": 4,
+      "fps": 24
+    },
+    "attentionMarks": {
+      "input": [
+        "question"
+      ],
+      "select": [
+        "question"
+      ],
+      "approval": [
+        "bang"
+      ],
+      "auth": [
+        "bang"
+      ],
+      "alert": [
+        "bang"
+      ]
+    },
+    "talkFrames": {
+      "open": [
+        "open"
+      ],
+      "closed": [
+        "cat"
+      ]
+    },
+    "hostMotion": {
+      "thinking": [
+        "tilt"
+      ],
+      "needs-you": [
+        "pop"
+      ],
+      "error": [
+        "slip"
+      ],
+      "glad": [
+        "bob"
+      ],
+      "curious": [
+        "tilt-6"
+      ],
+      "sheepish": [
+        "shrink"
+      ],
+      "greet": [
+        "bob"
+      ],
+      "celebrate": [
+        "hop"
+      ]
+    }
+  },
+  "urls": {
+    "L0": "https://avatarspec.org/packages/cats-states/samples/{hash}/{mode}-{size}.png",
+    "L1": "https://avatarspec.org/packages/cats-states/samples/{hash}/{mode}-{size}.webp",
+    "index": "https://avatarspec.org/packages/cats-states/samples/{hash}/index.json",
+    "immutable": true
+  },
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "motion": {
+    "reducedMotion": "frame0",
+    "maxFps": 30
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "art": "CC0-1.0",
+    "url": "https://www.dicebear.com/licenses/",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "integrity": {
+    "cats-states.definition.json": "sha256-OFRpflGz6UXmWyUh2wwhnoQuF4eyJTO/EhAX9Ejqzj0=",
+    "cats-states.options.json": "sha256-Zf2J2uhwf311YsLVFPVk3TTDpZMmAkPnzIBmEn2GmCg=",
+    "samples/index.json": "sha256-AGAqU7ZjRdQHzWIjQFVUy9jW7HMNHSSH7dG+RicERlE=",
+    "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-kJh0FlGgto3QFT7Z7H9yuERcoQY1pe1pjVd11W7oFYA=",
+    "samples/19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a/index.json": "sha256-sJALHr9DWQ8amzw+h8YLS4nYVyvA7xAlLav44kqcCGI=",
+    "samples/092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d/index.json": "sha256-gBx/kXxIhsc5NrRyaQUvhQHgnzandmsBxZnx/+rEpNc=",
+    "samples/9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057/index.json": "sha256-BCp4Do9vlIFtsTM+UqghxxJRh5ibGKODFSA8FZ9/nDg=",
+    "samples/fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9/index.json": "sha256-uelAM98Z7L+VUh5DB7wwt/yJv159Dy0MOueDmHzU42w=",
+    "samples/c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2/index.json": "sha256-o1SWyQmG4pN3SsH08SY+qwR3gYfYXqdS8WmntV56Lak=",
+    "samples/17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569/index.json": "sha256-Eb8iq4QInLXvakEdKimey+QEUZRNVPqCks7r+4Ib0NM=",
+    "samples/7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9/index.json": "sha256-EZUm2SemC9YaGZ9o1a3fhBndoPB+jbg0yKwVu9aAhug="
+  }
+}

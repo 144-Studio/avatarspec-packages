@@ -1,0 +1,77 @@
+{
+  "$comment": "Converter input for the Voxel Art states package. Large-size only.",
+  "package": "voxel-art-states",
+  "style": "voxel-art",
+  "name": "Voxel Art (DiceBear) with states",
+  "description": "The CC0 DiceBear Voxel Art style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of voxel-art 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+  "definition": "inputs/voxel-art-states.definition.json",
+  "upstream": {
+    "style": "voxel-art",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/voxel-art/"
+  },
+  "expressionParts": [
+    "eyes",
+    "mouth",
+    "mark"
+  ],
+  "identityParts": [
+    "cheeks"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "eyesVariant": ["open"], "mouthVariant": ["smile"], "blinkAnimation": true },
+    "thinking": { "eyesVariant": ["side"], "mouthVariant": ["smirk"], "markVariant": ["dots"], "markProbability": 100 },
+    "working": { "eyesVariant": ["soft"], "mouthVariant": ["flat"], "blinkAnimation": true },
+    "speaking": { "eyesVariant": ["wide"], "mouthVariant": ["laugh"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "eyesVariant": ["wide"], "mouthVariant": ["ooh"], "markVariant": ["question"], "markProbability": 100 },
+    "error": { "eyesVariant": ["sleepy"], "mouthVariant": ["frown"], "markVariant": ["cross"], "markProbability": 100 },
+    "offline": { "eyesVariant": ["closed"], "mouthVariant": ["flat"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "eyesVariant": ["happy"], "mouthVariant": ["wideSmile"] },
+    "curious": { "eyesVariant": ["star"], "mouthVariant": ["ooh"] },
+    "sheepish": { "eyesVariant": ["side"], "mouthVariant": ["tongue"] },
+    "greet": { "eyesVariant": ["happy"], "mouthVariant": ["wideSmile"] },
+    "celebrate": { "eyesVariant": ["happy"], "mouthVariant": ["wideSmile"] }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "laugh"
+    ],
+    "closed": [
+      "flat"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "display": {
+    "minPx": 48,
+    "below": "badge"
+  },
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}

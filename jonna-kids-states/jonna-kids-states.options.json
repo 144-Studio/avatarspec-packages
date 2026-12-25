@@ -1,0 +1,735 @@
+{
+  "seed": {
+    "type": "string"
+  },
+  "size": {
+    "type": "number",
+    "min": 1,
+    "max": 4096
+  },
+  "idRandomization": {
+    "type": "boolean"
+  },
+  "title": {
+    "type": "string"
+  },
+  "flip": {
+    "type": "enum",
+    "values": [
+      "none",
+      "horizontal",
+      "vertical",
+      "both"
+    ],
+    "list": true
+  },
+  "fontFamily": {
+    "type": "string",
+    "list": true
+  },
+  "fontWeight": {
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "list": true
+  },
+  "scale": {
+    "type": "range",
+    "min": 0,
+    "max": 10
+  },
+  "borderRadius": {
+    "type": "range",
+    "min": 0,
+    "max": 50
+  },
+  "rotate": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "translateX": {
+    "type": "range",
+    "min": -1000,
+    "max": 1000
+  },
+  "translateY": {
+    "type": "range",
+    "min": -1000,
+    "max": 1000
+  },
+  "bustVariant": {
+    "type": "enum",
+    "values": [
+      "medium",
+      "small",
+      "tall"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "bustProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "clothesVariant": {
+    "type": "enum",
+    "values": [
+      "arches",
+      "backpack",
+      "block",
+      "cape",
+      "cardigan",
+      "crew",
+      "dino",
+      "dots",
+      "duffleCoat",
+      "dungarees",
+      "heart",
+      "hoodie",
+      "jersey",
+      "knitVest",
+      "kurta",
+      "pinafore",
+      "pinstripe",
+      "polo",
+      "puffer",
+      "raglan",
+      "ringer",
+      "roundCollar",
+      "scarf",
+      "star",
+      "tank",
+      "turtleneck",
+      "zigzag"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "clothesProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "detailsVariant": {
+    "type": "enum",
+    "values": [
+      "birthmark",
+      "blush",
+      "dimples",
+      "freckles",
+      "mole",
+      "vitiligo"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "detailsProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "earringsVariant": {
+    "type": "enum",
+    "values": [
+      "hoop",
+      "stud"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "earringsProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "eyebrowsVariant": {
+    "type": "enum",
+    "values": [
+      "lifted",
+      "raised",
+      "soft",
+      "tiny",
+      "worried"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "eyebrowsProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "eyesVariant": {
+    "type": "enum",
+    "values": [
+      "aside",
+      "asleep",
+      "downturned",
+      "happy",
+      "round",
+      "sparkle",
+      "squeezed",
+      "tapered",
+      "upward",
+      "wink"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "eyesProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "glassesVariant": {
+    "type": "enum",
+    "values": [
+      "panto",
+      "patch",
+      "patchGlasses",
+      "square"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "glassesProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "hairVariant": {
+    "type": "enum",
+    "values": [
+      "afro",
+      "bald",
+      "beanie",
+      "beanieLong",
+      "bob",
+      "bobPart",
+      "bowBand",
+      "boxBraids",
+      "braid",
+      "bucketHat",
+      "bucketHatBob",
+      "buzz",
+      "cap",
+      "capBack",
+      "capLong",
+      "catBeanie",
+      "clips",
+      "coiledKnots",
+      "cornrows",
+      "cowlick",
+      "crop",
+      "curls",
+      "curly",
+      "curlyBob",
+      "curtains",
+      "fade",
+      "fringe",
+      "headband",
+      "headscarf",
+      "headwrap",
+      "helmet",
+      "highTop",
+      "locs",
+      "long",
+      "lowPigtails",
+      "messy",
+      "mop",
+      "pigtails",
+      "ponytail",
+      "puffs",
+      "shag",
+      "spaceBuns",
+      "sunHat",
+      "topKnot",
+      "turban",
+      "twinBraids",
+      "wavy"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "hairProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "headVariant": {
+    "type": "enum",
+    "values": [
+      "full",
+      "oval",
+      "round"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "headProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "hearingAidVariant": {
+    "type": "enum",
+    "values": [
+      "behindEar",
+      "implant"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "hearingAidProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "mouthVariant": {
+    "type": "enum",
+    "values": [
+      "aside",
+      "beam",
+      "content",
+      "flat",
+      "gap",
+      "grin",
+      "laugh",
+      "oh",
+      "open",
+      "pout",
+      "smile",
+      "teeth",
+      "tongue"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "mouthProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "noseVariant": {
+    "type": "enum",
+    "values": [
+      "button",
+      "dot",
+      "turnedUp",
+      "wide"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "noseProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "markVariant": {
+    "type": "enum",
+    "values": [
+      "bang",
+      "cross",
+      "dots",
+      "question",
+      "zzz"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "markProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "backgroundColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "skin": 1.2
+    }
+  },
+  "backgroundColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "backgroundColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "backgroundColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "backgroundColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "accentColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "clothes": 1.2,
+      "hair": 1.15,
+      "headwear": 1.2
+    }
+  },
+  "accentColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "accentColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "accentColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "accentColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "clothesColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "hair": 1.2
+    }
+  },
+  "clothesColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "clothesColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "clothesColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "clothesColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "earringsColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "background": 1.3,
+      "clothes": 1.1,
+      "hair": 1.1
+    }
+  },
+  "earringsColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "earringsColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "earringsColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "earringsColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "glassesColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "skin": 1.3
+    }
+  },
+  "glassesColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "glassesColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "glassesColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "glassesColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "hairColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "background": 1.2,
+      "skin": 1.2
+    }
+  },
+  "hairColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "hairColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "hairColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "hairColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "headwearColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "background": 1.2,
+      "hair": 1.1,
+      "skin": 1.15
+    }
+  },
+  "headwearColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "headwearColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "headwearColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "headwearColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "hearingAidColor": {
+    "type": "color",
+    "list": true,
+    "minContrast": {
+      "hair": 1.1,
+      "skin": 1.1
+    }
+  },
+  "hearingAidColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "hearingAidColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "hearingAidColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "hearingAidColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "inkColor": {
+    "type": "color",
+    "list": true
+  },
+  "inkColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "inkColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "inkColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "inkColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "skinColor": {
+    "type": "color",
+    "list": true
+  },
+  "skinColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "skinColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "skinColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "skinColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "tags": {
+    "type": "enum",
+    "values": [
+      "accessory:earrings",
+      "eyewear:eyepatch",
+      "eyewear:glasses",
+      "hairLength:bald",
+      "hairLength:long",
+      "hairLength:medium",
+      "hairLength:short",
+      "headwear",
+      "headwear:beanie",
+      "headwear:cap",
+      "headwear:hat",
+      "headwear:headband",
+      "headwear:headscarf",
+      "headwear:turban",
+      "mood:negative",
+      "mood:positive"
+    ],
+    "list": true,
+    "open": true
+  },
+  "animation": {
+    "type": "boolean"
+  },
+  "animationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "animationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "animationRespectReducedMotion": {
+    "type": "boolean"
+  },
+  "blinkAnimation": {
+    "type": "boolean"
+  },
+  "blinkAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "blinkAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "talkAnimation": {
+    "type": "boolean"
+  },
+  "talkAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "talkAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  }
+}

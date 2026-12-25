@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# The specification repository mounts this one at packages/, and the checks live there. The job rebuilds that
+# layout: the specification at a pinned commit, with this repository's checkout in place of its packages/.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the specification
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: 144-Studio/avatarspec
+          ref: 777465d50b0e783215addf078e332c70ee7a4bd5
+          path: spec
+          persist-credentials: false
+
+      - name: Check out the packages
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: spec/packages
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: spec
+
+      - name: Conformance cases
+        run: node conformance/run.mjs
+        working-directory: spec
+
+      - name: Schemas and manifests
+        run: node tools/validate.mjs
+        working-directory: spec

@@ -1,0 +1,73 @@
+{
+  "$comment": "Converter input for the Voxel Bot states package. Large-size only.",
+  "package": "voxel-bot-states",
+  "style": "voxel-bot",
+  "name": "Voxel Bot (DiceBear) with states",
+  "description": "The CC0 DiceBear Voxel Bot style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of voxel-bot 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+  "definition": "inputs/voxel-bot-states.definition.json",
+  "upstream": {
+    "style": "voxel-bot",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/voxel-bot/"
+  },
+  "expressionParts": [
+    "mouth",
+    "mark"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "mouthVariant": ["smile"], "blinkAnimation": true },
+    "thinking": { "mouthVariant": ["line"], "markVariant": ["dots"], "markProbability": 100, "blinkAnimation": true },
+    "working": { "mouthVariant": ["grill"], "blinkAnimation": true },
+    "speaking": { "mouthVariant": ["speaker"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "mouthVariant": ["line"], "markVariant": ["question"], "markProbability": 100, "blinkAnimation": true },
+    "error": { "mouthVariant": ["zigzag"], "markVariant": ["cross"], "markProbability": 100, "blinkAnimation": true },
+    "offline": { "mouthVariant": ["line"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "mouthVariant": ["smile"], "blinkAnimation": true },
+    "curious": { "mouthVariant": ["speaker"], "blinkAnimation": true },
+    "sheepish": { "mouthVariant": ["zigzag"], "blinkAnimation": true },
+    "greet": { "mouthVariant": ["smile"], "blinkAnimation": true },
+    "celebrate": { "mouthVariant": ["smile"], "blinkAnimation": true }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "speaker"
+    ],
+    "closed": [
+      "line"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "display": {
+    "minPx": 48,
+    "below": "badge"
+  },
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}

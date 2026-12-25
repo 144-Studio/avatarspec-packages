@@ -1,0 +1,30 @@
+# Avatar Spec sample packages
+
+The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the tools that build them. The specification repository mounts this repository at `packages/`, pinned by commit, and serves every package from there.
+
+## What is here
+
+- One folder per package, each with its `avatar.json` at the root and a `checks.json` reporting the checks it passed when it was built:
+  - every CC0 DiceBear face style, given the eight core states, three moods and two events, as `dicebear-definition/3` generator packages (`<style>-states/`);
+  - `minimal-l0/`, the smallest complete package;
+  - `toon-adventurer/`, an embodied 2D (L2) sprite.
+- [`PACKAGES.md`](PACKAGES.md): what each package is, what the builds check, and how to rebuild them.
+- [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.
+- [`tools/convert/`](tools/convert/): the converter that turns a DiceBear style and a state table into a generator package.
+- [`tools/sprite/`](tools/sprite/): the build of the sprite package.
+
+## Licences
+
+Code, manifests and data are under the Apache License 2.0 ([`LICENSE`](LICENSE)). Every art asset is CC0 1.0 ([`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt)), each package's provenance is listed in [`LICENCES.md`](LICENCES.md), and the original artists stay credited in each style definition's `meta`.
+
+## Rebuilding
+
+The tools need Node.js 20 or later and read the specification's schema from the checkout this repository is mounted in; run standalone, pass `--spec <dir>` with a checkout of the specification.
+
+```sh
+cd tools/convert
+npm ci --ignore-scripts
+node convert.mjs --all            # rebuild every converter package and run every check
+```
+
+Builds are deterministic: the same inputs give byte-identical packages. See [`PACKAGES.md`](PACKAGES.md) for the details.

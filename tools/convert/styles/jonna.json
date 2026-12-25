@@ -1,0 +1,74 @@
+{
+  "$comment": "Converter input for the Jonna states package. Large-size only.",
+  "package": "jonna-states",
+  "style": "jonna",
+  "name": "Jonna (DiceBear) with states",
+  "description": "The CC0 DiceBear Jonna style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of jonna 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+  "definition": "inputs/jonna-states.definition.json",
+  "upstream": {
+    "style": "jonna",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/jonna/"
+  },
+  "expressionParts": [
+    "eyes",
+    "mouth",
+    "mark"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "eyesVariant": ["round"], "mouthVariant": ["smile"], "blinkAnimation": true },
+    "thinking": { "eyesVariant": ["aside"], "mouthVariant": ["smirk"], "markVariant": ["dots"], "markProbability": 100 },
+    "working": { "eyesVariant": ["downturned"], "mouthVariant": ["flat"], "blinkAnimation": true },
+    "speaking": { "eyesVariant": ["upward"], "mouthVariant": ["open"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "eyesVariant": ["round"], "mouthVariant": ["oh"], "markVariant": ["question"], "markProbability": 100 },
+    "error": { "eyesVariant": ["tapered"], "mouthVariant": ["frown"], "markVariant": ["cross"], "markProbability": 100 },
+    "offline": { "eyesVariant": ["asleep"], "mouthVariant": ["content"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "eyesVariant": ["happy"], "mouthVariant": ["laugh"] },
+    "curious": { "eyesVariant": ["upward"], "mouthVariant": ["oh"] },
+    "sheepish": { "eyesVariant": ["wink"], "mouthVariant": ["smirk"] },
+    "greet": { "eyesVariant": ["happy"], "mouthVariant": ["laugh"] },
+    "celebrate": { "eyesVariant": ["happy"], "mouthVariant": ["laugh"] }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "open"
+    ],
+    "closed": [
+      "flat"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "display": {
+    "minPx": 48,
+    "below": "badge"
+  },
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}

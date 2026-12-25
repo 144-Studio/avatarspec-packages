@@ -1,0 +1,71 @@
+{
+  "$comment": "Converter input for the Marbles states package.",
+  "package": "marbles-states",
+  "style": "marbles",
+  "name": "Marbles (DiceBear) with states",
+  "description": "The CC0 DiceBear Marbles style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of marbles 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size. L0 stills ship as SVG and 64 px PNG: the gradients make 512 px PNGs too heavy for the L0 budget, and the SVG is the vector.",
+  "definition": "inputs/marbles-states.definition.json",
+  "upstream": {
+    "style": "marbles",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/marbles/"
+  },
+  "expressionParts": [
+    "eyes",
+    "mouth",
+    "mark"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "eyesVariant": ["wide"], "mouthVariant": ["smile"], "blinkAnimation": true },
+    "thinking": { "eyesVariant": ["uneven"], "mouthVariant": ["smirk"], "markVariant": ["dots"], "markProbability": 100 },
+    "working": { "eyesVariant": ["dots"], "mouthVariant": ["line"], "blinkAnimation": true },
+    "speaking": { "eyesVariant": ["oval"], "mouthVariant": ["open"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "eyesVariant": ["oval"], "mouthVariant": ["small"], "markVariant": ["question"], "markProbability": 100 },
+    "error": { "eyesVariant": ["squint"], "mouthVariant": ["jagged"], "markVariant": ["cross"], "markProbability": 100 },
+    "offline": { "eyesVariant": ["closed"], "mouthVariant": ["line"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "eyesVariant": ["happy"], "mouthVariant": ["grin"] },
+    "curious": { "eyesVariant": ["wide"], "mouthVariant": ["open"] },
+    "sheepish": { "eyesVariant": ["wink"], "mouthVariant": ["wavy"] },
+    "greet": { "eyesVariant": ["happy"], "mouthVariant": ["grin"] },
+    "celebrate": { "eyesVariant": ["happy"], "mouthVariant": ["grin"] }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "open"
+    ],
+    "closed": [
+      "line"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "l0Sizes": [64],
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}

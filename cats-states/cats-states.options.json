@@ -1,0 +1,504 @@
+{
+  "seed": {
+    "type": "string"
+  },
+  "size": {
+    "type": "number",
+    "min": 1,
+    "max": 4096
+  },
+  "idRandomization": {
+    "type": "boolean"
+  },
+  "title": {
+    "type": "string"
+  },
+  "flip": {
+    "type": "enum",
+    "values": [
+      "none",
+      "horizontal",
+      "vertical",
+      "both"
+    ],
+    "list": true
+  },
+  "fontFamily": {
+    "type": "string",
+    "list": true
+  },
+  "fontWeight": {
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "list": true
+  },
+  "scale": {
+    "type": "range",
+    "min": 0,
+    "max": 10
+  },
+  "borderRadius": {
+    "type": "range",
+    "min": 0,
+    "max": 50
+  },
+  "rotate": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "translateX": {
+    "type": "range",
+    "min": -1000,
+    "max": 1000
+  },
+  "translateY": {
+    "type": "range",
+    "min": -1000,
+    "max": 1000
+  },
+  "bodyVariant": {
+    "type": "enum",
+    "values": [
+      "chest",
+      "sitting"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "bodyProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "cheeksVariant": {
+    "type": "enum",
+    "values": [
+      "blush"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "cheeksProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "collarVariant": {
+    "type": "enum",
+    "values": [
+      "bell",
+      "plain",
+      "tag"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "collarProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "eyesVariant": {
+    "type": "enum",
+    "values": [
+      "dilated",
+      "down",
+      "happy",
+      "relaxed",
+      "round",
+      "sideeye",
+      "sleepy",
+      "slit",
+      "squint",
+      "up",
+      "wide",
+      "wink"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "eyesProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "headVariant": {
+    "type": "enum",
+    "values": [
+      "kitten",
+      "pointed",
+      "tall",
+      "wide"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "headProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "mouthVariant": {
+    "type": "enum",
+    "values": [
+      "blep",
+      "cat",
+      "grin",
+      "ooh",
+      "open",
+      "smile",
+      "yawn"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "mouthProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "patternVariant": {
+    "type": "enum",
+    "values": [
+      "patch",
+      "spots",
+      "stripes",
+      "stripesCheeks",
+      "tabbyM"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "patternProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "sceneVariant": {
+    "type": "enum",
+    "values": [
+      "bedroom",
+      "forest",
+      "livingRoom",
+      "meadow",
+      "nursery",
+      "playground"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "sceneProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "tailVariant": {
+    "type": "enum",
+    "values": [
+      "hookLeft",
+      "hookLeftRings",
+      "hookRight",
+      "hookRightRings",
+      "left",
+      "leftRings",
+      "right",
+      "rightRings",
+      "upLeft",
+      "upLeftRings",
+      "upRight",
+      "upRightRings"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "tailProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "toyVariant": {
+    "type": "enum",
+    "values": [
+      "mouse",
+      "yarn"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "toyProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "markVariant": {
+    "type": "enum",
+    "values": [
+      "bang",
+      "cross",
+      "dots",
+      "question",
+      "zzz"
+    ],
+    "list": true,
+    "weighted": true
+  },
+  "markProbability": {
+    "type": "number",
+    "min": 0,
+    "max": 100
+  },
+  "blushColor": {
+    "type": "color",
+    "list": true
+  },
+  "blushColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "blushColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "blushColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "blushColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "collarColor": {
+    "type": "color",
+    "list": true
+  },
+  "collarColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "collarColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "collarColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "collarColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "furColor": {
+    "type": "color",
+    "list": true
+  },
+  "furColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "furColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "furColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "furColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "inkColor": {
+    "type": "color",
+    "list": true
+  },
+  "inkColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "inkColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "inkColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "inkColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "noseColor": {
+    "type": "color",
+    "list": true
+  },
+  "noseColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "noseColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "noseColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "noseColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "backgroundColor": {
+    "type": "color",
+    "list": true
+  },
+  "backgroundColorFill": {
+    "type": "enum",
+    "values": [
+      "solid",
+      "linear",
+      "radial"
+    ],
+    "list": true
+  },
+  "backgroundColorFillStops": {
+    "type": "range",
+    "min": 2
+  },
+  "backgroundColorAngle": {
+    "type": "range",
+    "min": -360,
+    "max": 360
+  },
+  "backgroundColorOrder": {
+    "type": "enum",
+    "values": [
+      "random",
+      "fixed"
+    ]
+  },
+  "tags": {
+    "type": "enum",
+    "values": [
+      "accessory",
+      "mood:negative",
+      "mood:positive"
+    ],
+    "list": true,
+    "open": true
+  },
+  "animation": {
+    "type": "boolean"
+  },
+  "animationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "animationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "animationRespectReducedMotion": {
+    "type": "boolean"
+  },
+  "blinkAnimation": {
+    "type": "boolean"
+  },
+  "blinkAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "blinkAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "talkAnimation": {
+    "type": "boolean"
+  },
+  "talkAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "talkAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "tiltAnimation": {
+    "type": "boolean"
+  },
+  "tiltAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "tiltAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  },
+  "wagAnimation": {
+    "type": "boolean"
+  },
+  "wagAnimationSpeed": {
+    "type": "range",
+    "min": 0.1,
+    "max": 10
+  },
+  "wagAnimationDelay": {
+    "type": "range",
+    "min": -3600,
+    "max": 3600
+  }
+}

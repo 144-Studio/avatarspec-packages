@@ -1,0 +1,70 @@
+{
+  "$comment": "Converter input for the Line Face states package.",
+  "package": "line-face-states",
+  "style": "line-face",
+  "name": "Line Face (DiceBear) with states",
+  "description": "The CC0 DiceBear Line Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of line-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+  "definition": "inputs/line-face-states.definition.json",
+  "upstream": {
+    "style": "line-face",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/line-face/"
+  },
+  "expressionParts": [
+    "eyes",
+    "mouth",
+    "mark"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "eyesVariant": ["dots"], "mouthVariant": ["soft"], "blinkAnimation": true },
+    "thinking": { "eyesVariant": ["mismatch"], "mouthVariant": ["smirk"], "markVariant": ["dots"], "markProbability": 100 },
+    "working": { "eyesVariant": ["dots"], "mouthVariant": ["line"], "blinkAnimation": true },
+    "speaking": { "eyesVariant": ["happy"], "mouthVariant": ["pleased"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "eyesVariant": ["unevenDots"], "mouthVariant": ["shy"], "markVariant": ["question"], "markProbability": 100 },
+    "error": { "eyesVariant": ["sleepy"], "mouthVariant": ["frown"], "markVariant": ["cross"], "markProbability": 100 },
+    "offline": { "eyesVariant": ["closed"], "mouthVariant": ["line"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "eyesVariant": ["happy"], "mouthVariant": ["smile"] },
+    "curious": { "eyesVariant": ["unevenDots"], "mouthVariant": ["soft"] },
+    "sheepish": { "eyesVariant": ["wink"], "mouthVariant": ["shy"] },
+    "greet": { "eyesVariant": ["happy"], "mouthVariant": ["smile"] },
+    "celebrate": { "eyesVariant": ["happy"], "mouthVariant": ["smile"] }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "pleased"
+    ],
+    "closed": [
+      "line"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}

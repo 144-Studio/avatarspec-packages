@@ -1,0 +1,70 @@
+{
+  "$comment": "Converter input for the Pixel Art states package.",
+  "package": "pixel-art-states",
+  "style": "pixel-art",
+  "name": "Pixel Art (DiceBear) with states",
+  "description": "The CC0 DiceBear Pixel Art style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+  "definition": "inputs/pixel-art-states.definition.json",
+  "upstream": {
+    "style": "pixel-art",
+    "version": "11.2.1",
+    "license": "CC0-1.0",
+    "url": "https://www.dicebear.com/styles/pixel-art/"
+  },
+  "expressionParts": [
+    "eyes",
+    "mouth",
+    "mark"
+  ],
+  "options": {
+    "blinkAnimationDelay": [
+      0,
+      6.5
+    ]
+  },
+  "expressions": {
+    "idle": { "blinkAnimation": true },
+    "listening": { "eyesVariant": ["variant08"], "mouthVariant": ["happy05"], "blinkAnimation": true },
+    "thinking": { "eyesVariant": ["variant06"], "mouthVariant": ["sad07"], "markVariant": ["dots"], "markProbability": 100 },
+    "working": { "eyesVariant": ["variant04"], "mouthVariant": ["sad05"], "blinkAnimation": true },
+    "speaking": { "eyesVariant": ["variant09"], "mouthVariant": ["happy01"], "blinkAnimation": true, "talkAnimation": true },
+    "needs-you": { "eyesVariant": ["variant10"], "mouthVariant": ["happy12"], "markVariant": ["question"], "markProbability": 100 },
+    "error": { "eyesVariant": ["variant05"], "mouthVariant": ["sad01"], "markVariant": ["cross"], "markProbability": 100 },
+    "offline": { "mouthVariant": ["sad06"], "markVariant": ["zzz"], "markProbability": 100 },
+    "glad": { "eyesVariant": ["variant03"], "mouthVariant": ["happy06"] },
+    "curious": { "eyesVariant": ["variant11"], "mouthVariant": ["happy12"] },
+    "sheepish": { "eyesVariant": ["variant02"], "mouthVariant": ["sad02"] },
+    "greet": { "eyesVariant": ["variant03"], "mouthVariant": ["happy06"] },
+    "celebrate": { "eyesVariant": ["variant03"], "mouthVariant": ["happy06"] }
+  },
+  "attentionMarks": {
+    "input": ["question"],
+    "select": ["question"],
+    "approval": ["bang"],
+    "auth": ["bang"],
+    "alert": ["bang"]
+  },
+  "talkFrames": {
+    "open": [
+      "happy01"
+    ],
+    "closed": [
+      "sad05"
+    ]
+  },
+  "talkPart": "mouth",
+  "hostMotion": {
+    "thinking": ["tilt"],
+    "needs-you": ["pop"],
+    "error": ["slip"],
+    "glad": ["bob"],
+    "curious": ["tilt-6"],
+    "sheepish": ["shrink"],
+    "greet": ["bob"],
+    "celebrate": ["hop"]
+  },
+  "bake": {
+    "seconds": 4,
+    "fps": 24
+  }
+}
