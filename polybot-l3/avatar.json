@@ -1,0 +1,238 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "avatarSpec": "0.1",
+  "kind": "instance",
+  "id": "urn:avatarspec:example:polybot-l3",
+  "$comment": "body.clips names the VRM Animation files beside this manifest. The model is VRM 0.x, so the profile is glTF-2.0. See README.md.",
+  "name": "Polybot",
+  "description": "A small CC0 robot as a rigged 3D package, with stills and loops rendered from the same model for 2D hosts.",
+  "levels": [
+    "L0",
+    "L1",
+    "L3"
+  ],
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "display": {
+    "minPx": 64,
+    "below": "badge"
+  },
+  "color": {
+    "ground": "#F1EFEA"
+  },
+  "body": {
+    "model": {
+      "file": "polybot.vrm",
+      "profile": "glTF-2.0"
+    },
+    "clips": {
+      "idle": "idle.vrma",
+      "listening": "listening.vrma",
+      "thinking": "thinking.vrma",
+      "working": "working.vrma",
+      "speaking": "speaking.vrma",
+      "needs-you": "needs-you.vrma",
+      "error": "error.vrma",
+      "offline": "offline.vrma",
+      "glad": "glad.vrma",
+      "curious": "curious.vrma",
+      "sheepish": "sheepish.vrma",
+      "greet": "greet.vrma",
+      "celebrate": "celebrate.vrma",
+      "locomotion.idle": "idle.vrma",
+      "locomotion.walk": "walk.vrma",
+      "interact.greet.initiator": "greet.vrma",
+      "interact.greet.responder": "greet.vrma",
+      "interact.celebrate-with.initiator": "celebrate.vrma",
+      "interact.celebrate-with.responder": "celebrate.vrma"
+    },
+    "expressions": {
+      "glad": [
+        [
+          "ih",
+          0.35
+        ]
+      ],
+      "offline": [
+        [
+          "blink",
+          1
+        ]
+      ]
+    }
+  },
+  "budget": {
+    "L3": {
+      "tier": "lite",
+      "bytes": 1130256,
+      "triangles": 2130,
+      "bones": 55,
+      "skinnedMeshes": 1,
+      "materials": 1,
+      "textures": 1,
+      "textureSize": [
+        1024,
+        1024
+      ],
+      "blendshapes": 16
+    },
+    "L0": {
+      "bytes": 427076,
+      "bytesPerAsset": 29801
+    },
+    "L1": {
+      "bytes": 1513936,
+      "bytesPerAsset": 186732,
+      "fps": 10
+    }
+  },
+  "upstream": {
+    "name": "Polybot",
+    "style": "100 Avatars R1",
+    "creator": "Polygonal Mind",
+    "license": "CC0-1.0",
+    "url": "https://arweave.net/DUR8v-IugXppdMBxPdE1rDO2dZCJJ7ZgBTXSRgPJFNo",
+    "sha256": "e255bace0d7de8b5fc90756efc83e167080e6db97692f23623fec5f1c67c423d",
+    "format": "VRM 0.x"
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "art": "CC0-1.0",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "assets": {
+    "L0": {
+      "formats": [
+        "image/png"
+      ],
+      "files": {
+        "idle": "polybot-idle.png",
+        "listening": "polybot-listening.png",
+        "thinking": "polybot-thinking.png",
+        "working": "polybot-working.png",
+        "speaking": "polybot-speaking.png",
+        "needs-you": "polybot-needs-you.png",
+        "error": "polybot-error.png",
+        "offline": "polybot-offline.png",
+        "glad": "polybot-glad.png",
+        "curious": "polybot-curious.png",
+        "sheepish": "polybot-sheepish.png"
+      },
+      "sizes": {
+        "image/png": [
+          64,
+          512
+        ]
+      },
+      "purpose": [
+        "any"
+      ]
+    },
+    "L1": {
+      "formats": [
+        "image/webp",
+        "image/apng"
+      ],
+      "files": {
+        "idle": "polybot-idle-192.webp",
+        "listening": "polybot-listening-192.webp",
+        "thinking": "polybot-thinking-192.webp",
+        "working": "polybot-working-192.webp",
+        "speaking": "polybot-speaking-192.webp",
+        "needs-you": "polybot-needs-you-192.webp",
+        "error": "polybot-error-192.webp",
+        "offline": "polybot-offline-192.webp",
+        "glad": "polybot-glad-192.webp",
+        "curious": "polybot-curious-192.webp",
+        "sheepish": "polybot-sheepish-192.webp"
+      }
+    }
+  },
+  "integrity": {
+    "celebrate.vrma": "sha256-RVU4I0B56bNM0yx7+KZ86raeq7MGNGfSBgvzu796gzo=",
+    "curious.vrma": "sha256-W1quG8luzcIG/G/c5Z9DcTcziRQJz3dq9TggAjgR9xc=",
+    "error.vrma": "sha256-YLeOYk1Nre1D91XiwXpn6oAllD03CeYsxvIqS8T9y6M=",
+    "glad.vrma": "sha256-9Ian4xRMAeIf97UAEW0c748NzvPpF1TFB8JgLFsE3uI=",
+    "greet.vrma": "sha256-fNb/W/uITkGoreHVuf2rjx2QlkHJYre0DsahhgdHLe0=",
+    "idle.vrma": "sha256-JI4w6/Zw8VSCgcU9wZLJ9bTSIOTwIH2oCc6UKYZVoMc=",
+    "listening.vrma": "sha256-4e0eNfadraSqdwQxRnJGUVej1NYcTHuu3oJSRvHgwxU=",
+    "needs-you.vrma": "sha256-HnVG/a7KJ9FzcZz7olg8+PQr1moAuJwVxXVXrBJmxj0=",
+    "offline.vrma": "sha256-Q3LRj512boJF9HTjJ7JqjvoLd2omEnqto3uBQTfH0uE=",
+    "polybot-curious-192.apng": "sha256-3NeFpa7TUOJPearBLEpB0hiFiXxwT4MzkvHOLIlJpbE=",
+    "polybot-curious-192.webp": "sha256-fassrsaJhUsWFHEfvO80atJEHbsj5wsGfubwj9gaLEs=",
+    "polybot-curious-512.png": "sha256-5wT4LyN2R2a0DJDJeV8pu18S2fCsiRumIfpmaI6i+jo=",
+    "polybot-curious-64.png": "sha256-Wo5PWApDSrBDzI1zLGAOY1Hp/T7Gs0a6WuUoZfBQtJo=",
+    "polybot-curious.png": "sha256-4AhZ6MKrrPUNMBahB5wKaRpv8l7Fm5q/Xd4R2WeA2BY=",
+    "polybot-error-192.apng": "sha256-1FF6YlgaqaRwsceuSSiQFdG7PBN6GqonSGZgymSWxA4=",
+    "polybot-error-192.webp": "sha256-lMu+LOSc6nnyHkFY2smZsttqjFXj2Dnogjr17G3q6Oo=",
+    "polybot-error-512.png": "sha256-ViPDQTW9+KDDvKIajW/Zy8Ryhz48C8eqSvEsc1DLT7I=",
+    "polybot-error-64.png": "sha256-B9lCZTBsd3sx+9K+QaiYKGOsnnnGuNJQcCQdDYMHUSU=",
+    "polybot-error.png": "sha256-sjwwa7bJmnq7KgaPHvijQkIUlOn/QOzDzEBZ7JRk3nI=",
+    "polybot-glad-192.apng": "sha256-SyXSsaxBEdMygNMe97CgbRBdiy/O/KfhrtKw8/2eP3A=",
+    "polybot-glad-192.webp": "sha256-AhRHGe3K4Anrhl3P+vZluAtj5bxRs+jTRi1R0oC5Lgc=",
+    "polybot-glad-512.png": "sha256-FHarEt95NV/vD3kJEI7xdNvkMBP+N+ZhVwW0HjSJFcs=",
+    "polybot-glad-64.png": "sha256-H54c/bdp+iDUjldYfBLO6UBrjhKtF/SYLR7LCRmW1ZE=",
+    "polybot-glad.png": "sha256-7UtE11GKwaFaZKhszVEHjjXhKMbLudwWCshDiQbm0oY=",
+    "polybot-idle-192.apng": "sha256-6ZyuKG0jp5jesuMoYFIp5yzWF8TJqecTm8uzKaV1RBQ=",
+    "polybot-idle-192.webp": "sha256-/L5vNCmm2OLWTWjXrByobCSS5iDiOU/ld5bR5Bxnokk=",
+    "polybot-idle-512.png": "sha256-ylVLvdeWaDr4FEHxWINfYb3JYKupmg2RcMy1OTQmeM0=",
+    "polybot-idle-64.png": "sha256-PQtCvdHjBtp90MkaO/6QYs/q2y3OUZm8DmtZwhZGe8g=",
+    "polybot-idle.png": "sha256-s7294YB8kSk9l56WqiQ5S+obZSVB9hFxeq4M/AcZrY0=",
+    "polybot-listening-192.apng": "sha256-09DwBtLPiAa34ChkZM6v4DaA4w/D4uxlKArrbEXymuc=",
+    "polybot-listening-192.webp": "sha256-ZuPhGTkT6UFkHrAeoPFIFafLiJXWOhW9i0L1aqZ8B+c=",
+    "polybot-listening-512.png": "sha256-uxHeJUFtuvDs7vozZiEa+SEQmLh9d3DHP7X61bd8sBI=",
+    "polybot-listening-64.png": "sha256-sFICAKLAEukCwP72neV92imrhNKKpJetsZTUx3cx3EQ=",
+    "polybot-listening.png": "sha256-O4T87DdVrWtXg6DTJxquyEIjvfXcHsHNtaY5CdC6OBg=",
+    "polybot-needs-you-192.apng": "sha256-H2SbpqbvusQYlycKHsS0uTiZ4lSdngDLnpJlxqF5lnY=",
+    "polybot-needs-you-192.webp": "sha256-t+sPAk4M8CsET+LLQP6bgPCrsBsKLr2iwiTOXXbe+CI=",
+    "polybot-needs-you-512.png": "sha256-faa/gzE2zle3KLMnSCBPpDfHskPQH/0Q+w9G51rvSYg=",
+    "polybot-needs-you-64.png": "sha256-o6jHPcQiH3oSYrfl8iEkjvs0fII3oHnBUl5/j1RxpVA=",
+    "polybot-needs-you.png": "sha256-lQXs7rXpvnjqmHLJvK4/zQNziWq3VigsWNa4sQxRoRI=",
+    "polybot-offline-192.apng": "sha256-ndofeKF7Q8EDDFnPMx/k/6hlh/aUIO9EQaRaBYOX4Rg=",
+    "polybot-offline-192.webp": "sha256-TmmGTR0xUGNYGgA+AKdstXzXokssdTtwKVWnFR+acns=",
+    "polybot-offline-512.png": "sha256-KA1BsXXnG1n20LODIfuUvZpOubbQtFtgcKSJDtbh+lo=",
+    "polybot-offline-64.png": "sha256-j1LZnhjnshtp87qPldKCyY08nD+5wARE688sViCZDpM=",
+    "polybot-offline.png": "sha256-AeOjDCPhSu239PPe8TvMU4GFeT1MBpWpCgQCN5j5UhU=",
+    "polybot-sheepish-192.apng": "sha256-nb9EVBs+gJaRU4xzIxNd6XVRkoHpcBlUtJeA91x9igk=",
+    "polybot-sheepish-192.webp": "sha256-pa8MLmh1peYC4Ekj3ADlEObbzLwYSjh2ZtKKK2n+3ME=",
+    "polybot-sheepish-512.png": "sha256-gt0YrYQcc/sT02qlA/qMGUcE3wNgEYuSgG5iouYbSjk=",
+    "polybot-sheepish-64.png": "sha256-JJp6dfCX7ohhH+R86UzknqER5qwMuaJc/oAX8VSb4po=",
+    "polybot-sheepish.png": "sha256-NyxWSb/sh+G6RCvDDHWPwqfMZ5jqJdrNZn5p7NmrWMY=",
+    "polybot-speaking-192.apng": "sha256-dO2rPvn1z8L8X09GothpUA7RWEhvxaLMk2mUvFBjv58=",
+    "polybot-speaking-192.webp": "sha256-D/rTudIhLFbqiSxJghH1lSgTJWzJ494+IZ5ahuK0aRw=",
+    "polybot-speaking-512.png": "sha256-pQqgzUBpyxHpnDSV1LBgw4cPtDnpzwCxkQCgdgmE3gU=",
+    "polybot-speaking-64.png": "sha256-TCg9e+f9GnxRIdcmEBF0L5m5Pc9ofb5Nu8tlCtZwkxA=",
+    "polybot-speaking.png": "sha256-Jmljve91iKAw2L/VFfwmh+MROGcR7Lw7aqDNAXt8XXw=",
+    "polybot-thinking-192.apng": "sha256-+wmbssEX6l4wk3KNlENNwNuXP8WSZoIli3FMbmqbAAg=",
+    "polybot-thinking-192.webp": "sha256-V1aCbv2OXVi+xJTT456XGGmqZk18ivaX6e+WaUmtjQA=",
+    "polybot-thinking-512.png": "sha256-i5ynMOZ1owglIE3CxB4ugAMF0XD/0R8e8e4I3zVYxTQ=",
+    "polybot-thinking-64.png": "sha256-mtlI8iH7wafLh2LNRdn50+MDBNfxiF5W7+fkyxp4Zjk=",
+    "polybot-thinking.png": "sha256-onqxkI0gCz1r4974GdfpRqAt85W7YAmtiCvNXGLysJY=",
+    "polybot-working-192.apng": "sha256-oqwo8q3M9Zk319rChqOYyvdQAYZlcLVU6ZpoDJLcF7k=",
+    "polybot-working-192.webp": "sha256-UMzZQdfSGktFLcTpNB5bjDOR+mj/HavxJEbZiqzGt1w=",
+    "polybot-working-512.png": "sha256-e2SKMUYzfg9jSA2m7z4/9unYBOiBoUtq0/Jqw/rTGLg=",
+    "polybot-working-64.png": "sha256-1Sysuin56Jm7POV5W44CBhHe7TEqFx1YkmQc2m1r8Q4=",
+    "polybot-working.png": "sha256-HSbdJ9zxpdGLj98OiDwTOM6WwC2yPmi99kBZaovD22Q=",
+    "polybot.vrm": "sha256-4lW6zg196LX8kHVu/IPhZwgObbl2kvI2I/7F8cZ8Qj0=",
+    "sheepish.vrma": "sha256-MbCfZgtJn7frHTCWwUntfEKo20Tw3QL9TQfYMXRKxFo=",
+    "speaking.vrma": "sha256-dJ1UW0LldTYOcFQQMilRu8WS59bZuHT6f5v/uHIwjvk=",
+    "thinking.vrma": "sha256-DacyH+OLfL7S4/DNB/D8l8aRoJQ+g3W3RGTSAgr+eb8=",
+    "walk.vrma": "sha256-QElxq7LirS63vAjQzZc51xJIO2E7jpemZJZrKm32/w8=",
+    "working.vrma": "sha256-pxIs2ZgjJ5IkcTxU0nJbZUEDm6EEtT+mnyBbS2gupo4="
+  }
+}
