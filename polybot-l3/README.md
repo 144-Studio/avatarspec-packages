@@ -4,7 +4,7 @@ Polybot is a small robot by Polygonal Mind, released under CC0. This package mak
 
 ## See it
 
-The 3D demo is in [`../../demo/3d/`](../../demo/3d/). From the root of the specification repository, fetch its libraries once, then serve the folder:
+The 3D demo is in [`demo/3d/`](https://github.com/144-Studio/avatarspec/tree/main/demo/3d) in the specification repository. From the root of that repository, fetch its libraries once, then serve the folder:
 
 ```sh
 npm ci --ignore-scripts
@@ -43,7 +43,7 @@ These are the VRM 1.0 names, as three-vrm exposes them for this file.
 
 The model ships no animations, so the clips are made for this package: one VRM Animation file (`.vrma`) each, as SPEC §7.6 allows. Any host that loads VRM Animation can play them, on this model or on another VRM humanoid. They carry the body's motion, the blink and the talking mouth. The faces that a mood or `offline` holds are in `body.expressions`.
 
-The source of the clips is [`../../demo/3d/clips.json`](../../demo/3d/clips.json): a held pose for each clip, with motion on top. `packages/tools/vrm/export-clips.mjs` writes the files from it. The 3D demo plays that source directly, so it does not need a VRM Animation loader. The source format is the demo's own and is not part of the specification.
+The source of the clips is [`demo/3d/clips.json`](https://github.com/144-Studio/avatarspec/blob/main/demo/3d/clips.json) in the specification repository: a held pose for each clip, with motion on top. `packages/tools/vrm/export-clips.mjs` writes the files from it. The 3D demo plays that source directly, so it does not need a VRM Animation loader. The source format is the demo's own and is not part of the specification.
 
 | Kind | Names in `body.clips` |
 |---|---|
