@@ -44,3 +44,7 @@ jobs:
       - name: Schemas and manifests
         run: node tools/validate.mjs
         working-directory: spec
+
+      - name: Fallback renderer cleanup tests
+        run: node --test packages/tools/vrm/test/
+        working-directory: spec
