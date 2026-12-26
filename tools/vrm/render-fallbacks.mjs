@@ -16,14 +16,14 @@
 //
 // Licence: Apache-2.0.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clipFor } from '../../../demo/3d/clips.js';
 import { verifyVendor } from '../../../tools/3d/copy-vendor.mjs';
 import { BUDGET } from '../convert/lib/checks.mjs';
-import { launch, serve } from './browser.mjs';
+import { withBrowser } from './browser.mjs';
 
 // The specification repository, which mounts this one at packages/ and holds demo/3d/.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -166,16 +166,9 @@ async function loop(drawn, seconds, name, rest) {
 async function render() {
   const files = new Map(), rows = [], stills = {};
   let worst = 0;
-  mkdirSync(join(ROOT, '.temp'), { recursive: true });
-  const profile = mkdtempSync(join(ROOT, '.temp', 'render-fallbacks-'));
-  const clean = () => rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-  const quit = () => process.exit(130); // the exit handler of launch() stops the browser
-  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, quit);
-  let server, browser, versions;
-  try {
-    server = await serve(ROOT);
-    browser = await launch(resolve(browserPath), profile);
-    await browser.open(`${server.origin}/packages/tools/vrm/capture.html`, '!!window.fallbacks');
+  let versions;
+  await withBrowser({ root: ROOT, path: resolve(browserPath), temp: join(ROOT, '.temp') }, async ({ origin, browser }) => {
+    await browser.open(`${origin}/packages/tools/vrm/capture.html`, '!!window.fallbacks');
     const page = await browser.evaluate(`fallbacks.open('../../polybot-l3/', ${JSON.stringify(FRAMING)})`);
     versions = `${await browser.version()}, ${page.renderer}`;
     for (const s of [...STILL_SIZES, LOOP.size]) if (!page.square || page.size % s) throw new Error(`the ${page.size} px drawing does not divide into ${s} px`);
@@ -210,12 +203,7 @@ async function render() {
       rows.push([name, ...STILL_SIZES.map((s) => kb(files.get(`${base}-${s}.png`).length)), kb(rest.png.length), kb(l.webp.length), kb(l.apng.length), String(l.frames), `${clip.seconds} s`]);
     }
     for (const p of new Set(browser.problems)) check(false, `page: ${p}`);
-  } finally {
-    await browser?.close();
-    await server?.close();
-    clean();
-    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.off(signal, quit);
-  }
+  });
   for (const [i, a] of NAMES.entries()) for (const b of NAMES.slice(i + 1)) check(!stills[a].equals(stills[b]), `${a} and ${b} are the same picture`);
   return { files, rows, versions, worst };
 }

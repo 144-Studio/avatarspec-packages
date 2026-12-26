@@ -1,6 +1,7 @@
 // A loopback static server and a headless Chromium driven over the DevTools protocol, with nothing beyond Node.
 
 import { spawn } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, sep } from 'node:path';
@@ -28,8 +29,9 @@ export async function serve(root) {
   return { origin: `http://${host}`, close: () => new Promise((ok) => { server.close(ok); server.closeAllConnections(); }) };
 }
 
-/** Start our own browser with its own profile folder. close() stops that process and no other. */
-export async function launch(path, profile) {
+/** Start our own browser with its own profile folder. close(), or aborting `signal`, stops that process and no other. */
+export async function launch(path, profile, signal) {
+  signal?.throwIfAborted();
   const child = spawn(path, [
     '--headless', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', `--user-data-dir=${profile}`,
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--force-color-profile=srgb', '--force-device-scale-factor=1', '--window-size=1100,1100',
@@ -39,11 +41,13 @@ export async function launch(path, profile) {
   const gone = new Promise((ok) => { child.once('exit', ok); child.once('error', ok); });
   const kill = () => child.kill('SIGKILL');
   process.once('exit', kill);
+  signal?.addEventListener('abort', kill);
   let socket;
   const close = async () => {
     socket?.close();
     if (child.pid) { kill(); await gone; }
     process.off('exit', kill);
+    signal?.removeEventListener('abort', kill);
   };
   try {
     const url = await new Promise((ok, fail) => {
@@ -102,4 +106,36 @@ export async function launch(path, profile) {
       }
     },
   };
+}
+
+// What a shell reports for a process stopped by each signal.
+const EXIT_CODES = { SIGINT: 130, SIGTERM: 143, SIGHUP: 129 };
+
+/**
+ * Call work({ origin, browser }) with a server for `root`, a browser and a throwaway profile folder inside `temp`, and
+ * return its result. All three are gone afterwards, whether work returns, throws or is interrupted. On Ctrl-C, or
+ * another request to stop, the process exits after the cleanup, so nothing after this call runs.
+ */
+export async function withBrowser({ root, path, temp }, work) {
+  mkdirSync(temp, { recursive: true });
+  const stop = new AbortController();
+  let code = 0;
+  const interrupt = (name) => { code ||= EXIT_CODES[name]; stop.abort(new Error(`stopped by ${name}`)); };
+  // Kept until the cleanup is done, so a second Ctrl-C does not cut it short.
+  for (const name of Object.keys(EXIT_CODES)) process.on(name, interrupt);
+  const interrupted = new Promise((_, fail) => { stop.signal.addEventListener('abort', () => fail(stop.signal.reason)); });
+  interrupted.catch(() => {}); // it can fail before anything waits for it
+  const profile = mkdtempSync(join(temp, 'render-fallbacks-'));
+  let server, browser;
+  try {
+    server = await serve(root);
+    browser = await launch(path, profile, stop.signal);
+    return await Promise.race([work({ origin: server.origin, browser }), interrupted]);
+  } finally {
+    await browser?.close();
+    await server?.close();
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); // the browser's helpers may still be stopping
+    for (const name of Object.keys(EXIT_CODES)) process.off(name, interrupt);
+    if (code) process.exit(code);
+  }
 }
