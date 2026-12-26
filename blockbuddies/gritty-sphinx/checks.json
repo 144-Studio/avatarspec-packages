@@ -1,0 +1,47 @@
+{
+  "package": "blockbuddies/gritty-sphinx",
+  "tool": "tools/convert/inputs/blockbuddies/make.mjs",
+  "source": {
+    "stills": "1.8.1",
+    "speaking": "1.10.0",
+    "loops": "1.9.0"
+  },
+  "result": "pass",
+  "checks": [
+    {
+      "id": "svg-output",
+      "status": "pass",
+      "detail": "all 10 SVG stills pass the §7.4 content rule"
+    },
+    {
+      "id": "l1-loops",
+      "status": "pass",
+      "detail": "10 endless loops at 512 px, ≤ 3 s, ≤ 30 fps; frame 0 matches the 512 px still (pixel for pixel)"
+    },
+    {
+      "id": "budget",
+      "status": "pass",
+      "detail": "largest: 512 px 17.7 KB (≤ 100 KB), SVG 1.6 KB (≤ 128 KB); L0 set 255.8 KB (≤ 512 KB); loop 249.8 KB (≤ 524.3 KB); L1 set 1331.8 KB (≤ 2 MB)"
+    },
+    {
+      "id": "schema",
+      "status": "pass",
+      "detail": "avatar.json validates against schema/0.1/avatar.json (JSON Schema 2020-12, ajv)"
+    },
+    {
+      "id": "paths",
+      "status": "pass",
+      "detail": "51 manifest paths are relative, safe (§7.1) and exist"
+    },
+    {
+      "id": "integrity",
+      "status": "pass",
+      "detail": "51 integrity entries cover every file and match"
+    },
+    {
+      "id": "size",
+      "status": "pass",
+      "detail": "53 files, 1.60 MB"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "$comment": "Art: Block Buddies by 144 Studio, released under CC0 1.0. Every file is copied unchanged from the published tree named in upstream and matches the sha256 that /r/PUBLISHED.json records for it. The names and marks are not licensed (TRADEMARKS.md). listening has no pose of its own and falls back to idle.",
+  "avatarSpec": "0.1",
+  "kind": "instance",
+  "id": "urn:avatarspec:blockbuddies:0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d",
+  "name": "Gritty Sphinx",
+  "description": "Gritty Sphinx, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
+  "levels": [
+    "L0",
+    "L1"
+  ],
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "color": {
+    "ground": "#7644ae"
+  },
+  "assets": {
+    "L0": {
+      "formats": [
+        "image/svg+xml",
+        "image/png"
+      ],
+      "files": {
+        "idle": "tile.svg",
+        "thinking": "tile-thinking.svg",
+        "working": "tile-working.svg",
+        "speaking": "tile-speaking.svg",
+        "needs-you": "tile-needs-you.svg",
+        "error": "tile-error.svg",
+        "offline": "tile-offline.svg",
+        "glad": "tile-glad.svg",
+        "curious": "tile-curious.svg",
+        "sheepish": "tile-sheepish.svg"
+      },
+      "sizes": {
+        "image/png": [
+          128,
+          256,
+          512
+        ]
+      },
+      "purpose": [
+        "any"
+      ]
+    },
+    "L1": {
+      "formats": [
+        "image/webp"
+      ],
+      "loop": {
+        "seconds": 3,
+        "frame0": "rest"
+      },
+      "files": {
+        "idle": "tile-idle-512.webp",
+        "thinking": "tile-thinking-512.webp",
+        "working": "tile-working-512.webp",
+        "speaking": "tile-speaking-512.webp",
+        "needs-you": "tile-needs-you-512.webp",
+        "error": "tile-error-512.webp",
+        "offline": "tile-offline-512.webp",
+        "glad": "tile-glad-512.webp",
+        "curious": "tile-curious-512.webp",
+        "sheepish": "tile-sheepish-512.webp"
+      }
+    }
+  },
+  "motion": {
+    "reducedMotion": "frame0",
+    "maxFps": 30
+  },
+  "budget": {
+    "L1": {
+      "bytesPerAsset": 307200,
+      "fps": 30
+    }
+  },
+  "upstream": {
+    "name": "Block Buddies",
+    "creator": "144 Studio",
+    "url": "https://blockbuddies.io/",
+    "source": "https://blockbuddies.io/r/1.8.1/av/0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d/",
+    "version": "stills bb-render 1.8.1, speaking bb-render 1.10.0, loops bb-render 1.9.0; genome v1, names v1",
+    "published": "https://blockbuddies.io/r/PUBLISHED.json",
+    "license": "CC0-1.0"
+  },
+  "license": {
+    "code": "MIT",
+    "art": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "marks": "TRADEMARKS.md",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "integrity": {
+    "TRADEMARKS.md": "sha256-tR1m+nb23XuIVh/ohsMx3tMJGkwb5onRXxVpXYlnIWs=",
+    "tile-128.png": "sha256-K9lEJczNP92jr2yKkHdvySoqoEgSGfWuvPEVlncjbUI=",
+    "tile-256.png": "sha256-vb4flAoHVh+p1GQ0vjJvHzbyEUIaHiRlgjXtTNzJLEQ=",
+    "tile-512.png": "sha256-I7Ox+qx+1EhjPdmD7tJ1bUYS1oaMlzgobZZziXtyRLY=",
+    "tile-curious-128.png": "sha256-nJI8zEL88bsG7mVn97QPY9vtubBUfS5fOmAHEYS+GE8=",
+    "tile-curious-256.png": "sha256-jW/nIxUZSBqB6YEHR9hKqMntj3j3Hfb/J1OhGSIUj7g=",
+    "tile-curious-512.png": "sha256-Y0m1EsnMXnNjzOJTo3aAfO+A6ajb8ifFr80SLiNKNlQ=",
+    "tile-curious-512.webp": "sha256-QZfhczsz3FuopJbb1Xj83k1ADWiSWYNTGTIr/TIOxys=",
+    "tile-curious.svg": "sha256-K87wDqNOxBr9Zcs84DeoS5p1blGiOtWbekXZHYalecI=",
+    "tile-error-128.png": "sha256-JpEHXY1GQPsFjS8y1JYQYMhjGn8lvKJm1nUdvOsMZO8=",
+    "tile-error-256.png": "sha256-jxJhh+PMY5jRhNHA9VyduBF4UifzkGVd1Pu5iyxJ3lY=",
+    "tile-error-512.png": "sha256-vxdUCQqocgNu2X/yZ+HUYnNhrjiihRtMvH1JF2mwRYk=",
+    "tile-error-512.webp": "sha256-NHkoJIy64h8DyP+CJCLs+pPcPUO/PJNXz5yfVue8OEM=",
+    "tile-error.svg": "sha256-XKDGyvq+0eQbftr75hAWg8HfXJ3iVH+doycAQwmSnMY=",
+    "tile-glad-128.png": "sha256-GqKtgmVprDOQHUq4GNV95vHQ23W0oQKSeliJdXjfOUg=",
+    "tile-glad-256.png": "sha256-9ncL3QePtfYf1pOSbFzCx/GNVElAd5Hh0mRWeHlOMJU=",
+    "tile-glad-512.png": "sha256-LQdVDJUJPmzrHYJRyWcfi18Ogvynn4OnzKmB9TEw3n4=",
+    "tile-glad-512.webp": "sha256-TMRR3NOCnE0ILRsDh/WELIc40pxXn7s096dDsL5+WuA=",
+    "tile-glad.svg": "sha256-uIvL+9BOF1PTMPGypRhQqHFAY0xXDbLclgc/tbnuDLk=",
+    "tile-idle-512.webp": "sha256-YrAGduegW8a/Sls8uNpir6mB23tvxocjnL7afEb1t+A=",
+    "tile-needs-you-128.png": "sha256-QgBKjUTr//7CkTZE8KwJnGjI2WHh3wOc8Pk9K0cS+ds=",
+    "tile-needs-you-256.png": "sha256-vHwXwMDyKHJfQoj9Zw6Bj6ViRiLeLJwHKimF6SpUiB8=",
+    "tile-needs-you-512.png": "sha256-ovvRzKShNCzy2spWGvR2+wOf3j1uSRoe7zI2R40knWo=",
+    "tile-needs-you-512.webp": "sha256-sFYiXtabhHg8HKA1SbGbTIccrJVXVOJ8bsQJHmDHolo=",
+    "tile-needs-you.svg": "sha256-RB0nFexU+023Q77unvtb66Cv4M4xHarHmzOdUHiobQc=",
+    "tile-offline-128.png": "sha256-xPeUf/tlyYxUfUyBFFXGQyQeg6CsWw+s1byP21W+t74=",
+    "tile-offline-256.png": "sha256-FHI32oWJ7xXc4k07osUhQXh/32CK7Z3Bh2T71oYZhIQ=",
+    "tile-offline-512.png": "sha256-JZle+RGA2j0zQteKuOgKF40Etr3VZ6sIN+j9Tm8QpWA=",
+    "tile-offline-512.webp": "sha256-H1+6RZ596vX34QW8HmfemTikDZpi+Bjgiw/Qvm+xCJQ=",
+    "tile-offline.svg": "sha256-1GH0e5wnBEbIDWZZulbyJl/oZBZ9ROgunWD0x8RGgWs=",
+    "tile-sheepish-128.png": "sha256-rR6mcDtVkVKEGBpv8z1+4qrIk/u98dLUwqH09GumTHY=",
+    "tile-sheepish-256.png": "sha256-qS7+wc26SwW5PvvOHhNOPfSpRqIhDs4t8u3sNMl3IZ8=",
+    "tile-sheepish-512.png": "sha256-BFLH/QyMD4LR/9JDNt2QhL61F6lCTwLytonnV27lTgs=",
+    "tile-sheepish-512.webp": "sha256-x0fxyMKKKGdpCG50MFdQ9dWzeQbR0CZ5lR9YEQ39/es=",
+    "tile-sheepish.svg": "sha256-YyT5CkO0RCZoQSKeCg8Ho0MJz3omcxYccd60kCdqKwg=",
+    "tile-speaking-128.png": "sha256-+xbmw3xRGsLTc0jep3FVM/fsciATCen3C5AjwSo0BX4=",
+    "tile-speaking-256.png": "sha256-bOdO+FbR845kqogK7WG293M1pV3LVJv0yAi75wuPst0=",
+    "tile-speaking-512.png": "sha256-qu2uDu4I6A69kKgdHH0LTBz87GOoK/5aRrMsGYsnmsU=",
+    "tile-speaking-512.webp": "sha256-XZp6t3+LidoqN8xrwzsHiIcdfcXdGu4rvlDZS4faaeM=",
+    "tile-speaking.svg": "sha256-bjuXytnXD75kLJy1Wz/qqJi1SzEptWt34A0NBhko2Ms=",
+    "tile-thinking-128.png": "sha256-pRhIEIcQzHKrMdJRmFccVot4zu9o3g3vSYIv/7NhQRQ=",
+    "tile-thinking-256.png": "sha256-RVz2yc3iI/KgujmMN2Zj8J3Bl5/boiv7mqwV6W506cQ=",
+    "tile-thinking-512.png": "sha256-at7mdvvWJEr+Emt7Q+V9Tzgx3M104CxSpa9hhe+3Mn4=",
+    "tile-thinking-512.webp": "sha256-QXptBU9cUA2q9SjmPlcuTS0y7Z3lTTrHIMrGHLW5vw8=",
+    "tile-thinking.svg": "sha256-zFrssRAGlszkJDalwUz1Cad+fetBjkaLUYKKl5ulHFE=",
+    "tile-working-128.png": "sha256-BHH2qaFeFfGdXguD1ZEwdY7p9Ui1xqmIuAzR8EJLtMA=",
+    "tile-working-256.png": "sha256-AC5BAhYwXDA4dmaBq4OG2Q64JueGaiuoS2Gjr0MnzFE=",
+    "tile-working-512.png": "sha256-dvDcfmal7l3dfT28VAiTwzU0lITNRKKEKT5iGmM0cdo=",
+    "tile-working-512.webp": "sha256-klUkKOzxEd1RWdYlpw0i1qzAizxtDwxdc5VqdM3hn9Y=",
+    "tile-working.svg": "sha256-Z0thhZ9apNe+cchEA6wGdZmQTmwBzz6Cv5l1/+53cxk=",
+    "tile.svg": "sha256-bq8X9MPXlWckE1hZYhU4pguB37F0/TfNzzrKP9pJgII="
+  }
+}

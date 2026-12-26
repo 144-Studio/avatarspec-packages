@@ -32,6 +32,7 @@ Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a
 | [`minimal-l0/`](minimal-l0/) | instance | L0 | every size | The smallest complete package: a hand-drawn disc face |
 | [`toon-adventurer/`](toon-adventurer/) | instance | L0, L1, L2 | 48 px and up (`display.minPx`) | An embodied 2D sprite: Kenney's Toon Characters adventurer with a TexturePacker atlas, walking, the eight core states as body clips, and a greet |
 | [`polybot-l3/`](polybot-l3/) | instance | L0, L1, L3 | 64 px and up (`display.minPx`) | A rigged 3D robot (VRM 0.x), with stills and loops rendered from the model |
+| [`blockbuddies/`](blockbuddies/) | instance, one folder per buddy | L0, L1 | every size | Three published Block Buddies (Heavy Kakapo, Gritty Sphinx, Trench Trawler), stills and loops |
 
 Each package folder holds an `avatar.json` and, except `polybot-l3/`, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
 
@@ -97,6 +98,8 @@ node convert.mjs --all --seeds 100   # a quicker run of rules a and b
 `--deps <dir>` points the converter at a different folder whose `node_modules` holds the same dependencies. The converter validates each manifest against the specification's schema, which it reads from the Avatar Spec checkout this repository is mounted in (the folder above it); run standalone, pass `--spec <dir>` or set `AVATARSPEC_SPEC` to a checkout of the specification. Builds are deterministic: the same inputs give byte-identical packages.
 
 The sprite package rebuilds with `node tools/sprite/build.mjs --src <the pack's Tilesheet folder>`, using the same dependencies and the same `--spec`; see its [README](toon-adventurer/README.md).
+
+The Block Buddies packages rebuild with `node tools/convert/inputs/blockbuddies/make.mjs --from <published /r/ tree>`, with the same `--spec`; see their [README](tools/convert/inputs/blockbuddies/README.md).
 
 The 3D package rebuilds from a checkout of the specification with this repository at `packages/`, because its clip data and its renderer's stage are in the specification's `demo/3d/`: `node packages/tools/vrm/export-clips.mjs`, then `node packages/tools/vrm/render-fallbacks.mjs --browser <path to Chromium>`.
 
