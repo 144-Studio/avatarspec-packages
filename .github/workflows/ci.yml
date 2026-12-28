@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: 144-Studio/avatarspec
-          ref: cd69020cd6a434e521602c342c805dc5291b52b7
+          ref: 0e2dfb754b37a7258ff88d9eb991744eea9d8eaf
           path: spec
           persist-credentials: false
 
@@ -47,4 +47,12 @@ jobs:
 
       - name: Fallback renderer cleanup tests
         run: node --test packages/tools/vrm/test/
+        working-directory: spec
+
+      - name: Package list tests
+        run: node --test packages/tools/catalog/test/
+        working-directory: spec
+
+      - name: Package list is up to date
+        run: node packages/tools/catalog/catalog.mjs --check
         working-directory: spec

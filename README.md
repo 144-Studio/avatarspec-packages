@@ -11,8 +11,10 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
   - `blockbuddies/`, three published Block Buddies as instance packages, one folder each;
   - `polybot-l3/` and `understudy/`, two rigged 3D (L3) robots. They have no `checks.json`; the specification's conformance run checks them.
 - [`PACKAGES.md`](PACKAGES.md): what each package is, what the builds check, and how to rebuild them.
+- [`avatar-catalog.json`](avatar-catalog.json): a list of every package, for programs to read. It is experimental and may change. It is generated, so do not edit it.
 - [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.
 - [`tools/convert/`](tools/convert/): the converter that turns a DiceBear style and a state table into a generator package.
+- [`tools/catalog/`](tools/catalog/): the script that writes the list. Its order, title and owner are in `settings.json` there.
 - [`tools/sprite/`](tools/sprite/): the build of the sprite package.
 - [`tools/vrm/`](tools/vrm/): the clip exporter and the still and loop renderer of the 3D packages.
 
@@ -28,6 +30,12 @@ The tools need Node.js 20 or later and read the specification's schema from the 
 cd tools/convert
 npm ci --ignore-scripts
 node convert.mjs --all            # rebuild every converter package and run every check
+```
+
+After any change to a package, write the list again from the root of this repository. CI fails if it is out of date.
+
+```sh
+node tools/catalog/catalog.mjs
 ```
 
 Builds are deterministic: the same inputs give byte-identical packages. See [`PACKAGES.md`](PACKAGES.md) for the details.

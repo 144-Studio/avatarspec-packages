@@ -1,0 +1,136 @@
+// node --test tools/catalog/test/
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { FILE, SETTINGS, build, text } from '../catalog.mjs';
+
+const TOOL = join(dirname(fileURLToPath(import.meta.url)), '../catalog.mjs');
+const run = (root, ...args) => spawnSync(process.execPath, [TOOL, '--root', root, ...args], { encoding: 'utf8' });
+
+/** A binary glTF file holding only a JSON part. */
+function glb(json) {
+  let body = Buffer.from(JSON.stringify(json));
+  body = Buffer.concat([body, Buffer.alloc((4 - (body.length % 4)) % 4, 0x20)]);
+  const head = Buffer.alloc(20);
+  head.write('glTF', 0, 'latin1'); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + body.length, 8); head.writeUInt32LE(body.length, 12); head.write('JSON', 16, 'latin1');
+  return Buffer.concat([head, body]);
+}
+const vowels = (keys) => ({ extensions: { VRMC_vrm: { expressions: { preset: Object.fromEntries(keys.map((k) => [k, { morphTargetBinds: [{}] }])) } } } });
+const character = (id, more = {}) => ({ avatarSpec: '0.1', kind: 'instance', id, name: id, levels: ['L0'], license: { art: 'CC0-1.0', code: 'MIT' }, assets: { L0: { files: { idle: 'idle.png' } } }, ...more });
+
+function repo(t, packages, config = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'catalog-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (p, v) => { mkdirSync(dirname(join(root, p)), { recursive: true }); writeFileSync(join(root, p), Buffer.isBuffer(v) || typeof v === 'string' ? v : JSON.stringify(v)); };
+  write(SETTINGS, { name: 'test', title: 'Test', owner: { name: 'Test' }, ...config });
+  // Every file gets a hash, unless the manifest says otherwise.
+  for (const [slug, m, files = { 'idle.png': 'x' }] of packages) { write(`${slug}/avatar.json`, { integrity: Object.fromEntries(Object.keys(files).map((f) => [f, 'sha256-x'])), ...m }); for (const [f, v] of Object.entries(files)) write(`${slug}/${f}`, v); }
+  return { root, write };
+}
+
+test('labels come from the package', (t) => {
+  const body = { model: { file: 'm.vrm' }, clips: { 'locomotion.walk': 'walk.vrma' } };
+  const { root } = repo(t, [
+    ['drawn', character('drawn')],
+    ['full', character('full', { body }), { 'idle.png': 'x', 'm.vrm': glb(vowels(['aa', 'ih', 'ou', 'ee', 'oh'])) }],
+    ['silent', character('silent', { body: { model: { file: 'm.vrm' } } }), { 'idle.png': 'x', 'm.vrm': glb(vowels(['aa', 'ih'])) }],
+  ]);
+  const by = Object.fromEntries(build(root).packages.map((p) => [p.slug, [p.format, p.capabilities]]));
+  assert.deepEqual(by, { drawn: ['2d', []], full: ['3d', ['talks', 'walks']], silent: ['3d', []] });
+});
+
+test('a generator is generative, and its card shows its first sample', (t) => {
+  const { root } = repo(t, [['gen', character('gen', { kind: 'generator', assets: undefined, renderer: { type: 'dicebear-definition/3', talkFrames: {} } }), {
+    'samples/index.json': { avatars: [{ name: 'scout', hash: 'aa', index: 'samples/aa/index.json' }] },
+    'samples/aa/index.json': { files: { 'idle.svg': '', 'idle-512.png': '', 'idle-512.webp': '' } },
+    'samples/aa/idle.svg': 'x', 'samples/aa/idle-512.png': 'x', 'samples/aa/idle-512.webp': 'x',
+  }]]);
+  const [p] = build(root).packages;
+  assert.deepEqual(p.capabilities, ['generative', 'talks']);
+  assert.equal(p.renderer, 'dicebear-definition/3');
+  assert.deepEqual(p.preview, { base: 'gen/samples/aa/', seed: 'scout', still: { idle: 'idle-512.png' }, loop: { idle: 'idle-512.webp' } });
+});
+
+test('order comes from the settings, then the rest by folder name', (t) => {
+  const { root } = repo(t, [['a', character('a')], ['b', character('b')], ['set/c', character('c')]], { order: ['set/c'] });
+  assert.deepEqual(build(root).packages.map((p) => p.slug), ['set/c', 'a', 'b']);
+});
+
+test('every problem is reported at once', (t) => {
+  const { root } = repo(t, [['a', character('same')], ['b', character('same')], ['c', character('c'), {}]], { order: ['nope'] });
+  assert.throws(() => build(root), (e) => /"nope".*not a package/.test(e.message) && /b: has the same id as a/.test(e.message) && /c: names a picture that is missing: idle\.png/.test(e.message));
+});
+
+test('--check passes on a fresh list and fails when it is missing or a package changed', (t) => {
+  const { root, write } = repo(t, [['a', character('a')]]);
+  assert.equal(run(root, '--check').status, 1);
+  assert.equal(run(root).status, 0);
+  assert.equal(readFileSync(join(root, FILE), 'utf8'), text(build(root)));
+  assert.equal(run(root, '--check').status, 0);
+  write('a/avatar.json', character('a', { name: 'New name', integrity: { 'idle.png': 'sha256-x' } }));
+  const stale = run(root, '--check');
+  assert.equal(stale.status, 1);
+  assert.match(stale.stderr, /out of date/);
+});
+
+test('a path that leaves its package is refused', (t) => {
+  const up = '../../secret.png', still = (f) => ({ assets: { L0: { files: { idle: f } } } });
+  const { root } = repo(t, [
+    ['still', character('still', still(up))],
+    ['loop', character('loop', { assets: { L0: { files: { idle: 'idle.png' } }, L1: { files: { idle: '/etc/x.webp' } } } })],
+    ['model', character('model', { body: { model: { file: '../m.vrm' } } })],
+    ['gen', character('gen', { kind: 'generator', assets: undefined }), { 'samples/index.json': { avatars: [{ name: 'x', hash: '../..', index: 'samples/x/index.json' }] } }],
+  ]);
+  assert.throws(() => build(root), (e) => ['still', 'loop', 'model', 'gen'].every((s) => e.message.includes(`${s}: has an unsafe path`)));
+});
+
+test('a link is refused wherever it is', (t) => {
+  const { root, write } = repo(t, [['a', character('a')], ['set/b', character('b')]]);
+  write('outside.txt', 'private words');
+  const target = join(root, 'outside.txt');
+  const refused = (at, to = target) => {
+    const link = join(root, at);
+    rmSync(link, { force: true });
+    symlinkSync(to, link);
+    assert.throws(() => build(root), (e) => /link, which is not allowed/.test(e.message) && !e.message.includes('private'), at);
+    rmSync(link);
+  };
+  for (const at of ['a/extra.txt', 'a/.hidden', 'set/b/extra.txt', 'set/c', 'd', FILE]) refused(at);
+  refused('a/folder', join(root, 'set'));
+  refused('a/nowhere', join(root, 'missing'));
+  assert.equal(build(root).packages.length, 2);
+  refused('a/idle.png');
+  write('a/idle.png', 'x');
+  for (const slug of ['a', 'set/b']) { refused(`${slug}/avatar.json`, join(root, 'missing')); write(`${slug}/avatar.json`, character(slug, { integrity: { 'idle.png': 'sha256-x' } })); refused(`${slug}/avatar.json`); write(`${slug}/avatar.json`, character(slug, { integrity: { 'idle.png': 'sha256-x' } })); }
+});
+
+test('a folder name that is not a plain path is refused', (t) => {
+  const { root } = repo(t, [['javascript:x', character('x')], ['a%2e b', character('y')], ['set/c:d', character('z')]]);
+  assert.throws(() => build(root), (e) => e.message.match(/has an unsafe path/g)?.length === 3);
+});
+
+test('a file without a hash is refused', (t) => {
+  const { root } = repo(t, [
+    ['none', character('none', { integrity: undefined })],
+    ['one', character('one', { integrity: { 'idle.png': 'sha256-x' } }), { 'idle.png': 'x', 'more.svg': 'x' }],
+    ['gen', character('gen', { kind: 'generator', assets: undefined, integrity: { 'samples/index.json': 'sha256-x', 'samples/aa/index.json': 'sha256-x' } }), {
+      'samples/index.json': { avatars: [{ name: 'x', hash: 'aa', index: 'samples/aa/index.json' }] },
+      'samples/aa/index.json': { files: { 'idle.svg': '' } }, 'samples/aa/idle.svg': 'x', 'samples/aa/extra.svg': 'x',
+    }],
+    ['fine', character('fine', { integrity: { 'idle.png': 'sha256-x' } }), { 'idle.png': 'x', 'README.md': 'x', 'LICENCES.md': 'x', 'checks.json': '{}' }],
+  ]);
+  assert.throws(() => build(root), (e) => {
+    assert.deepEqual(e.message.split('\n').sort(), ['gen: has no hash for samples/aa/extra.svg', 'none: has no hash for idle.png', 'one: has no hash for more.svg']);
+    return true;
+  });
+});
+
+test('members the list does not check are left out', (t) => {
+  const { root } = repo(t, [['a', character('a', { version: { x: 1 }, tags: 'not a list', creator: { url: 'javascript:x' } })]]);
+  const [p] = build(root).packages;
+  for (const member of ['version', 'tags', 'creator']) assert.equal(member in p, false, member);
+});
