@@ -134,7 +134,12 @@ export async function withBrowser({ root, path, temp }, work) {
   } finally {
     await browser?.close();
     await server?.close();
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); // the browser's helpers may still be stopping
+    // The browser's helpers may still be stopping, and writing here. rmSync's own maxRetries does not cover a folder
+    // that fills up again while it is being emptied.
+    for (let left = 20; ; left--) {
+      try { rmSync(profile, { recursive: true, force: true }); break; } catch (e) { if (!left) throw e; }
+      await new Promise((ok) => { setTimeout(ok, 100); });
+    }
     for (const name of Object.keys(EXIT_CODES)) process.off(name, interrupt);
     if (code) process.exit(code);
   }

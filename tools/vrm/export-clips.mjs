@@ -1,33 +1,37 @@
 #!/usr/bin/env node
-// Writes the clips of packages/polybot-l3/ as VRM Animation files (.vrma: glTF 2.0 with VRMC_vrm_animation 1.0),
-// one per clip, from the source data in demo/3d/clips.json, and updates `budget.L3.bytes` in avatar.json. A clip
+// Writes the clips of a 3D package as VRM Animation files (.vrma: glTF 2.0 with VRMC_vrm_animation 1.0),
+// one per clip, from the source data that characters.mjs names, and updates `budget.L3.bytes` in avatar.json. A clip
 // carries bone rotations, the body's lift as hips movement, the blink and the mouth. A face that a state or mood
 // holds is in the manifest's body.expressions, and dimmed lights are the host's, so neither is in a file.
 //
-//   node packages/tools/vrm/export-clips.mjs        then render-fallbacks.mjs beside it, which renews `integrity`
+//   node packages/tools/vrm/export-clips.mjs [--package <folder name>]        default: polybot-l3
+//
+// Then run render-fallbacks.mjs beside it, which renews `integrity`.
 //
 // Same input, same bytes. Licence: Apache-2.0.
 import { readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { Euler, Quaternion } from 'three';
 import { VOWELS, motionAt, poseOf } from '../../../demo/3d/clips.js';
+import { ROOT, characterOf } from './characters.mjs';
 
-// The specification repository, which mounts this one at packages/ and holds demo/3d/.
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const PACKAGE = join(ROOT, 'packages', 'polybot-l3');
+const argv = process.argv.slice(2);
+if (argv.length && (argv.length !== 2 || argv[0] !== '--package')) { console.error('usage: export-clips.mjs [--package <folder name>]'); process.exit(2); }
+const { folder: PACKAGE, clips: SOURCE } = characterOf(argv[1]);
 const FPS = 30;
-const data = JSON.parse(readFileSync(join(ROOT, 'demo', '3d', 'clips.json'), 'utf8'));
+const data = JSON.parse(readFileSync(join(ROOT, SOURCE), 'utf8'));
 const manifest = JSON.parse(readFileSync(join(PACKAGE, 'avatar.json'), 'utf8'));
 
 // ---------- the skeleton ----------
 // The model's humanoid bones at rest. Its nodes have no rotation or scale, so a bone's offset is its translation;
-// a VRM 0.x body faces -z and a VRM Animation body +z, so x and z are negated.
+// a VRM 0.x body faces -z and a VRM Animation body +z, so x and z are negated. A VRM 1.0 body faces +z already.
 const glb = readFileSync(join(PACKAGE, manifest.body.model.file));
 const model = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
 if (model.nodes.some((n) => n.scale?.some((v) => Math.abs(v - 1) > 1e-4) || (n.rotation && Math.abs(n.rotation[3]) < 0.9999))) throw new Error('the rest pose has rotations or scales; this exporter does not handle them');
 const parentOf = new Map(model.nodes.flatMap((n, i) => (n.children || []).map((c) => [c, i])));
-const bones = model.extensions.VRM.humanoid.humanBones.filter((b) => !/Thumb|Index|Middle|Ring|Little/.test(b.bone));
+const vrm1 = model.extensions.VRMC_vrm, facing = vrm1 ? 1 : -1;
+const named = vrm1 ? Object.entries(vrm1.humanoid.humanBones).map(([bone, { node }]) => ({ bone, node })) : model.extensions.VRM.humanoid.humanBones;
+const bones = named.filter((b) => !/Thumb|Index|Middle|Ring|Little/.test(b.bone));
 const boneAt = new Map(bones.map((b) => [b.node, b.bone]));
 const skeleton = bones.map(({ bone, node }) => {
   const offset = [0, 0, 0];
@@ -36,7 +40,7 @@ const skeleton = bones.map(({ bone, node }) => {
     (model.nodes[at].translation || []).forEach((v, i) => { offset[i] += v; });
     at = parentOf.get(at);
   } while (at !== undefined && !boneAt.has(at));
-  return { bone, parent: at === undefined ? null : boneAt.get(at), offset: [-offset[0] || 0, offset[1], -offset[2] || 0] };
+  return { bone, parent: at === undefined ? null : boneAt.get(at), offset: [facing * offset[0] || 0, offset[1], facing * offset[2] || 0] };
 });
 const hips = skeleton.find((b) => b.bone === 'hips');
 const extents = model.meshes.flatMap((m) => m.primitives.map((p) => model.accessors[p.attributes.POSITION]));
@@ -134,7 +138,7 @@ const files = [...new Set(Object.values(manifest.body.clips).flat())];
 for (const f of readdirSync(PACKAGE)) if (f.endsWith('.vrma') && !files.includes(f)) rmSync(join(PACKAGE, f)); // a clip since renamed
 for (const f of files) {
   const name = f.replace(/\.vrma$/, '');
-  if (name === f || !Object.hasOwn(data.clips, name)) throw new Error(`body.clips names ${f}, which is no clip of demo/3d/clips.json`);
+  if (name === f || !Object.hasOwn(data.clips, name)) throw new Error(`body.clips names ${f}, which is no clip of ${SOURCE}`);
   const bytes = vrma(name, data.clips[name]);
   writeFileSync(join(PACKAGE, f), bytes);
   console.log(`${f.padEnd(18)}${(bytes.length / 1000).toFixed(1).padStart(6)} KB`);

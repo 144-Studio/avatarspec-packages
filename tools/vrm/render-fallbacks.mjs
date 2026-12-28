@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Draws the 2D fallbacks of packages/polybot-l3/ from its 3D model: the L0 stills and the L1 loops, one per core
+// Draws the 2D fallbacks of a 3D package from its model: the L0 stills and the L1 loops, one per core
 // state and mood, with the same stage, model and clips as the 3D demo. Then it updates `assets`, `integrity`,
 // `budget.L0` and `budget.L1` in the package's avatar.json and leaves every other member alone.
 //
 //   node tools/3d/copy-vendor.mjs                                            once, after npm ci
 //   node packages/tools/vrm/render-fallbacks.mjs --browser <path> --deps <dir>
+//   --package <name>  the folder name of the package, one of those in characters.mjs (default: polybot-l3)
 //   --browser <path>  a Chromium or chrome-headless-shell binary (or AVATARSPEC_BROWSER)
 //   --deps <dir>      a folder whose node_modules holds sharp and upng-js, as for packages/tools/convert (or
 //                     AVATARSPEC_CONVERT_DEPS; default: packages/tools/convert)
+//   --only <names>    draw these states and moods alone, as in idle,glad; needs --out
 //   --out <dir>       write the images to this folder instead, and leave the package alone
 //
 // Nothing is written unless every check passes. Every frame is drawn at an exact clip time with a software WebGL
@@ -18,24 +20,17 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, relative, resolve, sep } from 'node:path';
 import { clipFor } from '../../../demo/3d/clips.js';
 import { verifyVendor } from '../../../tools/3d/copy-vendor.mjs';
 import { BUDGET } from '../convert/lib/checks.mjs';
 import { withBrowser } from './browser.mjs';
+import { ROOT, characterOf } from './characters.mjs';
 
-// The specification repository, which mounts this one at packages/ and holds demo/3d/.
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const PACKAGE = join(ROOT, 'packages', 'polybot-l3');
 const STATES = ['idle', 'listening', 'thinking', 'working', 'speaking', 'needs-you', 'error', 'offline'];
 const MOODS = ['glad', 'curious', 'sheepish'];
-const NAMES = [...STATES, ...MOODS];
 
 // ---------- what to draw ----------
-// One framing for every picture, as fractions of the model's height: head to shin. Whole-body framing leaves the
-// face too small to read at 64 px; this keeps the raised hand of needs-you and both hands of working in view.
-const FRAMING = { size: 0.9, y: 0.645 };
 const STILL_SIZES = [64, 512];
 // 10 fps gives the speaking mouth, which changes 5 times a second, two frames for every shape. 192 px is the
 // largest size at which all the loops of one format fit the 2 MB budget at that rate.
@@ -48,9 +43,12 @@ const argv = process.argv.slice(2);
 const flag = (name) => { const i = argv.indexOf(name); return i < 0 ? null : argv.splice(i, 2)[1]; };
 const browserPath = flag('--browser') || process.env.AVATARSPEC_BROWSER;
 const depDirs = [flag('--deps'), process.env.AVATARSPEC_CONVERT_DEPS, join(ROOT, 'packages', 'tools', 'convert')].filter(Boolean).map((d) => resolve(d));
-const outArg = flag('--out');
+const outArg = flag('--out'), only = flag('--only')?.split(',');
 const stop = (message) => { console.error(message); process.exit(2); };
-if (argv.length) stop(`unknown argument: ${argv[0]}\nusage: render-fallbacks.mjs --browser <path> --deps <dir> [--out <dir>]`);
+const { name: PACKAGE_NAME, folder: PACKAGE, files: PREFIX, clips: SOURCE, framing: FRAMING } = characterOf(flag('--package') ?? undefined);
+const NAMES = [...STATES, ...MOODS].filter((n) => !only || only.includes(n));
+if (argv.length) stop(`unknown argument: ${argv[0]}\nusage: render-fallbacks.mjs [--package <name>] --browser <path> --deps <dir> [--out <dir> [--only <names>]]`);
+if (only && (!outArg || NAMES.length !== only.length)) stop('--only takes states and moods, separated by commas, and needs --out');
 if (!browserPath || !existsSync(browserPath)) stop('no browser: pass --browser <path to Chromium or chrome-headless-shell> or set AVATARSPEC_BROWSER');
 const depDir = depDirs.find((d) => existsSync(join(d, 'node_modules', 'sharp')) && existsSync(join(d, 'node_modules', 'upng-js')));
 if (!depDir) stop('sharp and upng-js not found: run npm ci in packages/tools/convert, or pass --deps <dir>');
@@ -61,7 +59,7 @@ const versionOf = (name) => JSON.parse(readFileSync(join(depDir, 'node_modules',
 verifyVendor(ROOT);
 
 const readJson = (file) => JSON.parse(readFileSync(join(PACKAGE, file), 'utf8'));
-const clips = JSON.parse(readFileSync(join(ROOT, 'demo', '3d', 'clips.json'), 'utf8'));
+const clips = JSON.parse(readFileSync(join(ROOT, SOURCE), 'utf8'));
 const body = readJson('avatar.json').body;
 const clipOf = (name) => {
   const clip = clipFor(body, clips, name);
@@ -169,7 +167,7 @@ async function render() {
   let versions;
   await withBrowser({ root: ROOT, path: resolve(browserPath), temp: join(ROOT, '.temp') }, async ({ origin, browser }) => {
     await browser.open(`${origin}/packages/tools/vrm/capture.html`, '!!window.fallbacks');
-    const page = await browser.evaluate(`fallbacks.open('../../polybot-l3/', ${JSON.stringify(FRAMING)})`);
+    const page = await browser.evaluate(`fallbacks.open(${JSON.stringify(`../../${PACKAGE_NAME}/`)}, ${JSON.stringify(`../../../${SOURCE}`)}, ${JSON.stringify(FRAMING)})`);
     versions = `${await browser.version()}, ${page.renderer}`;
     for (const s of [...STILL_SIZES, LOOP.size]) if (!page.square || page.size % s) throw new Error(`the ${page.size} px drawing does not divide into ${s} px`);
     const draw = async (name, times, size) => {
@@ -183,7 +181,7 @@ async function render() {
       check(clip.loop, `${name}: the clip does not loop`);
       check(clip.seconds <= BUDGET.loopSeconds, `${name}: ${clip.seconds} s, more than ${BUDGET.loopSeconds}`);
       check(Math.abs(count / LOOP.fps - clip.seconds) < 1e-9, `${name}: ${clip.seconds} s is not a whole number of frames at ${LOOP.fps} fps`);
-      const base = `polybot-${name}`;
+      const base = `${PREFIX}-${name}`;
       for (const size of STILL_SIZES) {
         const [rgba] = await draw(name, [0], size);
         files.set(`${base}-${size}.png`, (await still(rgba, size, `${base}-${size}.png`)).png);
@@ -248,11 +246,11 @@ mkdirSync(out, { recursive: true });
 for (const [f, b] of files) writeFileSync(join(out, f), b);
 if (!outArg) {
   // Remove pictures an earlier run with other sizes left behind.
-  const ours = new RegExp(`^polybot-(${NAMES.join('|')})(-\\d+)?\\.(png|webp|apng)$`);
+  const ours = new RegExp(`^${PREFIX}-(${NAMES.join('|')})(-\\d+)?\\.(png|webp|apng)$`);
   for (const f of packageFiles()) if (ours.test(f) && !files.has(f)) rmSync(join(PACKAGE, f));
 
   const manifest = readJson('avatar.json');
-  const names = (suffix) => Object.fromEntries(NAMES.map((n) => [n, `polybot-${n}${suffix}`]));
+  const names = (suffix) => Object.fromEntries(NAMES.map((n) => [n, `${PREFIX}-${n}${suffix}`]));
   manifest.assets = {
     L0: { formats: ['image/png'], files: names('.png'), sizes: { 'image/png': STILL_SIZES }, purpose: ['any'] },
     // `files` names the WebP; the APNG beside it has the same name. An array would mean variants, not formats.

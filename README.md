@@ -9,12 +9,12 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
   - `minimal-l0/`, the smallest complete package;
   - `toon-adventurer/`, an embodied 2D (L2) sprite;
   - `blockbuddies/`, three published Block Buddies as instance packages, one folder each;
-  - `polybot-l3/`, a rigged 3D (L3) robot. It has no `checks.json`; the specification's conformance run checks it.
+  - `polybot-l3/` and `understudy/`, two rigged 3D (L3) robots. They have no `checks.json`; the specification's conformance run checks them.
 - [`PACKAGES.md`](PACKAGES.md): what each package is, what the builds check, and how to rebuild them.
 - [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.
 - [`tools/convert/`](tools/convert/): the converter that turns a DiceBear style and a state table into a generator package.
 - [`tools/sprite/`](tools/sprite/): the build of the sprite package.
-- [`tools/vrm/`](tools/vrm/): the clip exporter and the still and loop renderer of the 3D package.
+- [`tools/vrm/`](tools/vrm/): the clip exporter and the still and loop renderer of the 3D packages.
 
 ## Licences
 

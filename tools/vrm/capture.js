@@ -42,9 +42,9 @@ function shrink(size) {
 }
 
 window.fallbacks = {
-  /** Load the package at `base` and frame it. Returns the drawing size and the WebGL renderer's name. */
-  async open(base, framing) {
-    const [manifest, clips] = await Promise.all([json(`${base}avatar.json`), json('../../../demo/3d/clips.json')]);
+  /** Load the package at `base` and the clips at `source`, and frame it. Returns the drawing size and the WebGL renderer's name. */
+  async open(base, source, framing) {
+    const [manifest, clips] = await Promise.all([json(`${base}avatar.json`), json(source)]);
     stage = await createStage(canvas, { modelUrl: base + manifest.body.model.file, body: manifest.body, clips, ground: null, manual: true, framing });
     gl = canvas.getContext('webgl2'); // the stage's own context
     pixels = new Uint8Array(canvas.width * canvas.height * 4);
