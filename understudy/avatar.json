@@ -1,0 +1,321 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "avatarSpec": "0.1",
+  "kind": "instance",
+  "id": "urn:avatarspec:example:understudy",
+  "name": "Understudy",
+  "description": "A rigged 3D character made for Avatar Spec, with a face that shows emotions, and stills and loops rendered from the same model for 2D hosts.",
+  "levels": [
+    "L0",
+    "L1",
+    "L3"
+  ],
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "display": {
+    "minPx": 64,
+    "below": "badge"
+  },
+  "color": {
+    "ground": "#BFE0EF",
+    "stage": "#BFE0EF"
+  },
+  "body": {
+    "model": {
+      "file": "understudy.vrm",
+      "profile": "VRMC_vrm-1.0"
+    },
+    "clips": {
+      "idle": "idle.vrma",
+      "listening": "listening.vrma",
+      "thinking": "thinking.vrma",
+      "working": "working.vrma",
+      "speaking": "speaking.vrma",
+      "needs-you": "needs-you.vrma",
+      "error": "error.vrma",
+      "offline": "offline.vrma",
+      "glad": "glad.vrma",
+      "curious": "curious.vrma",
+      "sheepish": "sheepish.vrma",
+      "greet": "greet.vrma",
+      "celebrate": "celebrate.vrma",
+      "locomotion.idle": "idle.vrma",
+      "locomotion.walk": "walk.vrma",
+      "interact.greet.initiator": "greet.vrma",
+      "interact.greet.responder": "greet.vrma",
+      "interact.celebrate-with.initiator": "celebrate.vrma",
+      "interact.celebrate-with.responder": "celebrate.vrma"
+    },
+    "expressions": {
+      "listening": [
+        [
+          "happy",
+          0.2
+        ]
+      ],
+      "thinking": [
+        [
+          "lookUp",
+          1
+        ],
+        [
+          "lookRight",
+          0.8
+        ],
+        [
+          "sad",
+          0.3
+        ]
+      ],
+      "working": [
+        [
+          "lookDown",
+          1
+        ],
+        [
+          "sad",
+          0.35
+        ]
+      ],
+      "needs-you": [
+        [
+          "surprised",
+          1
+        ],
+        [
+          "sad",
+          0.5
+        ]
+      ],
+      "error": [
+        [
+          "sad",
+          0.8
+        ]
+      ],
+      "offline": [
+        [
+          "blink",
+          1
+        ]
+      ],
+      "glad": [
+        [
+          "happy",
+          1
+        ]
+      ],
+      "curious": [
+        [
+          "surprised",
+          0.6
+        ]
+      ],
+      "sheepish": [
+        [
+          "sad",
+          0.45
+        ],
+        [
+          "happy",
+          0.4
+        ],
+        [
+          "lookDown",
+          0.5
+        ],
+        [
+          "lookLeft",
+          1
+        ]
+      ],
+      "celebrate": [
+        [
+          "happy",
+          1
+        ]
+      ]
+    }
+  },
+  "budget": {
+    "L3": {
+      "tier": "rich",
+      "bytes": 1380816,
+      "triangles": 24460,
+      "bones": 54,
+      "skinnedMeshes": 3,
+      "materials": 2,
+      "textures": 1,
+      "textureSize": [
+        128,
+        8
+      ],
+      "blendshapes": 88
+    },
+    "L0": {
+      "bytes": 330604,
+      "bytesPerAsset": 20546
+    },
+    "L1": {
+      "bytes": 1328782,
+      "bytesPerAsset": 166586,
+      "fps": 10
+    }
+  },
+  "license": {
+    "code": "Apache-2.0",
+    "art": "CC0-1.0",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "title": "Understudy",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "note": "Made for Avatar Spec by our own script. It uses no third-party art."
+  },
+  "assets": {
+    "L0": {
+      "formats": [
+        "image/png"
+      ],
+      "files": {
+        "idle": "understudy-idle.png",
+        "listening": "understudy-listening.png",
+        "thinking": "understudy-thinking.png",
+        "working": "understudy-working.png",
+        "speaking": "understudy-speaking.png",
+        "needs-you": "understudy-needs-you.png",
+        "error": "understudy-error.png",
+        "offline": "understudy-offline.png",
+        "glad": "understudy-glad.png",
+        "curious": "understudy-curious.png",
+        "sheepish": "understudy-sheepish.png"
+      },
+      "sizes": {
+        "image/png": [
+          64,
+          512
+        ]
+      },
+      "purpose": [
+        "any"
+      ]
+    },
+    "L1": {
+      "formats": [
+        "image/webp",
+        "image/apng"
+      ],
+      "files": {
+        "idle": "understudy-idle-192.webp",
+        "listening": "understudy-listening-192.webp",
+        "thinking": "understudy-thinking-192.webp",
+        "working": "understudy-working-192.webp",
+        "speaking": "understudy-speaking-192.webp",
+        "needs-you": "understudy-needs-you-192.webp",
+        "error": "understudy-error-192.webp",
+        "offline": "understudy-offline-192.webp",
+        "glad": "understudy-glad-192.webp",
+        "curious": "understudy-curious-192.webp",
+        "sheepish": "understudy-sheepish-192.webp"
+      }
+    }
+  },
+  "integrity": {
+    "celebrate.vrma": "sha256-yEnD8lsIcdyT3hpqfHJEFi4afzjHTGY/fi8QH4rlAEM=",
+    "curious.vrma": "sha256-M2drSaIYgXafoK9LVgwQIf4RJh+UPJGj2YjROKyJCFs=",
+    "error.vrma": "sha256-q9hxmFuIqzSd3cpmkasTtqudkj+1iaGdvkHb9zK6wmM=",
+    "glad.vrma": "sha256-6PR3c9+Nhj8oGMEPXCSmkJI/1Zta5Hpwkp72GCFhIvY=",
+    "greet.vrma": "sha256-Y6NKb/AftQtK5Qu8pAKu1ICIvT0v70bUlHk1lXkihBA=",
+    "idle.vrma": "sha256-iWpB/iFgCTkDiLcMn8lLnM3dyW+3cWjFkD2Ljf539D8=",
+    "listening.vrma": "sha256-7IYDd0ngdCMSmTQwgXN/pnO5nla1mzMqMddzjE0Rr/0=",
+    "needs-you.vrma": "sha256-iyXk44LXe6M47kX64ZRWLTlRcJUb6Z8nc843kQJQxAU=",
+    "offline.vrma": "sha256-FP4Al3CKmzyZ/75DFlKvKqeQasQ6aIdzuiFYKNPI384=",
+    "sheepish.vrma": "sha256-dLFlw4HgcTKKcrCQOv1EFfC6PigzrLmy06UF5gO4DmI=",
+    "speaking.vrma": "sha256-3EXhUSvpTTGAQURp1gl94b6KePKXl5+DoJRcBWN5OKU=",
+    "thinking.vrma": "sha256-gL6gC+7oLbR1JnzXoCw/s23lufxv1lxUGmbAhCCIQ0o=",
+    "understudy-curious-192.apng": "sha256-QzpbkgFJSAkMN5NofonehmF1jeEewP0BRSJbkx+Djgc=",
+    "understudy-curious-192.webp": "sha256-Aq4oHWgAoOmDCYt/hw8XNWplz9o/XQbEGA/rCysnTeo=",
+    "understudy-curious-512.png": "sha256-ijk+r+mZKaWEBFnPbQvLr1U91HvH8QL2ljC2bdsdmvM=",
+    "understudy-curious-64.png": "sha256-1mjAhMijHmuFgM4T6oy+HHZdIf9whRhHYH8HOTvREeI=",
+    "understudy-curious.png": "sha256-5Cn6/zDc2hhYcBEmRZbUD+0BkCDP/OzO1GblLglZCW8=",
+    "understudy-error-192.apng": "sha256-vBDwsBKCN1AS0xmPSe7Kbzmw/Jdf3y6KH+YvntO5TF0=",
+    "understudy-error-192.webp": "sha256-+7XbJfOk28iA6WW2hPOO+jDWSNPv/Bl5xG9sTfZuAzQ=",
+    "understudy-error-512.png": "sha256-+KR4lXr05rxyWjoJ1EtyiKaW0bbrf0JrF8MvkOoh62k=",
+    "understudy-error-64.png": "sha256-SQF7u1skksOW1IXxYbMox4bGOe67dUeUkXE3/QjHDJw=",
+    "understudy-error.png": "sha256-mZ2HicNio/6NIfXXjFGYSqEODP36WjYKojeDzBG2zvI=",
+    "understudy-glad-192.apng": "sha256-xcEkPi29r8RIcuo8iuoQpA2Pe728Whxwlw/Ql+1OCvo=",
+    "understudy-glad-192.webp": "sha256-F8o0SulrTmH3q0RES2w5h2LlsDyRy3Uiea8BMbY4An4=",
+    "understudy-glad-512.png": "sha256-dW9nzFPVe+scPUsdcDxv5drGu49Al7NwBhecYpWFlFk=",
+    "understudy-glad-64.png": "sha256-oBWQ3tbyrxW6/s9aNBipaP7LlwAutaHLGMz3un/e9pQ=",
+    "understudy-glad.png": "sha256-b/arRXfm0zQx3wRucc1j+x/tgKI3GNfxchGCWYuq/+c=",
+    "understudy-idle-192.apng": "sha256-EvkhJyjkDuQ+ejHCy9HweTYdzTBo9m8EyNw6NdmpEvA=",
+    "understudy-idle-192.webp": "sha256-xujbjDh+qH2ILrCfCp2MYuNhGbjZMSDKHr22Pg6Mp2M=",
+    "understudy-idle-512.png": "sha256-5M8UNqFQ1mG34emWeTaEmZ19W4TFbogHFYk8/waDxog=",
+    "understudy-idle-64.png": "sha256-5+Rqm7ZPzJYKjmSdhdJZQ62lCVA1cm3+M1bl9m+8HtU=",
+    "understudy-idle.png": "sha256-7uYzo7iHBYQz1/0ShbM58kc6ppRgrXBZC+OxkI1cO5c=",
+    "understudy-listening-192.apng": "sha256-e6H/GvIr2s6DWrR7gMNTHHtDa+xcBh18wPBU9PUmXP4=",
+    "understudy-listening-192.webp": "sha256-6LsPbbCMzERyj78EC36CJPEamEoe8OG5O/cxCuHkV2o=",
+    "understudy-listening-512.png": "sha256-odXPf/7ZfxW7Tu03yyFSmiyuqu5ywuVqcyVyudgcbuc=",
+    "understudy-listening-64.png": "sha256-jm+Iz+a/iZZ6LTXWpturvJyELnuPeooH5PPUgv4h2gc=",
+    "understudy-listening.png": "sha256-VfQewCwLkmumWlE2uVhI1nibXwr5BBdl08dYRKEfhEY=",
+    "understudy-needs-you-192.apng": "sha256-s0iyLy0IfHNda+cMFDIt9PDroeZnCy1SnVkTR4WP7GI=",
+    "understudy-needs-you-192.webp": "sha256-bW3v8zKfhPjOLmdU5KraSS0kRBnzNRwLIUgPkLv0+9A=",
+    "understudy-needs-you-512.png": "sha256-wDuq94cZcA7Spp5el3dC86QKpJPKMjuZAs3wWqHCXu0=",
+    "understudy-needs-you-64.png": "sha256-+RmtYIhbTzq+2iU8fFCDqkHBSN3FihVICjuzqMO4ZcY=",
+    "understudy-needs-you.png": "sha256-meLWUISNBFlt21JuNHTcEccH3hICFD45mXdr959/OQ8=",
+    "understudy-offline-192.apng": "sha256-ih1oGZhXLd1RJEAZkp/j3zEaJOyuri/gkYRWFLCEx30=",
+    "understudy-offline-192.webp": "sha256-wi5w3KaUIJo4nibc4fZ9N1WISHPTgtuRA96I3wT3qD8=",
+    "understudy-offline-512.png": "sha256-k6koQbk18GuxprkW5RMXAbdUevL5U9TvUCOAlqVFVZA=",
+    "understudy-offline-64.png": "sha256-v/KRGNahT05nr6e3AWf0mkkI+5gPZtQD8wOtw7PuIj8=",
+    "understudy-offline.png": "sha256-IEHKVK4BmThYk7LSSb3ytVGjktwbWomUj1YIYCdv1Bs=",
+    "understudy-sheepish-192.apng": "sha256-Gdyv8NKZ/EsfY32RtQwiNdRmoWWxjtmBD8bxnkAFdRU=",
+    "understudy-sheepish-192.webp": "sha256-y5HLYhdTrjTbcTjSSnAAAOgd62O8pikMfHwt8dKHvGE=",
+    "understudy-sheepish-512.png": "sha256-KSdb+LxIKb/JqmN6/SMhWsmBTYJeqGmsHp2g98ggDe4=",
+    "understudy-sheepish-64.png": "sha256-zkDg8wiEeEzS0jndlIwjeI436Y43QFULSaT8F9FT2Jc=",
+    "understudy-sheepish.png": "sha256-AYTypYXD+7eL3D6YTIdEigtFeZpejSwU/TdUJBT4s5k=",
+    "understudy-speaking-192.apng": "sha256-Tkj9+cXQx/v4dQfqRzkfb6tvZ1CvMbqpD49Pw+wZ7Y0=",
+    "understudy-speaking-192.webp": "sha256-LoIJD5+YICX7Ru4i6IvtuC8lGmFfsJS0GUEN4i9TKVQ=",
+    "understudy-speaking-512.png": "sha256-v0UxukF6k9eGLwapN/odkTZY/J9t3OvrUjQ6KaUv5mw=",
+    "understudy-speaking-64.png": "sha256-eJkYDuy7X4K8rYunF8oE09yjomJefrnqJhruu+JSB2w=",
+    "understudy-speaking.png": "sha256-6pr9Y7MxnMrx/8krmlvk/lIf+nea/h0NDVwID5K46Hc=",
+    "understudy-thinking-192.apng": "sha256-NgKLuk48pz5q2+iAHQVKQTZxUkZEWpFRLCQpjaqVmeM=",
+    "understudy-thinking-192.webp": "sha256-3amQdgNjhvEbD81Dl/voudeuIhc/hAIHpcUsSFPRLjc=",
+    "understudy-thinking-512.png": "sha256-FXNrEDep8AAWHh59X+HEHiiojX3mUbcelhVUi8+TlQM=",
+    "understudy-thinking-64.png": "sha256-ldZQ01OWkvOAVmszECO7cCjr+X/g6vamMwbO44u4frc=",
+    "understudy-thinking.png": "sha256-bhybK/AWl1C8zUthAJ/P7EE7ehwSHkelZ16TyyRSfWE=",
+    "understudy-working-192.apng": "sha256-auXFoEtcUUuMFvJeGXOOONDEtM736aMi1/8D+wX0iZI=",
+    "understudy-working-192.webp": "sha256-LCFYis0RfvPiPPdBskZ3BxYvEPICl6vOtNrxFGBIsWI=",
+    "understudy-working-512.png": "sha256-KBv3STpclv5Rw22qMOeY5hNWhF1U2O/O8M8YFYZtAXU=",
+    "understudy-working-64.png": "sha256-0cH7fl52isA1wWrQpm0nPktcvxb/kwbSeMXkPyt/ki4=",
+    "understudy-working.png": "sha256-s6AT0zzrCa/6mi5RGctbxmqEaExDA2ridW0v5E647/g=",
+    "understudy.vrm": "sha256-i9tiscDYaOaTD7OgPBizky1wSmADroxErzJh4PIZnDs=",
+    "walk.vrma": "sha256-AeWgzh8KdhB7131X0svSVsvubY7P72yM+VFSLVVg0T8=",
+    "working.vrma": "sha256-H1GrAa7lGCO91US8AeQGXyoJAQuD8Ud9SNTa5sEj6wQ="
+  }
+}

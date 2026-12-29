@@ -1,6 +1,6 @@
 # Sample packages
 
-Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), and an L3 robot whose clips and images come from [`tools/vrm/`](tools/vrm/). Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
+Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), and two L3 robots whose clips and images come from [`tools/vrm/`](tools/vrm/). Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
 
 | Package | Kind | Levels | Sizes | What it shows |
 |---|---|---|---|---|
@@ -32,9 +32,10 @@ Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a
 | [`minimal-l0/`](minimal-l0/) | instance | L0 | every size | The smallest complete package: a hand-drawn disc face |
 | [`toon-adventurer/`](toon-adventurer/) | instance | L0, L1, L2 | 48 px and up (`display.minPx`) | An embodied 2D sprite: Kenney's Toon Characters adventurer with a TexturePacker atlas, walking, the eight core states as body clips, and a greet |
 | [`polybot-l3/`](polybot-l3/) | instance | L0, L1, L3 | 64 px and up (`display.minPx`) | A rigged 3D robot (VRM 0.x), with stills and loops rendered from the model |
+| [`understudy/`](understudy/) | instance | L0, L1, L3 | 64 px and up (`display.minPx`) | A rigged 3D robot (VRM 1.0) whose face shows emotions and all 15 mouth shapes, with stills and loops rendered from the model |
 | [`blockbuddies/`](blockbuddies/) | instance, one folder per buddy | L0, L1 | every size | Three published Block Buddies (Heavy Kakapo, Gritty Sphinx, Trench Trawler), stills and loops |
 
-Each package folder holds an `avatar.json` and, except `polybot-l3/`, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
+Each package folder holds an `avatar.json` and, except `polybot-l3/` and `understudy/`, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
 
 ## The generator packages
 
@@ -64,7 +65,9 @@ The other styles follow the same pattern; the table above says which read at eve
 
 `toon-adventurer/` is the L2 (embodied 2D) sample: one sprite atlas, a `body` block (SPEC.md §7.6) and, under it, the L0 stills and L1 loops lower hosts need, all cut from the same frames. It is built by [`tools/sprite/build.mjs`](tools/sprite/build.mjs), not the converter. Its own [README](toon-adventurer/README.md) maps each clip to its frames, and its `checks.json` lists its checks.
 
-`polybot-l3/` is the L3 (rigged 3D) sample: one VRM 0.x model, its clips as VRM Animation files, and the L0 stills and L1 loops lower hosts need, drawn from the same model and clips. Its [README](polybot-l3/README.md) covers the format, the budget and the design choices.
+`polybot-l3/` is the lighter L3 (rigged 3D) sample: one VRM 0.x model, its clips as VRM Animation files, and the L0 stills and L1 loops lower hosts need, drawn from the same model and clips. Its [README](polybot-l3/README.md) covers the format, the budget and the design choices.
+
+`understudy/` is the L3 sample with a face: a VRM 1.0 model made for Avatar Spec, with emotions, gaze and mouth shapes. It is built the same way, in the `rich` budget tier. Its [README](understudy/README.md) lists the expressions and clips. To rebuild it, run `tools/vrm/export-clips.mjs` and then `tools/vrm/render-fallbacks.mjs`, both with `--package understudy`.
 
 ## What the converter checks
 
