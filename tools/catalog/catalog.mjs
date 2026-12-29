@@ -6,7 +6,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authorLine } from '../origin/origin.mjs';
-import { checkOrigin, hexColor, line, tagList } from '../origin/text.mjs';
+import { checkOrigin, hexColor, items, line, tagList, word } from '../origin/text.mjs';
 
 export const FILE = 'avatar-catalog.json';
 export const SETTINGS = 'tools/catalog/settings.json';
@@ -91,7 +91,7 @@ function pictures({ dir, manifest }) {
   if (manifest.kind === 'generator') {
     const sample = readJson(join(dir, 'samples/index.json')).avatars[0];
     base = `samples/${safe(sample.hash)}/`;
-    seed = sample.name;
+    seed = line(sample.name, 'the name of the first sample', 200);
     const { files } = readJson(join(dir, safe(sample.index)));
     // The PNG and WebP pictures of a face that is drawn with text have no text in them, so its card shows the SVG.
     const svgOnly = 'idle.svg' in files && readFileSync(join(dir, base, 'idle.svg'), 'utf8').includes('<text');
@@ -118,12 +118,15 @@ export function entry(root, slug) {
   const shown = pictures(p), modes = [...new Set([...Object.keys(shown.still), ...Object.keys(shown.loop)])];
   if (!shown.still.idle) throw new Error('has no idle picture');
   for (const f of [...Object.values(shown.still), ...Object.values(shown.loop)]) if (!existsSync(join(dir, shown.base, safe(f)))) throw new Error(`names a picture that is missing: ${shown.base}${f}`);
+  for (const m of modes) word(m, 'the name of a state', /^[a-z0-9][a-z0-9.:-]*$/);
+  const minPx = manifest.display?.minPx ?? 16;
+  if (!Number.isInteger(minPx) || minPx < 8 || minPx > 512) throw new Error('display.minPx is not a whole number from 8 to 512');
   const known = new Set([...STATES, ...MOODS]);
   const { version, summary, tags, origin, renderer, license, color } = manifest;
   if (origin !== undefined) checkOrigin(origin);
   checkLicense(license.art, origin);
   return {
-    id: manifest.id,
+    id: word(manifest.id, 'id', /^[a-z][a-z0-9+.-]*:[!#-;=?-Z_a-z~]+$/i),
     slug,
     manifest: `${slug}/avatar.json`,
     integrity: `sha256-${createHash('sha256').update(readFileSync(file)).digest('base64')}`,
@@ -135,14 +138,14 @@ export function entry(root, slug) {
     ...(origin && { author: authorLine(origin) }),
     format: format(p),
     capabilities: Object.keys(CAPABILITIES).filter((c) => CAPABILITIES[c](p)),
-    levels: manifest.levels,
-    ...(renderer?.type && { renderer: renderer.type }),
+    levels: items(manifest.levels, 'levels', 4).map((l) => word(l, 'a level', /^L[0-3]$/)),
+    ...(renderer?.type && { renderer: word(renderer.type, 'renderer.type', /^(module|[a-z][a-z0-9-]*\/[0-9]+)$/) }),
     states: STATES.filter((s) => modes.includes(s)),
     moods: MOODS.filter((s) => modes.includes(s)),
     events: modes.filter((s) => !known.has(s)),
-    minPx: manifest.display?.minPx ?? 16,
-    ...(color?.ground && { ground: color.ground }),
-    ...(color?.stage !== undefined && { stage: hexColor(color.stage, 'color.stage') }),
+    minPx,
+    ...(color?.ground && { ground: hexColor(color.ground, 'color.ground') }),
+    ...(color?.stage !== undefined && { stage: hexColor(color.stage, 'color.stage').toLowerCase() }),
     license: { art: license.art, code: line(license.code, 'license.code', 200) },
     bytes: files.reduce((n, f) => n + lstatSync(join(dir, f)).size, 0),
     preview: { base: `${slug}/${shown.base}`, ...(shown.seed && { seed: shown.seed }), still: shown.still, loop: shown.loop },
