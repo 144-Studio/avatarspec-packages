@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-moods-states",
-  "name": "Moods (DiceBear) with states",
+  "name": "Moods",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Moods style given the eight core states and three moods as option overrides: the seed sets every identity part, each state pins only the eyes, the mouth and a state mark. The definition is a remix of moods 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/moods/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "moods-states.options.json",
     "expressionParts": [
@@ -231,8 +232,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Moods",
+        "url": "https://www.dicebear.com/styles/moods/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for talking. Changed the timing of the style's own blinking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "moods-states.definition.json": "sha256-SpdMuU2b0YjCM5+fG3CIBt5mw/6N1DTO/eLOwBNGVpU=",
+    "moods-states.definition.json": "sha256-v6Jgkhpr9Lj2qBzNHiL4SFMvAnizczZ7XHRnN1FCknU=",
     "moods-states.options.json": "sha256-DjOFGKAUZxe1l2VYjkKJt7VL7aurVeU7n9MBbA9iow0=",
     "samples/index.json": "sha256-nf7ASsjafFPFr7pwFqJCYs+j2VgpVnPAUMrq4qlxBfo=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-fiDGFeP6iovPpH39TBgLFJEKV8j9GJb1bUGpf91XE9E=",

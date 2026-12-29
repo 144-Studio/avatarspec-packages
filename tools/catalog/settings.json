@@ -2,5 +2,5 @@
   "name": "avatarspec",
   "title": "Avatar Spec packages",
   "owner": { "name": "144 Studio", "url": "https://avatarspec.org" },
-  "order": []
+  "order": ["moods-states", "toon-adventurer", "understudy", "blockbuddies/heavy-kakapo", "minimal-l0", "polybot-l3"]
 }

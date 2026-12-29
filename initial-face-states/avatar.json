@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-initial-face-states",
-  "name": "Initial Face (DiceBear) with states",
+  "name": "Initial Face",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -26,7 +27,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/initial-face/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "initial-face-states.options.json",
     "expressionParts": [
@@ -205,8 +206,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Initial Face",
+        "url": "https://www.dicebear.com/styles/initial-face/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for talking. Changed the timing of the style's own blinking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "initial-face-states.definition.json": "sha256-D1nDNYAm9BcZewSJMA3XUoU6x7n3DK89rckNfC3sPrk=",
+    "initial-face-states.definition.json": "sha256-oxC/2ztfAzOb6FPrcxI1nMMzwmrduTZuX87ibPziiro=",
     "initial-face-states.options.json": "sha256-n6TIGDBu0ViXBBTQxkoz//GJ1T1beXCZRWhxtjGXAdw=",
     "samples/index.json": "sha256-+p+iAmlXvmqAsOPWmHNLBSozfb8E1j0cyicNbslQZRk=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-PSdfF7ytQS6HqsjVdLwpcSA+Ae1nL8DoewibDfYT+L8=",

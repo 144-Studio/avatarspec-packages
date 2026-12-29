@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-pixel-art-neutral-states",
-  "name": "Pixel Art Neutral (DiceBear) with states",
+  "name": "Pixel Art Neutral",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Pixel Art Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/pixel-art-neutral/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "pixel-art-neutral-states.options.json",
     "expressionParts": [
@@ -244,8 +245,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Pixel Art Neutral",
+        "url": "https://www.dicebear.com/styles/pixel-art-neutral/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "pixel-art-neutral-states.definition.json": "sha256-2XvD7xK72grgXmbfoxvItpvKmSI7yfvFZ33ZGuZDLzs=",
+    "pixel-art-neutral-states.definition.json": "sha256-bAkQ2MS4xKhtCOBFwbmHgF0XdrFPHtHRukz7vWwu6XA=",
     "pixel-art-neutral-states.options.json": "sha256-BOXkM3On0iKwt3vqV0BkHX4JEWMSedMCirWhHrWxxhY=",
     "samples/index.json": "sha256-eZgnus4kP00u+lJV28hzTlBt3kvoRDuARVaXoqv7pok=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-xLOXx92DoqXL313tOH5b5+2HmqUt6tkF6bYiNR5w4ZE=",

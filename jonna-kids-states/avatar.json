@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-jonna-kids-states",
-  "name": "Jonna Kids (DiceBear) with states",
+  "name": "Jonna Kids",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Jonna Kids style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of jonna-kids 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -26,7 +27,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/jonna-kids/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "jonna-kids-states.options.json",
     "expressionParts": [
@@ -251,8 +252,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Jonna Kids",
+        "url": "https://www.dicebear.com/styles/jonna-kids/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "jonna-kids-states.definition.json": "sha256-oXJ+oklnzLdN4UKtKCDIogpF/cm+BaeZkmkUiR1T7EE=",
+    "jonna-kids-states.definition.json": "sha256-fflCavo2pQjofhIoarK3PcmumZ+uE6MXHLEWhwBGBrs=",
     "jonna-kids-states.options.json": "sha256-wPk4PSMR3Vg8joM2yvwdy5bRgbaI0MteEt5N/wBVc5U=",
     "samples/index.json": "sha256-JDYIfO5mgFkPSBPFCVnn1cIKNB1jmbPEDdrFgkfotIw=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-ReQH8a6YgMoya5/iaq9SUM9mcHSgEvyHvkeMJwa+AOs=",

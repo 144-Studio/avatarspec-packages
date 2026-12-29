@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { authorLine } from '../origin/origin.mjs';
+import { checkOrigin, hexColor, line, tagList } from '../origin/text.mjs';
 
 export const FILE = 'avatar-catalog.json';
 export const SETTINGS = 'tools/catalog/settings.json';
@@ -33,6 +35,18 @@ function modelTalks({ dir, manifest }) {
   if (one) return ['aa', 'ih', 'ou', 'ee', 'oh'].every((k) => one[k]?.morphTargetBinds?.length);
   if (zero) return ['a', 'i', 'u', 'e', 'o'].every((k) => zero.some((g) => g.presetName === k && g.binds?.length));
   return false;
+}
+
+// The art licenses somebody has read, and whether each asks for credit. Add one here only after reading it.
+const LICENSES = { 'CC0-1.0': { credit: false }, 'CC-BY-4.0': { credit: true } };
+
+/** Fails when the history and the package's own license do not agree. A person has to look at those. */
+function checkLicense(own, origin) {
+  const stop = (why) => { throw new Error(`has a license a person must look at: ${why}`); };
+  const known = (id, where) => (Object.hasOwn(LICENSES, id) ? LICENSES[id] : stop(`${where} has one this script does not know`));
+  const { credit } = known(own, 'the package'), steps = origin?.steps ?? [], last = steps.at(-1)?.license;
+  if (last && last !== own) stop('the last step of its origin says another one');
+  for (const [i, s] of steps.entries()) if (s.license && known(s.license, `origin.steps[${i}]`).credit && !credit) stop(`origin.steps[${i}] asks for credit and the package does not`);
 }
 
 // ---------- Reading the packages ----------
@@ -79,10 +93,12 @@ function pictures({ dir, manifest }) {
     base = `samples/${safe(sample.hash)}/`;
     seed = sample.name;
     const { files } = readJson(join(dir, safe(sample.index)));
+    // The PNG and WebP pictures of a face that is drawn with text have no text in them, so its card shows the SVG.
+    const svgOnly = 'idle.svg' in files && readFileSync(join(dir, base, 'idle.svg'), 'utf8').includes('<text');
     const modes = Object.keys(files).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
     for (const m of modes) {
-      still[m] = [`${m}-512.png`, `${m}-64.png`].find((f) => f in files) ?? `${m}.svg`;
-      if (`${m}-512.webp` in files) loop[m] = `${m}-512.webp`;
+      still[m] = (!svgOnly && [`${m}-512.png`, `${m}-64.png`].find((f) => f in files)) || `${m}.svg`;
+      if (!svgOnly && `${m}-512.webp` in files) loop[m] = `${m}-512.webp`;
     }
   } else {
     const { L0, L1 } = manifest.assets ?? {};
@@ -103,14 +119,20 @@ export function entry(root, slug) {
   if (!shown.still.idle) throw new Error('has no idle picture');
   for (const f of [...Object.values(shown.still), ...Object.values(shown.loop)]) if (!existsSync(join(dir, shown.base, safe(f)))) throw new Error(`names a picture that is missing: ${shown.base}${f}`);
   const known = new Set([...STATES, ...MOODS]);
-  const { renderer } = manifest;
+  const { version, summary, tags, origin, renderer, license, color } = manifest;
+  if (origin !== undefined) checkOrigin(origin);
+  checkLicense(license.art, origin);
   return {
     id: manifest.id,
     slug,
     manifest: `${slug}/avatar.json`,
     integrity: `sha256-${createHash('sha256').update(readFileSync(file)).digest('base64')}`,
-    name: manifest.name,
-    ...(manifest.description && { description: manifest.description }),
+    name: line(manifest.name, 'name', 200),
+    ...(version !== undefined && { version: line(version, 'version', 64) }),
+    ...(summary !== undefined && { summary: line(summary, 'summary', 120) }),
+    ...(manifest.description && { description: line(manifest.description, 'description', 2000) }),
+    ...(tags !== undefined && { tags: tagList(tags) }),
+    ...(origin && { author: authorLine(origin) }),
     format: format(p),
     capabilities: Object.keys(CAPABILITIES).filter((c) => CAPABILITIES[c](p)),
     levels: manifest.levels,
@@ -119,8 +141,9 @@ export function entry(root, slug) {
     moods: MOODS.filter((s) => modes.includes(s)),
     events: modes.filter((s) => !known.has(s)),
     minPx: manifest.display?.minPx ?? 16,
-    ...(manifest.color?.ground && { ground: manifest.color.ground }),
-    license: { art: manifest.license.art, code: manifest.license.code },
+    ...(color?.ground && { ground: color.ground }),
+    ...(color?.stage !== undefined && { stage: hexColor(color.stage, 'color.stage') }),
+    license: { art: license.art, code: line(license.code, 'license.code', 200) },
     bytes: files.reduce((n, f) => n + lstatSync(join(dir, f)).size, 0),
     preview: { base: `${slug}/${shown.base}`, ...(shown.seed && { seed: shown.seed }), still: shown.still, loop: shown.loop },
   };
@@ -142,6 +165,9 @@ export function build(root) {
     } catch (e) { problems.push(`${slug}: ${e.message}`); }
   }
   if (problems.length) throw new Error(problems.join('\n'));
+  // The typed order first, then the rest by name.
+  const at = (p) => (order.includes(p.slug) ? order.indexOf(p.slug) : order.length);
+  packages.sort((a, b) => at(a) - at(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   return { avatarSpec: '0.1', name, title, owner, packages };
 }
 

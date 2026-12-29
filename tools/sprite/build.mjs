@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { atlasJson, convert } from './kenney-xml-to-atlas.mjs';
 import { PACKAGES_ROOT, specRoot } from '../convert/lib/spec.mjs';
+import { ORIGINS } from '../origin/origin.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = PACKAGES_ROOT;
@@ -230,6 +231,7 @@ const manifest = {
   kind: 'instance',
   id: 'urn:avatarspec:example:toon-adventurer',
   name: 'Toon Adventurer',
+  summary: 'A whole little person, drawn frame by frame.',
   description: 'An L2 (embodied 2D) sample: Kenney\'s CC0 Toon Characters Female adventurer as one sprite atlas, walking left and right, with a body clip, an L0 still and an L1 loop for each of the eight core states, glad, and a greet. Stills and loops are cut from the same atlas frames the body plays. Side view only: the art faces east and is mirrored for west. Large-size only (48 px and up).',
   levels: ['L0', 'L1', 'L2'],
   label: LABEL,
@@ -259,7 +261,9 @@ const manifest = {
   },
   motion: { reducedMotion: 'frame0', maxFps: CLIPS.fps },
   card: { height: 1.6 },
+  color: { stage: '#bcd9b4' },
   license: { code: 'Apache-2.0', art: 'CC0-1.0', permissions: PERMISSIONS },
+  origin: ORIGINS['toon-adventurer'],
   integrity,
 };
 const manifestText = json(manifest);

@@ -5,6 +5,7 @@
   "kind": "instance",
   "id": "urn:avatarspec:blockbuddies:0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1",
   "name": "Heavy Kakapo",
+  "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
   "description": "Heavy Kakapo, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
   "levels": [
     "L0",
@@ -106,6 +107,22 @@
       "allowRedistribution": true,
       "embodiment": "anyone"
     }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "144 Studio"
+          }
+        ],
+        "title": "Block Buddies",
+        "url": "https://blockbuddies.io/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "note": "The pictures are exact copies of the published ones. The license does not cover the Block Buddies names and logo; TRADEMARKS.md says how they may be used."
   },
   "integrity": {
     "TRADEMARKS.md": "sha256-tR1m+nb23XuIVh/ohsMx3tMJGkwb5onRXxVpXYlnIWs=",

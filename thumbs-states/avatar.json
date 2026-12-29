@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-thumbs-states",
-  "name": "Thumbs (DiceBear) with states",
+  "name": "Thumbs",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Thumbs style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of thumbs 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -26,7 +27,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/thumbs/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "thumbs-states.options.json",
     "expressionParts": [
@@ -251,8 +252,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Thumbs",
+        "url": "https://www.dicebear.com/styles/thumbs/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for talking. Changed the timing of the style's own blinking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "thumbs-states.definition.json": "sha256-xiiEKtP18BZzmQUSS2mZ8vIWSlUVVcqiY6atHr1xKfA=",
+    "thumbs-states.definition.json": "sha256-LfCn29Vt8DZFq1WveLHPeXsIAmrfPIi/zf/43KLJdDk=",
     "thumbs-states.options.json": "sha256-Ui9RWgUNRHJm78JZaBp1p4u0ViTUYT1+9C/furoFNVE=",
     "samples/index.json": "sha256-+O1L//4hmIOgr/7lfsxtlLbZLIl0lIJfMOo3K/Aiiow=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-Hl92t9j2CLEvwGdCeQ3lj1OJrNZ/D3XK8dc+gJiAd2k=",

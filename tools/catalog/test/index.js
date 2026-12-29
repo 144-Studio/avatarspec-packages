@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { FILE, SETTINGS, build, text } from '../catalog.mjs';
+import { FILE, SETTINGS, build, findPackages, text } from '../catalog.mjs';
+import { ORIGINS, authorLine, remixChanges } from '../../origin/origin.mjs';
 
 const TOOL = join(dirname(fileURLToPath(import.meta.url)), '../catalog.mjs');
 const run = (root, ...args) => spawnSync(process.execPath, [TOOL, '--root', root, ...args], { encoding: 'utf8' });
@@ -55,9 +56,9 @@ test('a generator is generative, and its card shows its first sample', (t) => {
   assert.deepEqual(p.preview, { base: 'gen/samples/aa/', seed: 'scout', still: { idle: 'idle-512.png' }, loop: { idle: 'idle-512.webp' } });
 });
 
-test('order comes from the settings, then the rest by folder name', (t) => {
-  const { root } = repo(t, [['a', character('a')], ['b', character('b')], ['set/c', character('c')]], { order: ['set/c'] });
-  assert.deepEqual(build(root).packages.map((p) => p.slug), ['set/c', 'a', 'b']);
+test('order comes from the settings, then the rest by name', (t) => {
+  const { root } = repo(t, [['a', character('z')], ['b', character('b')], ['set/c', character('c')]], { order: ['set/c'] });
+  assert.deepEqual(build(root).packages.map((p) => p.slug), ['set/c', 'b', 'a']);
 });
 
 test('every problem is reported at once', (t) => {
@@ -129,8 +130,80 @@ test('a file without a hash is refused', (t) => {
   });
 });
 
-test('members the list does not check are left out', (t) => {
-  const { root } = repo(t, [['a', character('a', { version: { x: 1 }, tags: 'not a list', creator: { url: 'javascript:x' } })]]);
-  const [p] = build(root).packages;
-  for (const member of ['version', 'tags', 'creator']) assert.equal(member in p, false, member);
+test('members the list does not know are left out', (t) => {
+  const { root } = repo(t, [['a', character('a', { creator: { url: 'javascript:x' } })]]);
+  assert.equal('creator' in build(root).packages[0], false);
+});
+
+test('checked members are copied, and the author comes from the origin', (t) => {
+  const origin = { steps: [{ by: [{ name: 'A', url: 'https://example.org' }], license: null }, { by: [{ name: 'B' }], license: 'CC0-1.0', changes: 'One.\nTwo.' }] };
+  const { root } = repo(t, [['a', character('a', { version: '1.0.0', summary: 'A face.', tags: ['face', 'two-words'], color: { stage: '#BFE0EF' }, origin })]]);
+  const { version, summary, tags, stage, author } = build(root).packages[0];
+  assert.deepEqual({ version, summary, tags, stage, author }, { version: '1.0.0', summary: 'A face.', tags: ['face', 'two-words'], stage: '#bfe0ef', author: 'A, adapted by B' });
+});
+
+test('text that breaks the rules is refused, and the message does not repeat it', (t) => {
+  const by = (name, more = {}) => ({ origin: { steps: [{ by: [{ name, ...more }] }] } }), step = (more) => ({ origin: { steps: [{ by: [{ name: 'A' }], ...more }] } });
+  const bad = {
+    name: { name: 'zq\u202Ex' }, version: { version: { x: 1 } }, summary: { summary: 'zq'.repeat(61) }, lines: { summary: 'zq\nx' }, empty: { summary: '\u200D ' }, description: { description: 'zq\u0007' },
+    tags: { tags: 'zq' }, tag: { tags: ['Zq x'] }, twice: { tags: ['a', 'a'] }, stage: { color: { stage: 'zq' } }, code: { license: { art: 'CC0-1.0', code: 'zq\u2028' } },
+    origin: { origin: null }, steps: { origin: { steps: [] } }, nobody: { origin: { steps: [{ by: [] }] } }, by: by('zq\u200B'), url: by('A', { url: 'javascript:zq' }), user: by('A', { url: 'https://zq@example.org' }),
+    title: step({ title: 'zq\n' }), source: step({ url: 'http://zq.example' }), changes: step({ changes: 'zq\u2066' }), note: { origin: { steps: [{ by: [{ name: 'A' }] }], note: 'zq\u0000' } },
+  };
+  const { root } = repo(t, Object.entries(bad).map(([slug, more]) => [slug, character(`id-${slug}`, more)]));
+  assert.throws(() => build(root), (e) => {
+    assert.deepEqual(e.message.split('\n').map((l) => l.split(':')[0]).sort(), Object.keys(bad).sort());
+    assert.doesNotMatch(e.message, /zq/i);
+    return true;
+  });
+  assert.notEqual(run(root).status, 0);
+});
+
+test('a history that does not agree with the license is refused', (t) => {
+  const made = (own, ...steps) => ({ license: { art: own, code: 'MIT' }, origin: { steps: steps.map((license) => ({ by: [{ name: 'A' }], license })) } });
+  const { root } = repo(t, [
+    ['differs', character('1', made('CC0-1.0', 'CC-BY-4.0'))], ['credit', character('2', made('CC0-1.0', 'CC-BY-4.0', 'CC0-1.0'))],
+    ['unread', character('3', made('CC0-1.0', 'Other', 'CC0-1.0'))], ['own', character('4', { license: { art: 'Other', code: 'MIT' } })],
+    ['fine', character('5', made('CC-BY-4.0', 'CC0-1.0', null, 'CC-BY-4.0'))],
+  ]);
+  assert.throws(() => build(root), (e) => { assert.deepEqual(e.message.split('\n').map((l) => l.split(':')[0]).sort(), ['credit', 'differs', 'own', 'unread']); return true; });
+});
+
+test('a face drawn with text shows its SVG', (t) => {
+  const { root } = repo(t, [['gen', character('gen', { kind: 'generator', assets: undefined }), {
+    'samples/index.json': { avatars: [{ name: 'x', hash: 'aa', index: 'samples/aa/index.json' }] },
+    'samples/aa/index.json': { files: { 'idle.svg': '', 'idle-512.png': '', 'idle-512.webp': '' } },
+    'samples/aa/idle.svg': '<svg><text>E</text></svg>', 'samples/aa/idle-512.png': 'x', 'samples/aa/idle-512.webp': 'x',
+  }]]);
+  const { still, loop } = build(root).packages[0].preview;
+  assert.deepEqual({ still, loop }, { still: { idle: 'idle.svg' }, loop: {} });
+});
+
+test('the author line names the maker first, then everyone who adapted it', () => {
+  const by = (...names) => ({ by: names.map((name) => ({ name })) });
+  assert.equal(authorLine({ steps: [by('A')] }), 'A');
+  assert.equal(authorLine({ steps: [by('A', 'B'), by('C'), by('D'), by('C')] }), 'A and B, adapted by C and D');
+  assert.equal(authorLine({ steps: [by('A'), by('A')] }), 'A');
+  const long = (c) => c.repeat(90);
+  assert.equal(authorLine({ steps: [by(long('A')), by(long('B'), long('C'), 'D')] }), `${long('A')} and 3 others`);
+  assert.equal(authorLine({ steps: [by(long('A'), long('B'), 'C'), by('D')] }), `${long('A')}, ${long('B')}, C and 1 other`);
+  assert.equal(authorLine({ steps: [by('A'.repeat(200)), by('B')] }), `${'A'.repeat(200)} and 1 other`);
+});
+
+test('a remix story lists only what the remix changed', () => {
+  const blink = (duration) => ({ animations: [{ name: 'blink', duration }] }), talk = { animations: [{ name: 'talk' }] };
+  const up = { components: { eyes: blink(4) } }, mark = { variants: { question: {}, zzz: {} } };
+  const story = remixChanges(up, { components: { eyes: blink(6), mouth: talk, mark } });
+  assert.match(story, /^Added small marks that show a state: a question mark and zzz\. Added movement for talking\. Changed the timing of the style's own blinking\./);
+  assert.doesNotMatch(remixChanges(up, up), /Added|timing/);
+});
+
+test('every package in this repository says where it came from', () => {
+  const root = fileURLToPath(new URL('../../..', import.meta.url));
+  for (const slug of findPackages(root)) {
+    const { origin, license } = JSON.parse(readFileSync(join(root, slug, 'avatar.json'), 'utf8'));
+    assert.ok(origin?.steps.length && origin.steps.every((s) => s.by.length && s.by.every((b) => b.name)), slug);
+    assert.equal(origin.steps.at(-1).license, license.art, slug);
+    if (ORIGINS[slug]) assert.deepEqual(origin, ORIGINS[slug], slug);
+  }
 });

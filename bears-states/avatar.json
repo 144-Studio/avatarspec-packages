@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-bears-states",
-  "name": "Bears (DiceBear) with states",
+  "name": "Bears",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Bears style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of bears 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -26,7 +27,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/bears/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "bears-states.options.json",
     "expressionParts": [
@@ -251,8 +252,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Bears",
+        "url": "https://www.dicebear.com/styles/bears/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "bears-states.definition.json": "sha256-f1W31QopOuGEG2u/iEx5ZHots892L13yEq9ah8q9FZ4=",
+    "bears-states.definition.json": "sha256-FZyB4y0dVUK1BgY35KDucrPwqKlXXkKJpFzp6UcPGLs=",
     "bears-states.options.json": "sha256-oU6XWmv8Krl51POREppWKCZHlAuEFer6QfyW6n8ql+I=",
     "samples/index.json": "sha256-G3YN/8FW9L6On4w/vDimtE/LN3UygcdB0vJVbWaCogU=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-lJr+vDwZPYSxkFz0l6ge9t7+dielBOJ5sxco3z2J+dE=",

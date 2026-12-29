@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-marbles-states",
-  "name": "Marbles (DiceBear) with states",
+  "name": "Marbles",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Marbles style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of marbles 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size. L0 stills ship as SVG and 64 px PNG: the gradients make 512 px PNGs too heavy for the L0 budget, and the SVG is the vector.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/marbles/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "marbles-states.options.json",
     "expressionParts": [
@@ -247,8 +248,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Marbles",
+        "url": "https://www.dicebear.com/styles/marbles/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "marbles-states.definition.json": "sha256-AvM5uMOpIDF7jN7cUlolUXsfRjpq3Qlos9ECkCUT7J8=",
+    "marbles-states.definition.json": "sha256-5f5PzLQXpKUkWpMoVW6pqhpgtuS0b597wSKRZyzvFrM=",
     "marbles-states.options.json": "sha256-cidDBdePsu3t9FtxJrz39/VR1/PKxBEf5jdd3b2Z9BU=",
     "samples/index.json": "sha256-vVNlBi0PqIJmyYEEFW7TxHe7rIoAxxjRLImrAHS30N0=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-rovo/rvpwJNGyR7hIKIaYdLHZJb0X/sY9NIM1r8iocM=",

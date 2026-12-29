@@ -2,7 +2,7 @@
   "$comment": "Converter input for the Dogs states package.",
   "package": "dogs-states",
   "style": "dogs",
-  "name": "Dogs (DiceBear) with states",
+  "name": "Dogs",
   "description": "The CC0 DiceBear Dogs style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of dogs 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "definition": "inputs/dogs-states.definition.json",
   "upstream": {

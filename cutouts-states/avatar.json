@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-cutouts-states",
-  "name": "Cutouts (DiceBear) with states",
+  "name": "Cutouts",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Cutouts style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of cutouts 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -26,7 +27,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/cutouts/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "cutouts-states.options.json",
     "expressionParts": [
@@ -251,8 +252,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Cutouts",
+        "url": "https://www.dicebear.com/styles/cutouts/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "cutouts-states.definition.json": "sha256-IC3OpLcu3+Xl2eb8P25gYajSulze6FbYwH7VYyRhY5s=",
+    "cutouts-states.definition.json": "sha256-wJ2I1vlNBioeJ5tcmEpH/PworfVAKCwhwfW2n7r2Co0=",
     "cutouts-states.options.json": "sha256-yJ4QiHsxvLsJFhh2hhxeWTh4m78Z1P0zFvwrALpuC8Q=",
     "samples/index.json": "sha256-7bIk94lnTtziFjZKSmEtwz/bfQHW7CjWLlTwNKs6fdc=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-BXDDvDlpEy4qNFuHzagJXpAs6yRZeOKqS0fIJpADjBk=",

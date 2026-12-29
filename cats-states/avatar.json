@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-cats-states",
-  "name": "Cats (DiceBear) with states",
+  "name": "Cats",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Cats style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of cats 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/cats/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "cats-states.options.json",
     "expressionParts": [
@@ -247,8 +248,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Cats",
+        "url": "https://www.dicebear.com/styles/cats/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "cats-states.definition.json": "sha256-OFRpflGz6UXmWyUh2wwhnoQuF4eyJTO/EhAX9Ejqzj0=",
+    "cats-states.definition.json": "sha256-EF3jg+8ZF05hBT0T8P4Z7in+UkENyVTtapSI4zRmstg=",
     "cats-states.options.json": "sha256-Zf2J2uhwf311YsLVFPVk3TTDpZMmAkPnzIBmEn2GmCg=",
     "samples/index.json": "sha256-AGAqU7ZjRdQHzWIjQFVUy9jW7HMNHSSH7dG+RicERlE=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-kJh0FlGgto3QFT7Z7H9yuERcoQY1pe1pjVd11W7oFYA=",
