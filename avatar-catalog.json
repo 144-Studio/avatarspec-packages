@@ -956,10 +956,10 @@
       "id": "urn:avatarspec:generator:dicebear-initial-face-states",
       "slug": "initial-face-states",
       "manifest": "initial-face-states/avatar.json",
-      "integrity": "sha256-xXTv0v+9ZEIQkOG9jKr9P0OfxQeGc3ChfGRj79p1B38=",
+      "integrity": "sha256-qdoWCPkfi/NKtXDu509tQeq0Ed+fvB3665BH6id6kg4=",
       "name": "Initial Face",
       "summary": "One style, eleven expressions, endless faces.",
-      "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up). The letter comes from a code made from the name, so it usually isn't the name's first letter.",
       "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
@@ -994,26 +994,40 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 1849203,
+      "bytes": 2125847,
       "preview": {
         "base": "initial-face-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
-          "idle": "idle.svg",
-          "listening": "listening.svg",
-          "thinking": "thinking.svg",
-          "working": "working.svg",
-          "speaking": "speaking.svg",
-          "needs-you": "needs-you.svg",
-          "error": "error.svg",
-          "offline": "offline.svg",
-          "glad": "glad.svg",
-          "curious": "curious.svg",
-          "sheepish": "sheepish.svg",
-          "greet": "greet.svg",
-          "celebrate": "celebrate.svg"
+          "idle": "idle-512.png",
+          "listening": "listening-512.png",
+          "thinking": "thinking-512.png",
+          "working": "working-512.png",
+          "speaking": "speaking-512.png",
+          "needs-you": "needs-you-512.png",
+          "error": "error-512.png",
+          "offline": "offline-512.png",
+          "glad": "glad-512.png",
+          "curious": "curious-512.png",
+          "sheepish": "sheepish-512.png",
+          "greet": "greet-512.png",
+          "celebrate": "celebrate-512.png"
         },
-        "loop": {}
+        "loop": {
+          "idle": "idle-512.webp",
+          "listening": "listening-512.webp",
+          "thinking": "thinking-512.webp",
+          "working": "working-512.webp",
+          "speaking": "speaking-512.webp",
+          "needs-you": "needs-you-512.webp",
+          "error": "error-512.webp",
+          "offline": "offline-512.webp",
+          "glad": "glad-512.webp",
+          "curious": "curious-512.webp",
+          "sheepish": "sheepish-512.webp",
+          "greet": "greet-512.webp",
+          "celebrate": "celebrate-512.webp"
+        }
       }
     },
     {

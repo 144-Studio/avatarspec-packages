@@ -93,12 +93,10 @@ function pictures({ dir, manifest }) {
     base = `samples/${safe(sample.hash)}/`;
     seed = line(sample.name, 'the name of the first sample', 200);
     const { files } = readJson(join(dir, safe(sample.index)));
-    // The PNG and WebP pictures of a face that is drawn with text have no text in them, so its card shows the SVG.
-    const svgOnly = 'idle.svg' in files && readFileSync(join(dir, base, 'idle.svg'), 'utf8').includes('<text');
     const modes = Object.keys(files).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));
     for (const m of modes) {
-      still[m] = (!svgOnly && [`${m}-512.png`, `${m}-64.png`].find((f) => f in files)) || `${m}.svg`;
-      if (!svgOnly && `${m}-512.webp` in files) loop[m] = `${m}-512.webp`;
+      still[m] = [`${m}-512.png`, `${m}-64.png`].find((f) => f in files) ?? `${m}.svg`;
+      if (`${m}-512.webp` in files) loop[m] = `${m}-512.webp`;
     }
   } else {
     const { L0, L1 } = manifest.assets ?? {};

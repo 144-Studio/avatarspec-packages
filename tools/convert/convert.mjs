@@ -96,8 +96,11 @@ const json = (o) => JSON.stringify(o, null, 2) + '\n';
 const noMeta = (s) => s.replace(/<metadata[\s\S]*?<\/metadata>/, '');
 const stillOf = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !/Animation$/.test(k)));
 
+// Text in a drawing (Initial Face's mouth is a letter) is drawn with this font, never the computer's own, so every build gives the same pictures.
+const FONT = { loadSystemFonts: false, fontFiles: [join(HERE, 'fonts', 'Geist-SemiBold.ttf')], defaultFontFamily: 'Geist' };
+
 function rasterRGBA(svg, px) {
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: px }, font: { loadSystemFonts: false } }).render().asPng();
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: px }, font: FONT }).render().asPng();
   const img = UPNG.decode(png);
   return { png, rgba: Buffer.from(UPNG.toRGBA8(img)[0]), width: img.width, height: img.height };
 }
@@ -340,7 +343,8 @@ async function buildStyle(styleName, report) {
   // Samples.
   const bake = cfg.bake, S = bake.seconds, fps = bake.fps, nFrames = Math.round(S * fps);
   const bounds = Array.from({ length: nFrames + 1 }, (_, i) => Math.round((i * 1000) / fps));
-  const svgIssues = [], budget = [], loopIssues = [], frame0Issues = [];
+  const svgIssues = [], budget = [], loopIssues = [], frame0Issues = [], textIssues = [];
+  let texts = 0;
   let maxLoop = 0, maxStill64 = 0, maxStill512 = 0, maxSvg = 0, maxSet = 0, maxSetSvg = 0, maxSetPng = 0, maxAllSvg = 0, maxAllPng = 0, maxL1Webp = 0, maxL1Apng = 0, loops = 0, moving = 0, held = 0;
   // PNG sizes of the L0 stills. A style may ship fewer (marbles: 64 px only), since an SVG still is the vector §6 allows.
   const l0Sizes = cfg.l0Sizes || L0_SIZES;
@@ -366,6 +370,10 @@ async function buildStyle(styleName, report) {
         if (px === LOOP_SIZE) still512 = r.rgba;
       }
       if (!still512) still512 = rasterRGBA(stillSvg, LOOP_SIZE).rgba;
+      if (stillSvg.includes('<text')) {
+        texts++;
+        if (samePixels(still512, rasterRGBA(stillSvg.replace(/<text[\s\S]*?<\/text>/g, ''), LOOP_SIZE).rgba)) textIssues.push(`${name}/${mode}`);
+      }
 
       // L1: animated render(s), evaluated frame by frame. Speaking swaps talkFrames at 4 Hz in place of the talk timeline.
       const talk = mode === 'speaking' && cfg.talkFrames;
@@ -382,7 +390,7 @@ async function buildStyle(styleName, report) {
         for (const w of TL.wrappers(svg)) {
           const a = anims.get(w.className);
           if (!a?.fillBox) continue;
-          const b = new Resvg(`${head}${defs}<g>${TL.unwrapAll(w.inner)}</g></svg>`).getBBox();
+          const b = new Resvg(`${head}${defs}<g>${TL.unwrapAll(w.inner)}</g></svg>`, { font: FONT }).getBBox();
           if (b) boxes.set(w.className, { x: b.x, y: b.y, width: b.width, height: b.height });
         }
         const maps = new Map();
@@ -428,6 +436,7 @@ async function buildStyle(styleName, report) {
   put('samples/index.json', json(topIndex));
 
   svgIssues.length ? report.fail('svg-output', [...new Set(svgIssues)].slice(0, 5).join('; ')) : report.ok('svg-output', `all ${SAMPLE_NAMES.length * modes.length} still SVGs and every animated render pass the §7.4 content rule`);
+  if (texts) textIssues.length ? report.fail('text', `the text does not show in ${textIssues.slice(0, 5).join(', ')}`) : report.ok('text', `the text shows in the pictures of all ${texts} stills that have some`);
   frame0Issues.length ? report.fail('l1-frame0', frame0Issues.slice(0, 5).join('; ')) : report.ok('l1-frame0', `frame 0 of all ${loops * 2} loops (WebP and APNG) equals the ${LOOP_SIZE} px L0 still, pixel for pixel; the baked frame 0 SVG is byte-equal to the still`);
   loopIssues.length ? report.fail('l1-loops', loopIssues.slice(0, 5).join('; ')) : report.ok('l1-loops', `${loops * 2} loops (${loops} per format), each ${S} s at ${fps} fps with identical frames merged and seamless; ${moving} per format move (part timelines; speaking swaps talkFrames every 125 ms), ${held} hold one frame because the state has no part timeline; host moves are not baked`);
   const kb = (n) => `${(n / 1000).toFixed(1)} KB`;

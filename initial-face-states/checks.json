@@ -87,6 +87,11 @@
       "detail": "all 104 still SVGs and every animated render pass the §7.4 content rule"
     },
     {
+      "id": "text",
+      "status": "pass",
+      "detail": "the text shows in the pictures of all 104 stills that have some"
+    },
+    {
       "id": "l1-frame0",
       "status": "pass",
       "detail": "frame 0 of all 208 loops (WebP and APNG) equals the 512 px L0 still, pixel for pixel; the baked frame 0 SVG is byte-equal to the still"
@@ -99,7 +104,7 @@
     {
       "id": "budget",
       "status": "pass",
-      "detail": "largest: 64 px still 1.6 KB (≤ 20 KB), 512 px still 12.8 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 69.4 KB PNG and 19.3 KB SVG (≤ 512 KB per format), loop 9.2 KB (≤ 512 KiB), L1 set per avatar and format 65.6 KB (≤ 2 MB)"
+      "detail": "largest: 64 px still 1.8 KB (≤ 20 KB), 512 px still 14.7 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 86.8 KB PNG and 19.3 KB SVG (≤ 512 KB per format), loop 9.8 KB (≤ 512 KiB), L1 set per avatar and format 73.3 KB (≤ 2 MB)"
     },
     {
       "id": "budget-clips",
@@ -129,7 +134,7 @@
     {
       "id": "size",
       "status": "pass",
-      "detail": "533 files, 1.84 MB"
+      "detail": "533 files, 2.12 MB"
     }
   ]
 }

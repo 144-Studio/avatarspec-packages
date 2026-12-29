@@ -114,3 +114,7 @@ To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the 
 - A part timeline's period must divide `bake.seconds` (twice the period for `alternate`), or be longer than the loop and at rest at its start, as `blink` is.
 
 `node import-states.mjs <style> <states.json> <remix.json> [--large-only] [--talk-closed <variants>]` writes both files from a state sheet in the `{ row: options + "motion": [moves] }` shape: each move becomes an animation switch (a part timeline in the remix) or a `hostMotion` entry (a registry host move).
+
+## Corrected pictures
+
+- `initial-face-states/`, December 2026: the PNG, WebP and APNG pictures had no mouth. They were corrected at the same addresses, so fetch them again if you kept a copy. The SVGs did not change.

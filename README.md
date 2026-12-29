@@ -21,7 +21,7 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
 
 ## Licences
 
-Code, manifests and data are under the Apache License 2.0 ([`LICENSE`](LICENSE)). Every art asset is CC0 1.0 ([`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt)), each package's provenance is listed in [`LICENCES.md`](LICENCES.md), and the original artists stay credited in each style definition's `meta`.
+Code, manifests and data are under the Apache License 2.0 ([`LICENSE`](LICENSE)). The one font, used only to build pictures, is under the SIL Open Font License 1.1 ([`tools/convert/fonts/`](tools/convert/fonts/)). Every art asset is CC0 1.0 ([`LICENSES/CC0-1.0.txt`](LICENSES/CC0-1.0.txt)), each package's provenance is listed in [`LICENCES.md`](LICENCES.md), and the original artists stay credited in each style definition's `meta`.
 
 ## Rebuilding
 
