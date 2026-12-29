@@ -1,8 +1,8 @@
 // The text rules of SPEC.md §7.10, as in schema/0.1/avatar-experimental.json. Every function returns the value or throws.
 
-const HIDDEN = /[\u0000-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/;
-const SHOWS = /[^\s\u00AD\u115F\u1160\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFE00-\uFE0F\uFEFF\uFFA0\u0000-\u001F\u007F-\u009F]/;
-const WEB = /^https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]+)?([/?#]|$)/;
+const HIDDEN = /[\u0000-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF\u{E0000}-\u{E007F}]/u;
+const SHOWS = /[^\s\u00AD\u115F\u1160\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFE00-\uFE0F\uFEFF\uFFA0\u0000-\u001F\u007F-\u009F\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/u;
+const WEB = /^https:\/\/[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]+)?([/?#][!#-;=?-Z_a-z~]*)?$/;
 
 /** One line of plain text. The message never repeats the text. */
 export function line(value, what, max) {
@@ -35,7 +35,13 @@ export function tagList(value) {
 
 export function hexColor(value, what) {
   if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw new Error(`${what} is not a #rrggbb color`);
-  return value.toLowerCase();
+  return value;
+}
+
+/** A short code word, such as a level, a state name or an id. */
+export function word(value, what, pattern) {
+  if (typeof value !== 'string' || value.length > 200 || !pattern.test(value)) throw new Error(`${what} does not have the right form`);
+  return value;
 }
 
 /** The whole of `origin`. A member that is left out, or null where null is allowed, passes. */

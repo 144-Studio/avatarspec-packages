@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FILE, SETTINGS, build, findPackages, text } from '../catalog.mjs';
 import { ORIGINS, authorLine, remixChanges } from '../../origin/origin.mjs';
+import { line, webAddress } from '../../origin/text.mjs';
 
 const TOOL = join(dirname(fileURLToPath(import.meta.url)), '../catalog.mjs');
 const run = (root, ...args) => spawnSync(process.execPath, [TOOL, '--root', root, ...args], { encoding: 'utf8' });
@@ -21,7 +22,7 @@ function glb(json) {
   return Buffer.concat([head, body]);
 }
 const vowels = (keys) => ({ extensions: { VRMC_vrm: { expressions: { preset: Object.fromEntries(keys.map((k) => [k, { morphTargetBinds: [{}] }])) } } } });
-const character = (id, more = {}) => ({ avatarSpec: '0.1', kind: 'instance', id, name: id, levels: ['L0'], license: { art: 'CC0-1.0', code: 'MIT' }, assets: { L0: { files: { idle: 'idle.png' } } }, ...more });
+const character = (id, more = {}) => ({ avatarSpec: '0.1', kind: 'instance', id: id.includes(':') ? id : `test:${id}`, name: id, levels: ['L0'], license: { art: 'CC0-1.0', code: 'MIT' }, assets: { L0: { files: { idle: 'idle.png' } } }, ...more });
 
 function repo(t, packages, config = {}) {
   const root = mkdtempSync(join(tmpdir(), 'catalog-'));
@@ -147,10 +148,16 @@ test('text that breaks the rules is refused, and the message does not repeat it'
   const bad = {
     name: { name: 'zq\u202Ex' }, version: { version: { x: 1 } }, summary: { summary: 'zq'.repeat(61) }, lines: { summary: 'zq\nx' }, empty: { summary: '\u200D ' }, description: { description: 'zq\u0007' },
     tags: { tags: 'zq' }, tag: { tags: ['Zq x'] }, twice: { tags: ['a', 'a'] }, stage: { color: { stage: 'zq' } }, code: { license: { art: 'CC0-1.0', code: 'zq\u2028' } },
-    origin: { origin: null }, steps: { origin: { steps: [] } }, nobody: { origin: { steps: [{ by: [] }] } }, by: by('zq\u200B'), url: by('A', { url: 'javascript:zq' }), user: by('A', { url: 'https://zq@example.org' }),
-    title: step({ title: 'zq\n' }), source: step({ url: 'http://zq.example' }), changes: step({ changes: 'zq\u2066' }), note: { origin: { steps: [{ by: [{ name: 'A' }] }], note: 'zq\u0000' } },
+    origin: { origin: null }, steps: { origin: { steps: [] } }, nobody: { origin: { steps: [{ by: [] }] } }, by: by('zq\u200B'), mark: by('zq\u2060'), sign: by('zq\u206A'), tagged: by('zq\u{E0041}'), only: { name: '\u{E0100}' }, url: by('A', { url: 'javascript:zq' }), user: by('A', { url: 'https://zq@example.org' }),
+    title: step({ title: 'zq\n' }), source: step({ url: 'http://zq.example' }), newline: step({ url: 'https://zq.example/a\nb' }), turned: step({ licenseUrl: 'https://zq.example/\u202Ea' }), quote: step({ url: 'https://zq.example/"' }), bracket: step({ url: 'https://zq.example/[a' }),
+    id: { id: 'zq x' }, levels: { levels: ['zq'] }, state: { assets: { L0: { files: { idle: 'idle.png', 'zq\u202E': 'idle.png' } } } }, renderer: { renderer: { type: 'zq zq' } }, ground: { color: { ground: 'zq' } }, small: { display: { minPx: 'zq' } }, changes: step({ changes: 'zq\u2066' }), note: { origin: { steps: [{ by: [{ name: 'A' }] }], note: 'zq\u0000' } },
   };
-  const { root } = repo(t, Object.entries(bad).map(([slug, more]) => [slug, character(`id-${slug}`, more)]));
+  const packages = Object.entries(bad).map(([slug, more]) => [slug, character(`id:${slug}`, more)]);
+  bad.sample = {};
+  packages.push(['sample', character('id:sample', { kind: 'generator', assets: undefined }), {
+    'samples/index.json': { avatars: [{ name: 'zq\u{E0041}', hash: 'aa', index: 'samples/aa/index.json' }] }, 'samples/aa/index.json': { files: { 'idle.svg': '' } }, 'samples/aa/idle.svg': 'x',
+  }]);
+  const { root } = repo(t, packages);
   assert.throws(() => build(root), (e) => {
     assert.deepEqual(e.message.split('\n').map((l) => l.split(':')[0]).sort(), Object.keys(bad).sort());
     assert.doesNotMatch(e.message, /zq/i);
@@ -206,4 +213,9 @@ test('every package in this repository says where it came from', () => {
     assert.equal(origin.steps.at(-1).license, license.art, slug);
     if (ORIGINS[slug]) assert.deepEqual(origin, ORIGINS[slug], slug);
   }
+});
+
+test('the text rules take other alphabets, joiners, emoji and plain links', () => {
+  for (const name of ['Zoë', '王小明', 'علی\u200Cرضا', '👩\u200D🚀 Studio', 'O’Neil & Co.']) assert.equal(line(name, 'x', 200), name);
+  for (const url of ['https://example.com', 'https://example.com:8443/a?b#c', 'https://example.com/@name', "https://example.com/a_(b)/~c%20d?e=1&f='g'#h"]) assert.equal(webAddress(url, 'x'), url);
 });
