@@ -65,7 +65,7 @@ Measured from `polybot.vrm` and the clips, against the `lite` tier of SPEC §8.4
 | Materials | 1 | 1–2 |
 | Textures | 1, at 1024 × 1024 | 2, at up to 1024 × 1024 |
 | Texture memory (calculated) | about 4.2 MB, or 5.6 MB with mipmaps | 10 MB |
-| Download, model and clips | 1,129,772 bytes | 5 MB |
+| Download, model and clips | 1,130,492 bytes | 5 MB |
 | Blendshapes | 16 | 52 |
 
 Texture memory is worked out for uncompressed 8-bit RGBA. The tier's speed target, 30 fps with 20 characters on an integrated GPU, has not been tested.
@@ -74,15 +74,15 @@ Texture memory is worked out for uncompressed 8-bit RGBA. The tier's speed targe
 
 The L0 stills and L1 loops are rendered from this model and these clips by `packages/tools/vrm/render-fallbacks.mjs`, so a 2D host shows the same character in the same poses. The images show it from the shins up, so the face stays readable.
 
-The states differ by pose alone, and at small sizes only `needs-you`, `error` and `offline` stand apart. The package therefore declares `display.minPx: 64`; below that a host shows its own badge.
+The states differ mostly by pose, which needs some room to read. The package therefore declares `display.minPx: 64`; below that a host shows its own badge.
 
 ## Design choices
 
 - **Lighting:** a soft key light from the upper left, a low fill, a faint light from behind and a soft contact shadow. The camera is turned slightly toward a three-quarter view.
-- **Silhouettes:** states differ by pose, so they can be told apart in a still.
+- **Silhouettes:** states differ by pose, so they can be told apart in a still. `speaking` opens both arms and the mouth, `listening` puts a hand to its ear, `thinking` puts one to its chin, and `working` holds both in front.
 - **`needs-you`** is the biggest change of outline: the body leans away and one hand goes up, clear above the head.
 - **`offline`** looks powered down: head lowered, eyes closed, lights dimmed, no movement. `error` is a different pose, with both hands to the head.
-- **Moods** are small poses, so they do not read as states.
+- **Moods** keep both hands low, so they do not read as states: `glad` holds the arms away from the body, `curious` tilts its head, and `sheepish` looks aside with its hands together.
 - **2D packages** appear beside the model as a rounded card with no border, facing the camera. The demo scales the model to 1.6 units, the default card height (SPEC §6.4), so the two stand equally tall.
 - **Reduced motion** holds the pose of each state, and the caption names the state.
 
