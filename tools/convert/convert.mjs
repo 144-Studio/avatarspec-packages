@@ -488,7 +488,7 @@ async function buildStyle(styleName, report) {
     label: LABEL,
     motion: { reducedMotion: 'frame0', maxFps: 30 },
     license: { code: 'Apache-2.0', art: 'CC0-1.0', url: 'https://www.dicebear.com/licenses/', permissions: PERMISSIONS },
-    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url),
+    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url, cfg.expressions),
     integrity: Object.fromEntries([defFile, descFile, 'samples/index.json', ...topIndex.avatars.map((a) => a.index)].map((f) => [f, sri(files.get(f))])),
   };
   finishManifest(out, manifest, files, report);

@@ -190,9 +190,11 @@ test('the author line names the maker first, then everyone who adapted it', () =
 test('a remix story lists only what the remix changed', () => {
   const blink = (duration) => ({ animations: [{ name: 'blink', duration }] }), talk = { animations: [{ name: 'talk' }] };
   const up = { components: { eyes: blink(4) } }, mark = { variants: { question: {}, zzz: {} } };
-  const story = remixChanges(up, { components: { eyes: blink(6), mouth: talk, mark } });
+  const remix = { components: { eyes: blink(6), mouth: talk, mark } }, speaking = { talkAnimation: true };
+  const story = remixChanges(up, remix, { idle: {}, speaking });
   assert.match(story, /^Added small marks that show a state: a question mark and zzz\. Added movement for talking\. Changed the timing of the style's own blinking\./);
-  assert.doesNotMatch(remixChanges(up, up), /Added|timing/);
+  assert.doesNotMatch(remixChanges(up, remix, { idle: {}, speaking: {} }), /movement/, 'a movement no state switches on');
+  assert.doesNotMatch(remixChanges(up, up, { speaking }), /Added|timing/);
 });
 
 test('every package in this repository says where it came from', () => {

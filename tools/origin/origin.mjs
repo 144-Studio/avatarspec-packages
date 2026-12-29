@@ -24,11 +24,12 @@ function timelines(node, where = '', out = new Map()) {
   return out;
 }
 
-/** What our remix adds to a DiceBear style, read from the two definitions. */
-export function remixChanges(upstream, remix) {
+/** What our remix adds to a DiceBear style, read from the two definitions. A movement counts only if a state or mood switches it on. */
+export function remixChanges(upstream, remix, expressions) {
+  const used = (name) => Object.values(expressions).some((e) => e[`${name}Animation`] === true);
   const before = timelines(upstream), after = timelines(remix), added = new Set(), retimed = new Set();
   for (const [where, a] of after) {
-    if (!before.has(where)) added.add(a.name);
+    if (!before.has(where)) { if (used(a.name)) added.add(a.name); }
     else if (JSON.stringify(before.get(where)) !== JSON.stringify(a)) retimed.add(a.name);
   }
   for (const name of added) retimed.delete(name);
@@ -43,13 +44,13 @@ export function remixChanges(upstream, remix) {
 }
 
 /** The origin of a DiceBear package. The style's own credits name an earlier artist, or DiceBear itself. */
-export function dicebearOrigin(upstream, remix, page) {
+export function dicebearOrigin(upstream, remix, page, expressions) {
   const { creator, source, license } = upstream.meta;
   if (license.name !== 'CC0 1.0') throw new Error(`the style's licence is ${license.name}`);
   const dicebear = { by: [{ name: DICEBEAR, url: 'https://www.dicebear.com' }], title: source.name, url: page, ...CC0 };
   const steps = creator.name === DICEBEAR ? [dicebear]
     : [{ by: [{ name: creator.name, url: creator.url }], title: source.name, url: source.url, ...CC0 }, { ...dicebear, changes: null }];
-  return { steps: [...steps, { by: [OURS], ...CC0, changes: remixChanges(upstream, remix) }] };
+  return { steps: [...steps, { by: [OURS], ...CC0, changes: remixChanges(upstream, remix, expressions) }] };
 }
 
 const blockBuddy = {
