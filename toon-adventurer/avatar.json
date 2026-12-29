@@ -4,6 +4,7 @@
   "kind": "instance",
   "id": "urn:avatarspec:example:toon-adventurer",
   "name": "Toon Adventurer",
+  "summary": "A whole little person, drawn frame by frame.",
   "description": "An L2 (embodied 2D) sample: Kenney's CC0 Toon Characters Female adventurer as one sprite atlas, walking left and right, with a body clip, an L0 still and an L1 loop for each of the eight core states, glad, and a greet. Stills and loops are cut from the same atlas frames the body plays. Side view only: the art faces east and is mirrored for west. Large-size only (48 px and up).",
   "levels": [
     "L0",
@@ -149,6 +150,9 @@
   "card": {
     "height": 1.6
   },
+  "color": {
+    "stage": "#bcd9b4"
+  },
   "license": {
     "code": "Apache-2.0",
     "art": "CC0-1.0",
@@ -160,6 +164,33 @@
       "allowRedistribution": true,
       "embodiment": "anyone"
     }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Kenney",
+            "url": "https://kenney.nl"
+          }
+        ],
+        "title": "Toon Characters 1",
+        "url": "https://kenney.nl/assets/toon-characters-1",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Chose Kenney's poses for each state and arranged them into movements, then cut still pictures and loops from them. The character was not redrawn."
+      }
+    ]
   },
   "integrity": {
     "body/sheet.json": "sha256-JbNY0NlaWa4WDtheQ+e3SC8FBIzkNglFmphW0i2ksu8=",

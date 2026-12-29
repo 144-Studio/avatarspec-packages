@@ -28,6 +28,7 @@ import { isDeepStrictEqual } from 'node:util';
 import * as TL from './lib/timeline.mjs';
 import { BUDGET, definitionProblems, manifestPaths, pathProblem, svgProblems } from './lib/checks.mjs';
 import { PACKAGES_ROOT, specRoot } from './lib/spec.mjs';
+import { ORIGINS, OURS, dicebearOrigin } from '../origin/origin.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PACKAGES = PACKAGES_ROOT;
@@ -85,7 +86,8 @@ const LABEL = { idle: '{name}', listening: '{name}, listening', thinking: '{name
 const SAMPLE_NAMES = ['scout', 'nova', 'echo', 'moss', 'pip', 'quill', 'juniper', 'atlas'];
 const L0_SIZES = [64, 512];
 const LOOP_SIZE = 512;
-const REMIXER = '144 Studio (Avatar Spec)';
+const REMIXER = OURS.name;
+const SUMMARY = 'One style, eleven expressions, endless faces.';
 const PERMISSIONS = { avatarPermission: 'everyone', commercialUsage: 'corporation', modification: 'allowModificationRedistribution', creditNotation: 'unnecessary', allowRedistribution: true, embodiment: 'anyone' };
 
 const sha256hex = (b) => createHash('sha256').update(b).digest('hex');
@@ -447,9 +449,11 @@ async function buildStyle(styleName, report) {
     kind: 'generator',
     id: `urn:avatarspec:generator:dicebear-${cfg.package}`,
     name: cfg.name,
+    summary: SUMMARY,
     description: cfg.description,
     levels: ['L0', 'L1'],
     ...(cfg.display ? { display: cfg.display } : {}),
+    ...(cfg.stage ? { color: { stage: cfg.stage } } : {}),
     seed: { input: 'name', derive: 'sha256' },
     renderer: {
       type: 'dicebear-definition/3',
@@ -475,6 +479,7 @@ async function buildStyle(styleName, report) {
     label: LABEL,
     motion: { reducedMotion: 'frame0', maxFps: 30 },
     license: { code: 'Apache-2.0', art: 'CC0-1.0', url: 'https://www.dicebear.com/licenses/', permissions: PERMISSIONS },
+    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url),
     integrity: Object.fromEntries([defFile, descFile, 'samples/index.json', ...topIndex.avatars.map((a) => a.index)].map((f) => [f, sri(files.get(f))])),
   };
   finishManifest(out, manifest, files, report);
@@ -517,6 +522,7 @@ async function buildMinimal(report) {
     kind: 'instance',
     id: 'urn:avatarspec:example:minimal-l0',
     name: 'Disc',
+    summary: 'The smallest kind of package: eleven drawings, and that’s all of it.',
     description: 'The smallest complete L0 package: one hand-drawn disc face per core state and mood, as SVG and as PNG at 64, 128 and 512 px. Marks carry needs-you, error, offline and thinking, so no state relies on colour alone.',
     levels: ['L0'],
     label: LABEL,
@@ -530,6 +536,7 @@ async function buildMinimal(report) {
       },
     },
     license: { code: 'Apache-2.0', art: 'CC0-1.0', permissions: PERMISSIONS },
+    origin: ORIGINS['minimal-l0'],
     integrity: Object.fromEntries([...files.keys()].sort().map((f) => [f, sri(files.get(f))])),
   };
   finishManifest(out, manifest, files, report);

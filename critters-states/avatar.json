@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-critters-states",
-  "name": "Critters (DiceBear) with states",
+  "name": "Critters",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Critters style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of critters 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/critters/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "critters-states.options.json",
     "expressionParts": [
@@ -218,8 +219,35 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Critters",
+        "url": "https://www.dicebear.com/styles/critters/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for talking. Changed the timing of the style's own blinking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "critters-states.definition.json": "sha256-T6sXRk6RDAAxPl7MUFftZ7WESoGWtpqRdk0Tl8yVR68=",
+    "critters-states.definition.json": "sha256-12ATA/jZhLO51YmINy58p1e2/47laNHRtGGjQ7nC2ok=",
     "critters-states.options.json": "sha256-fhIflP2i0gcHD3h47jQARjgKjrZSTpQ6qk1TCGj2tUg=",
     "samples/index.json": "sha256-DZl2Wlf2u0Ld7/gp9oIJSaJ2+dcwlnz6y4rZ75kZcO0=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-yeA6T96KDFenlzPVfWkpHlli0JuJ1pyvkNJRZVvx84o=",

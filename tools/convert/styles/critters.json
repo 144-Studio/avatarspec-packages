@@ -2,7 +2,7 @@
   "$comment": "Converter input for the Critters states package.",
   "package": "critters-states",
   "style": "critters",
-  "name": "Critters (DiceBear) with states",
+  "name": "Critters",
   "description": "The CC0 DiceBear Critters style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of critters 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "definition": "inputs/critters-states.definition.json",
   "upstream": {

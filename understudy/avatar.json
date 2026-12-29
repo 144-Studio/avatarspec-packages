@@ -4,6 +4,7 @@
   "kind": "instance",
   "id": "urn:avatarspec:example:understudy",
   "name": "Understudy",
+  "summary": "A toy actor with fifteen mouth shapes and five emotions.",
   "description": "A rigged 3D character made for Avatar Spec, with a face that shows emotions, and stills and loops rendered from the same model for 2D hosts.",
   "levels": [
     "L0",

@@ -4,6 +4,7 @@
   "kind": "instance",
   "id": "urn:avatarspec:example:minimal-l0",
   "name": "Disc",
+  "summary": "The smallest kind of package: eleven drawings, and that’s all of it.",
   "description": "The smallest complete L0 package: one hand-drawn disc face per core state and mood, as SVG and as PNG at 64, 128 and 512 px. Marks carry needs-you, error, offline and thinking, so no state relies on colour alone.",
   "levels": [
     "L0"
@@ -63,6 +64,22 @@
       "allowRedistribution": true,
       "embodiment": "anyone"
     }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "title": "Disc",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ],
+    "note": "Drawn by hand, as code, for Avatar Spec."
   },
   "integrity": {
     "disc-curious-128.png": "sha256-Ss5heTXIoiWDhHhC0G24ZfE7WNIRSqclu8/2EZ1rsIA=",

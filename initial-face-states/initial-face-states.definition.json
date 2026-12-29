@@ -1,6 +1,6 @@
 {
   "$schema": "https://cdn.hopjs.net/npm/@dicebear/schema@3.2.0/dist/definition.min.json",
-  "$comment": "Written by hand. The text elements have no Figma counterpart, so this file does not round-trip through DiceBear Studio. Remix for Avatar Spec states by 144 Studio (Avatar Spec): adds only a probability-0 'mark' component with weight-0 variants, and part timelines (SPEC.md §7.3 rule e).",
+  "$comment": "Written by hand. The text elements have no Figma counterpart, so this file does not round-trip through DiceBear Studio. Remix for Avatar Spec states by Avatar Spec contributors: adds only a probability-0 'mark' component with weight-0 variants, and part timelines (SPEC.md §7.3 rule e).",
   "meta": {
     "license": {
       "name": "CC0 1.0",

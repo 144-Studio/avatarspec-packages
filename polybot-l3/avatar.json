@@ -5,6 +5,7 @@
   "id": "urn:avatarspec:example:polybot-l3",
   "$comment": "body.clips names the VRM Animation files beside this manifest. The model is VRM 0.x, so the profile is glTF-2.0. See README.md.",
   "name": "Polybot",
+  "summary": "A small robot with a pose for everything it does.",
   "description": "A small CC0 robot as a rigged 3D package, with stills and loops rendered from the same model for 2D hosts.",
   "levels": [
     "L0",
@@ -26,7 +27,8 @@
     "below": "badge"
   },
   "color": {
-    "ground": "#F1EFEA"
+    "ground": "#F1EFEA",
+    "stage": "#173b2b"
   },
   "body": {
     "model": {
@@ -114,6 +116,34 @@
       "allowRedistribution": true,
       "embodiment": "anyone"
     }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Polygonal Mind",
+            "url": "https://www.polygonalmind.com"
+          }
+        ],
+        "title": "Polybot, from 100 Avatars R1",
+        "url": "https://github.com/PolygonalMind/initiative-opensource-release",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Made the movements for each state and mood, and rendered still pictures and loops from the model. The model itself is unchanged."
+      }
+    ],
+    "note": "Found through the Open Source Avatars registry: https://github.com/ToxSam/open-source-avatars"
   },
   "assets": {
     "L0": {

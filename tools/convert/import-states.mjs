@@ -87,7 +87,7 @@ const cfg = {
   $comment: `Converter input for the ${title} states package.${largeOnly ? ' Large-size only.' : ''}${hasMark ? '' : ' No mark component: needs-you, error and offline rely on the host badge.'}`,
   package: `${style}-states`,
   style,
-  name: `${title} (DiceBear) with states`,
+  name: title,
   description: `The CC0 DiceBear ${title} style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the ${list([...pinned, ...(hasMark ? ['a state mark'] : [])])}. The definition is a remix of ${style} ${version} that only adds ${list([...(hasMark ? ["a probability-0 'mark' component with weight-0 variants"] : []), ...(timelines.size ? ['part timelines'] : [])]) || 'nothing'}, so idle renders identical to upstream. ${largeOnly ? 'Large-size only (48 px and up).' : 'Reads at every size.'}`,
   definition: `inputs/${style}-states.definition.json`,
   upstream: { style, version, license: 'CC0-1.0', url: `https://www.dicebear.com/styles/${style}/` },

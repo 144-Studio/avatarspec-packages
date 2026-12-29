@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUDGET, manifestPaths, pathProblem, svgProblems } from '../../lib/checks.mjs';
 import { PACKAGES_ROOT, specRoot } from '../../lib/spec.mjs';
+import { ORIGINS } from '../../../origin/origin.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT_DEFAULT = join(PACKAGES_ROOT, 'blockbuddies');
@@ -159,6 +160,7 @@ async function buildBuddy(hash, report) {
     kind: 'instance',
     id: `urn:avatarspec:blockbuddies:${hash}`,
     name,
+    summary: 'One character, drawn from a few big shapes. It keeps an eye on you.',
     description: `${name}, a Block Buddy (genome v1, names v1). Stills from bb-render ${STILLS} (speaking from ${SPEAKING}); loops from the ${LOOPS} animation export.`,
     levels: ['L0', 'L1'],
     label: LABEL,
@@ -188,6 +190,7 @@ async function buildBuddy(hash, report) {
       license: 'CC0-1.0',
     },
     license: { code: 'MIT', art: 'CC0-1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', marks: MARKS, permissions: PERMISSIONS },
+    origin: ORIGINS['blockbuddies/heavy-kakapo'], // the same for every buddy
     integrity: Object.fromEntries([...files.keys()].sort().map((f) => [f, sri(files.get(f))])),
   };
 

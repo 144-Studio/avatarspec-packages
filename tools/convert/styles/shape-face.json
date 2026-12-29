@@ -2,7 +2,7 @@
   "$comment": "Converter input for the Shape Face states package. Large-size only.",
   "package": "shape-face-states",
   "style": "shape-face",
-  "name": "Shape Face (DiceBear) with states",
+  "name": "Shape Face",
   "description": "The CC0 DiceBear Shape Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of shape-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
   "definition": "inputs/shape-face-states.definition.json",
   "upstream": {

@@ -8,12 +8,420 @@
   },
   "packages": [
     {
+      "id": "urn:avatarspec:generator:dicebear-moods-states",
+      "slug": "moods-states",
+      "manifest": "moods-states/avatar.json",
+      "integrity": "sha256-VDRNuI1h2S9oyh4Xf3WCOpnRK5uZXp+nu5fPBoHP7Lo=",
+      "name": "Moods",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Moods style given the eight core states and three moods as option overrides: the seed sets every identity part, each state pins only the eyes, the mouth and a state mark. The definition is a remix of moods 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "generative",
+        "talks"
+      ],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "renderer": "dicebear-definition/3",
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 16,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 4898303,
+      "preview": {
+        "base": "moods-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "seed": "scout",
+        "still": {
+          "idle": "idle-512.png",
+          "listening": "listening-512.png",
+          "thinking": "thinking-512.png",
+          "working": "working-512.png",
+          "speaking": "speaking-512.png",
+          "needs-you": "needs-you-512.png",
+          "error": "error-512.png",
+          "offline": "offline-512.png",
+          "glad": "glad-512.png",
+          "curious": "curious-512.png",
+          "sheepish": "sheepish-512.png"
+        },
+        "loop": {
+          "idle": "idle-512.webp",
+          "listening": "listening-512.webp",
+          "thinking": "thinking-512.webp",
+          "working": "working-512.webp",
+          "speaking": "speaking-512.webp",
+          "needs-you": "needs-you-512.webp",
+          "error": "error-512.webp",
+          "offline": "offline-512.webp",
+          "glad": "glad-512.webp",
+          "curious": "curious-512.webp",
+          "sheepish": "sheepish-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:toon-adventurer",
+      "slug": "toon-adventurer",
+      "manifest": "toon-adventurer/avatar.json",
+      "integrity": "sha256-n4yR+AB9zsoU6+I0B450QobBynKPgVT3SkOGPJCYmuo=",
+      "name": "Toon Adventurer",
+      "summary": "A whole little person, drawn frame by frame.",
+      "description": "An L2 (embodied 2D) sample: Kenney's CC0 Toon Characters Female adventurer as one sprite atlas, walking left and right, with a body clip, an L0 still and an L1 loop for each of the eight core states, glad, and a greet. Stills and loops are cut from the same atlas frames the body plays. Side view only: the art faces east and is mirrored for west. Large-size only (48 px and up).",
+      "author": "Kenney, adapted by Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad"
+      ],
+      "events": [
+        "greet"
+      ],
+      "minPx": 48,
+      "stage": "#bcd9b4",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 1623720,
+      "preview": {
+        "base": "toon-adventurer/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png",
+          "glad": "l0/glad-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp",
+          "glad": "l1/glad.webp",
+          "greet": "l1/greet.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:understudy",
+      "slug": "understudy",
+      "manifest": "understudy/avatar.json",
+      "integrity": "sha256-3JoS0oiR+yTtumu2XSdtrE3pRq/dbu6iAyXy7CLkgJc=",
+      "name": "Understudy",
+      "summary": "A toy actor with fifteen mouth shapes and five emotions.",
+      "description": "A rigged 3D character made for Avatar Spec, with a face that shows emotions, and stills and loops rendered from the same model for 2D hosts.",
+      "author": "Avatar Spec contributors",
+      "format": "3d",
+      "capabilities": [
+        "talks",
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L3"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 64,
+      "ground": "#BFE0EF",
+      "stage": "#bfe0ef",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 4241288,
+      "preview": {
+        "base": "understudy/",
+        "still": {
+          "idle": "understudy-idle-512.png",
+          "listening": "understudy-listening-512.png",
+          "thinking": "understudy-thinking-512.png",
+          "working": "understudy-working-512.png",
+          "speaking": "understudy-speaking-512.png",
+          "needs-you": "understudy-needs-you-512.png",
+          "error": "understudy-error-512.png",
+          "offline": "understudy-offline-512.png",
+          "glad": "understudy-glad-512.png",
+          "curious": "understudy-curious-512.png",
+          "sheepish": "understudy-sheepish-512.png"
+        },
+        "loop": {
+          "idle": "understudy-idle-192.webp",
+          "listening": "understudy-listening-192.webp",
+          "thinking": "understudy-thinking-192.webp",
+          "working": "understudy-working-192.webp",
+          "speaking": "understudy-speaking-192.webp",
+          "needs-you": "understudy-needs-you-192.webp",
+          "error": "understudy-error-192.webp",
+          "offline": "understudy-offline-192.webp",
+          "glad": "understudy-glad-192.webp",
+          "curious": "understudy-curious-192.webp",
+          "sheepish": "understudy-sheepish-192.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:blockbuddies:0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1",
+      "slug": "blockbuddies/heavy-kakapo",
+      "manifest": "blockbuddies/heavy-kakapo/avatar.json",
+      "integrity": "sha256-GFejR6dkuU5INbGXGwR6xjQGPFBSmBSypUvqAceBcPU=",
+      "name": "Heavy Kakapo",
+      "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
+      "description": "Heavy Kakapo, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
+      "author": "144 Studio",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 16,
+      "ground": "#9b9322",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "MIT"
+      },
+      "bytes": 1405721,
+      "preview": {
+        "base": "blockbuddies/heavy-kakapo/",
+        "still": {
+          "idle": "tile.svg",
+          "thinking": "tile-thinking.svg",
+          "working": "tile-working.svg",
+          "speaking": "tile-speaking.svg",
+          "needs-you": "tile-needs-you.svg",
+          "error": "tile-error.svg",
+          "offline": "tile-offline.svg",
+          "glad": "tile-glad.svg",
+          "curious": "tile-curious.svg",
+          "sheepish": "tile-sheepish.svg"
+        },
+        "loop": {
+          "idle": "tile-idle-512.webp",
+          "thinking": "tile-thinking-512.webp",
+          "working": "tile-working-512.webp",
+          "speaking": "tile-speaking-512.webp",
+          "needs-you": "tile-needs-you-512.webp",
+          "error": "tile-error-512.webp",
+          "offline": "tile-offline-512.webp",
+          "glad": "tile-glad-512.webp",
+          "curious": "tile-curious-512.webp",
+          "sheepish": "tile-sheepish-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:minimal-l0",
+      "slug": "minimal-l0",
+      "manifest": "minimal-l0/avatar.json",
+      "integrity": "sha256-L60GErwDanZyXTgfAQvTe5pE46GDBVIe79xneyafInE=",
+      "name": "Disc",
+      "summary": "The smallest kind of package: eleven drawings, and that’s all of it.",
+      "description": "The smallest complete L0 package: one hand-drawn disc face per core state and mood, as SVG and as PNG at 64, 128 and 512 px. Marks carry needs-you, error, offline and thinking, so no state relies on colour alone.",
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 16,
+      "ground": "#F2C14E",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 251230,
+      "preview": {
+        "base": "minimal-l0/",
+        "still": {
+          "idle": "disc-idle.svg",
+          "listening": "disc-listening.svg",
+          "thinking": "disc-thinking.svg",
+          "working": "disc-working.svg",
+          "speaking": "disc-speaking.svg",
+          "needs-you": "disc-needs-you.svg",
+          "error": "disc-error.svg",
+          "offline": "disc-offline.svg",
+          "glad": "disc-glad.svg",
+          "curious": "disc-curious.svg",
+          "sheepish": "disc-sheepish.svg"
+        },
+        "loop": {}
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:polybot-l3",
+      "slug": "polybot-l3",
+      "manifest": "polybot-l3/avatar.json",
+      "integrity": "sha256-JNj64OWwx4ZuMO1zqccVQsAdbhh2RZoJQIDxPSozYkg=",
+      "name": "Polybot",
+      "summary": "A small robot with a pose for everything it does.",
+      "description": "A small CC0 robot as a rigged 3D package, with stills and loops rendered from the same model for 2D hosts.",
+      "author": "Polygonal Mind, adapted by Avatar Spec contributors",
+      "format": "3d",
+      "capabilities": [
+        "talks",
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L3"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 64,
+      "ground": "#F1EFEA",
+      "stage": "#173b2b",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 4582885,
+      "preview": {
+        "base": "polybot-l3/",
+        "still": {
+          "idle": "polybot-idle-512.png",
+          "listening": "polybot-listening-512.png",
+          "thinking": "polybot-thinking-512.png",
+          "working": "polybot-working-512.png",
+          "speaking": "polybot-speaking-512.png",
+          "needs-you": "polybot-needs-you-512.png",
+          "error": "polybot-error-512.png",
+          "offline": "polybot-offline-512.png",
+          "glad": "polybot-glad-512.png",
+          "curious": "polybot-curious-512.png",
+          "sheepish": "polybot-sheepish-512.png"
+        },
+        "loop": {
+          "idle": "polybot-idle-192.webp",
+          "listening": "polybot-listening-192.webp",
+          "thinking": "polybot-thinking-192.webp",
+          "working": "polybot-working-192.webp",
+          "speaking": "polybot-speaking-192.webp",
+          "needs-you": "polybot-needs-you-192.webp",
+          "error": "polybot-error-192.webp",
+          "offline": "polybot-offline-192.webp",
+          "glad": "polybot-glad-192.webp",
+          "curious": "polybot-curious-192.webp",
+          "sheepish": "polybot-sheepish-192.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-bears-states",
       "slug": "bears-states",
       "manifest": "bears-states/avatar.json",
-      "integrity": "sha256-6NRjr+QXc9LLXL0cy7LfRlCfxbfUfxeZ67wlsLihdzU=",
-      "name": "Bears (DiceBear) with states",
+      "integrity": "sha256-ohmHQRtNY+mKKPAeQlCzc92fSgrycOdagVRL+q3CrxU=",
+      "name": "Bears",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Bears style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of bears 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -48,7 +456,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 7020940,
+      "bytes": 7021893,
       "preview": {
         "base": "bears-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -85,201 +493,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:blockbuddies:0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d",
-      "slug": "blockbuddies/gritty-sphinx",
-      "manifest": "blockbuddies/gritty-sphinx/avatar.json",
-      "integrity": "sha256-7Xw/5kHaLN2hCAxppg6YAsFZDtprsaoMUlFhobbHNFk=",
-      "name": "Gritty Sphinx",
-      "description": "Gritty Sphinx, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
-      "format": "2d",
-      "capabilities": [],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "states": [
-        "idle",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 16,
-      "ground": "#7644ae",
-      "license": {
-        "art": "CC0-1.0",
-        "code": "MIT"
-      },
-      "bytes": 1597025,
-      "preview": {
-        "base": "blockbuddies/gritty-sphinx/",
-        "still": {
-          "idle": "tile.svg",
-          "thinking": "tile-thinking.svg",
-          "working": "tile-working.svg",
-          "speaking": "tile-speaking.svg",
-          "needs-you": "tile-needs-you.svg",
-          "error": "tile-error.svg",
-          "offline": "tile-offline.svg",
-          "glad": "tile-glad.svg",
-          "curious": "tile-curious.svg",
-          "sheepish": "tile-sheepish.svg"
-        },
-        "loop": {
-          "idle": "tile-idle-512.webp",
-          "thinking": "tile-thinking-512.webp",
-          "working": "tile-working-512.webp",
-          "speaking": "tile-speaking-512.webp",
-          "needs-you": "tile-needs-you-512.webp",
-          "error": "tile-error-512.webp",
-          "offline": "tile-offline-512.webp",
-          "glad": "tile-glad-512.webp",
-          "curious": "tile-curious-512.webp",
-          "sheepish": "tile-sheepish-512.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:blockbuddies:0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1",
-      "slug": "blockbuddies/heavy-kakapo",
-      "manifest": "blockbuddies/heavy-kakapo/avatar.json",
-      "integrity": "sha256-sVgILNI0Qg4Hx1G/sW5+HELH8DupNXRHCDSPR+6t14w=",
-      "name": "Heavy Kakapo",
-      "description": "Heavy Kakapo, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
-      "format": "2d",
-      "capabilities": [],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "states": [
-        "idle",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 16,
-      "ground": "#9b9322",
-      "license": {
-        "art": "CC0-1.0",
-        "code": "MIT"
-      },
-      "bytes": 1405145,
-      "preview": {
-        "base": "blockbuddies/heavy-kakapo/",
-        "still": {
-          "idle": "tile.svg",
-          "thinking": "tile-thinking.svg",
-          "working": "tile-working.svg",
-          "speaking": "tile-speaking.svg",
-          "needs-you": "tile-needs-you.svg",
-          "error": "tile-error.svg",
-          "offline": "tile-offline.svg",
-          "glad": "tile-glad.svg",
-          "curious": "tile-curious.svg",
-          "sheepish": "tile-sheepish.svg"
-        },
-        "loop": {
-          "idle": "tile-idle-512.webp",
-          "thinking": "tile-thinking-512.webp",
-          "working": "tile-working-512.webp",
-          "speaking": "tile-speaking-512.webp",
-          "needs-you": "tile-needs-you-512.webp",
-          "error": "tile-error-512.webp",
-          "offline": "tile-offline-512.webp",
-          "glad": "tile-glad-512.webp",
-          "curious": "tile-curious-512.webp",
-          "sheepish": "tile-sheepish-512.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:blockbuddies:0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720",
-      "slug": "blockbuddies/trench-trawler",
-      "manifest": "blockbuddies/trench-trawler/avatar.json",
-      "integrity": "sha256-NzvlDnWJixbggHyCVS34IleOLwF6IXWeEqa5+U3fdDM=",
-      "name": "Trench Trawler",
-      "description": "Trench Trawler, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
-      "format": "2d",
-      "capabilities": [],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "states": [
-        "idle",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 16,
-      "ground": "#9b9322",
-      "license": {
-        "art": "CC0-1.0",
-        "code": "MIT"
-      },
-      "bytes": 1590617,
-      "preview": {
-        "base": "blockbuddies/trench-trawler/",
-        "still": {
-          "idle": "tile.svg",
-          "thinking": "tile-thinking.svg",
-          "working": "tile-working.svg",
-          "speaking": "tile-speaking.svg",
-          "needs-you": "tile-needs-you.svg",
-          "error": "tile-error.svg",
-          "offline": "tile-offline.svg",
-          "glad": "tile-glad.svg",
-          "curious": "tile-curious.svg",
-          "sheepish": "tile-sheepish.svg"
-        },
-        "loop": {
-          "idle": "tile-idle-512.webp",
-          "thinking": "tile-thinking-512.webp",
-          "working": "tile-working-512.webp",
-          "speaking": "tile-speaking-512.webp",
-          "needs-you": "tile-needs-you-512.webp",
-          "error": "tile-error-512.webp",
-          "offline": "tile-offline-512.webp",
-          "glad": "tile-glad-512.webp",
-          "curious": "tile-curious-512.webp",
-          "sheepish": "tile-sheepish-512.webp"
-        }
-      }
-    },
-    {
       "id": "urn:avatarspec:generator:dicebear-cats-states",
       "slug": "cats-states",
       "manifest": "cats-states/avatar.json",
-      "integrity": "sha256-Sl2JiSzpcsqydqZykedHmG26IWwDwtHGeM9lVb9W4KE=",
-      "name": "Cats (DiceBear) with states",
+      "integrity": "sha256-Clv70MaET6D063BrzW7WHKPOdkmJdGUGvOCcWkpFgSs=",
+      "name": "Cats",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Cats style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of cats 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -314,7 +535,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 10142643,
+      "bytes": 10143594,
       "preview": {
         "base": "cats-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -354,9 +575,11 @@
       "id": "urn:avatarspec:generator:dicebear-clay-states",
       "slug": "clay-states",
       "manifest": "clay-states/avatar.json",
-      "integrity": "sha256-1tmO2OkCfp61JdEKTjD6SyCdy4B41z9niUc0tGX53+I=",
-      "name": "Clay (DiceBear) with states",
+      "integrity": "sha256-odT0sJ0SMWSUYXH/M8GCVEsBqW5lkhfU5eo/H9eG6Rg=",
+      "name": "Clay",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Clay style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of clay 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -391,7 +614,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 6567822,
+      "bytes": 6568773,
       "preview": {
         "base": "clay-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -431,9 +654,11 @@
       "id": "urn:avatarspec:generator:dicebear-critters-states",
       "slug": "critters-states",
       "manifest": "critters-states/avatar.json",
-      "integrity": "sha256-EaxNONm60m31Nervw8EDCm+0cQjzRnDUM7oB8bgbTWk=",
-      "name": "Critters (DiceBear) with states",
+      "integrity": "sha256-O2KlfMx50Xe2UxDdGcu3Cbkc1ZwbciKao5HWjE+y81I=",
+      "name": "Critters",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Critters style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of critters 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -468,7 +693,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 5053346,
+      "bytes": 5054340,
       "preview": {
         "base": "critters-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -508,9 +733,11 @@
       "id": "urn:avatarspec:generator:dicebear-cutouts-states",
       "slug": "cutouts-states",
       "manifest": "cutouts-states/avatar.json",
-      "integrity": "sha256-KLO0MoMPNTnviCBMVpGt/a/jMENUG3pTFBgBOjcZNWo=",
-      "name": "Cutouts (DiceBear) with states",
+      "integrity": "sha256-285hTDV5qOQboqLj4knVfPRzo0vBhlnt67kXxQpL5Gw=",
+      "name": "Cutouts",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Cutouts style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of cutouts 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -545,7 +772,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 5645942,
+      "bytes": 5646899,
       "preview": {
         "base": "cutouts-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -585,9 +812,11 @@
       "id": "urn:avatarspec:generator:dicebear-dogs-states",
       "slug": "dogs-states",
       "manifest": "dogs-states/avatar.json",
-      "integrity": "sha256-n+Ncjz+A1ixi1hC9XpnCzHjV/1wibhF7CMjfV4wPy4E=",
-      "name": "Dogs (DiceBear) with states",
+      "integrity": "sha256-Cw0b+5nYhALlh84P2F2MgzFXN+8495XOwvreyEgA5Pw=",
+      "name": "Dogs",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Dogs style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of dogs 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -622,7 +851,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 9332478,
+      "bytes": 9333429,
       "preview": {
         "base": "dogs-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -659,12 +888,79 @@
       }
     },
     {
+      "id": "urn:avatarspec:blockbuddies:0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d",
+      "slug": "blockbuddies/gritty-sphinx",
+      "manifest": "blockbuddies/gritty-sphinx/avatar.json",
+      "integrity": "sha256-EsTj+EQ8z60gVeIa+uRh0UcBUcg/py3PCk2tCOdH6n4=",
+      "name": "Gritty Sphinx",
+      "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
+      "description": "Gritty Sphinx, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
+      "author": "144 Studio",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "states": [
+        "idle",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [],
+      "minPx": 16,
+      "ground": "#7644ae",
+      "license": {
+        "art": "CC0-1.0",
+        "code": "MIT"
+      },
+      "bytes": 1597601,
+      "preview": {
+        "base": "blockbuddies/gritty-sphinx/",
+        "still": {
+          "idle": "tile.svg",
+          "thinking": "tile-thinking.svg",
+          "working": "tile-working.svg",
+          "speaking": "tile-speaking.svg",
+          "needs-you": "tile-needs-you.svg",
+          "error": "tile-error.svg",
+          "offline": "tile-offline.svg",
+          "glad": "tile-glad.svg",
+          "curious": "tile-curious.svg",
+          "sheepish": "tile-sheepish.svg"
+        },
+        "loop": {
+          "idle": "tile-idle-512.webp",
+          "thinking": "tile-thinking-512.webp",
+          "working": "tile-working-512.webp",
+          "speaking": "tile-speaking-512.webp",
+          "needs-you": "tile-needs-you-512.webp",
+          "error": "tile-error-512.webp",
+          "offline": "tile-offline-512.webp",
+          "glad": "tile-glad-512.webp",
+          "curious": "tile-curious-512.webp",
+          "sheepish": "tile-sheepish-512.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-initial-face-states",
       "slug": "initial-face-states",
       "manifest": "initial-face-states/avatar.json",
-      "integrity": "sha256-ruliax3rY6cA8q+KsOI1FoEk+H44kzUnKNTEV0fO0YY=",
-      "name": "Initial Face (DiceBear) with states",
+      "integrity": "sha256-xXTv0v+9ZEIQkOG9jKr9P0OfxQeGc3ChfGRj79p1B38=",
+      "name": "Initial Face",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative"
@@ -698,9 +994,74 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 1848201,
+      "bytes": 1849203,
       "preview": {
         "base": "initial-face-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "seed": "scout",
+        "still": {
+          "idle": "idle.svg",
+          "listening": "listening.svg",
+          "thinking": "thinking.svg",
+          "working": "working.svg",
+          "speaking": "speaking.svg",
+          "needs-you": "needs-you.svg",
+          "error": "error.svg",
+          "offline": "offline.svg",
+          "glad": "glad.svg",
+          "curious": "curious.svg",
+          "sheepish": "sheepish.svg",
+          "greet": "greet.svg",
+          "celebrate": "celebrate.svg"
+        },
+        "loop": {}
+      }
+    },
+    {
+      "id": "urn:avatarspec:generator:dicebear-jonna-states",
+      "slug": "jonna-states",
+      "manifest": "jonna-states/avatar.json",
+      "integrity": "sha256-Csy7WPO1o4UvK4HuJD1Dw63SegCb8UznojxcGfquQ9w=",
+      "name": "Jonna",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Jonna style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of jonna 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "generative",
+        "talks"
+      ],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "renderer": "dicebear-definition/3",
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [
+        "greet",
+        "celebrate"
+      ],
+      "minPx": 48,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 7893620,
+      "preview": {
+        "base": "jonna-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -738,9 +1099,11 @@
       "id": "urn:avatarspec:generator:dicebear-jonna-kids-states",
       "slug": "jonna-kids-states",
       "manifest": "jonna-kids-states/avatar.json",
-      "integrity": "sha256-BjZAVpeZSfA+GWPphoKq2ng+ojAqtYvwDR7oiLpm5Qo=",
-      "name": "Jonna Kids (DiceBear) with states",
+      "integrity": "sha256-nAy1rGkrwB/qcE+LYMcTK4Lq8maxJisLvNpX6VJ/4P4=",
+      "name": "Jonna Kids",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Jonna Kids style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of jonna-kids 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -775,86 +1138,9 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 7869270,
+      "bytes": 7870233,
       "preview": {
         "base": "jonna-kids-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
-        "seed": "scout",
-        "still": {
-          "idle": "idle-512.png",
-          "listening": "listening-512.png",
-          "thinking": "thinking-512.png",
-          "working": "working-512.png",
-          "speaking": "speaking-512.png",
-          "needs-you": "needs-you-512.png",
-          "error": "error-512.png",
-          "offline": "offline-512.png",
-          "glad": "glad-512.png",
-          "curious": "curious-512.png",
-          "sheepish": "sheepish-512.png",
-          "greet": "greet-512.png",
-          "celebrate": "celebrate-512.png"
-        },
-        "loop": {
-          "idle": "idle-512.webp",
-          "listening": "listening-512.webp",
-          "thinking": "thinking-512.webp",
-          "working": "working-512.webp",
-          "speaking": "speaking-512.webp",
-          "needs-you": "needs-you-512.webp",
-          "error": "error-512.webp",
-          "offline": "offline-512.webp",
-          "glad": "glad-512.webp",
-          "curious": "curious-512.webp",
-          "sheepish": "sheepish-512.webp",
-          "greet": "greet-512.webp",
-          "celebrate": "celebrate-512.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:generator:dicebear-jonna-states",
-      "slug": "jonna-states",
-      "manifest": "jonna-states/avatar.json",
-      "integrity": "sha256-CuY4Kf+DYoFFLyeJhFPBywCx0lMJqA3vpef95q/QCdQ=",
-      "name": "Jonna (DiceBear) with states",
-      "description": "The CC0 DiceBear Jonna style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of jonna 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
-      "format": "2d",
-      "capabilities": [
-        "generative",
-        "talks"
-      ],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "renderer": "dicebear-definition/3",
-      "states": [
-        "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [
-        "greet",
-        "celebrate"
-      ],
-      "minPx": 48,
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 7892667,
-      "preview": {
-        "base": "jonna-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -892,9 +1178,11 @@
       "id": "urn:avatarspec:generator:dicebear-line-face-states",
       "slug": "line-face-states",
       "manifest": "line-face-states/avatar.json",
-      "integrity": "sha256-iJausqksYT/xxFukjkDV4D6ZVIeHf1yzZbntpdcLEmw=",
-      "name": "Line Face (DiceBear) with states",
+      "integrity": "sha256-FGo0k1cloNbPK2h1i4fPDNR42KCa3PzOSzepR9x83OM=",
+      "name": "Line Face",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Line Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of line-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -929,86 +1217,9 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 2411100,
+      "bytes": 2412061,
       "preview": {
         "base": "line-face-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
-        "seed": "scout",
-        "still": {
-          "idle": "idle-512.png",
-          "listening": "listening-512.png",
-          "thinking": "thinking-512.png",
-          "working": "working-512.png",
-          "speaking": "speaking-512.png",
-          "needs-you": "needs-you-512.png",
-          "error": "error-512.png",
-          "offline": "offline-512.png",
-          "glad": "glad-512.png",
-          "curious": "curious-512.png",
-          "sheepish": "sheepish-512.png",
-          "greet": "greet-512.png",
-          "celebrate": "celebrate-512.png"
-        },
-        "loop": {
-          "idle": "idle-512.webp",
-          "listening": "listening-512.webp",
-          "thinking": "thinking-512.webp",
-          "working": "working-512.webp",
-          "speaking": "speaking-512.webp",
-          "needs-you": "needs-you-512.webp",
-          "error": "error-512.webp",
-          "offline": "offline-512.webp",
-          "glad": "glad-512.webp",
-          "curious": "curious-512.webp",
-          "sheepish": "sheepish-512.webp",
-          "greet": "greet-512.webp",
-          "celebrate": "celebrate-512.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:generator:dicebear-lorelei-neutral-states",
-      "slug": "lorelei-neutral-states",
-      "manifest": "lorelei-neutral-states/avatar.json",
-      "integrity": "sha256-dcIbi/tKys0p+BDbURSHROCnxfNEKmpGdRFuUGvFbb4=",
-      "name": "Lorelei Neutral (DiceBear) with states",
-      "description": "The CC0 DiceBear Lorelei Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, eyebrows, mouth and a state mark. The definition is a remix of lorelei-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
-      "format": "2d",
-      "capabilities": [
-        "generative",
-        "talks"
-      ],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "renderer": "dicebear-definition/3",
-      "states": [
-        "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [
-        "greet",
-        "celebrate"
-      ],
-      "minPx": 16,
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 2836640,
-      "preview": {
-        "base": "lorelei-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -1046,9 +1257,11 @@
       "id": "urn:avatarspec:generator:dicebear-lorelei-states",
       "slug": "lorelei-states",
       "manifest": "lorelei-states/avatar.json",
-      "integrity": "sha256-aPz1G8bOmW7SbjnqTvsQ8gXDyluTl52jtZUusP1sJGM=",
-      "name": "Lorelei (DiceBear) with states",
+      "integrity": "sha256-0WJKDbAR+o+IECBM7eTcE2IA4z0Xv2lsD/r1FSJuiyI=",
+      "name": "Lorelei",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Lorelei style given the eight core states and three moods as option overrides: the seed sets every identity part, each state pins only the eyes, eyebrows, mouth and a state mark. The definition is a remix of lorelei 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "Lisa Wischofsky, adapted by DiceBear and Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1076,11 +1289,12 @@
       ],
       "events": [],
       "minPx": 48,
+      "stage": "#f5cfd9",
       "license": {
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 4865097,
+      "bytes": 4866494,
       "preview": {
         "base": "lorelei-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1113,12 +1327,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:generator:dicebear-marbles-states",
-      "slug": "marbles-states",
-      "manifest": "marbles-states/avatar.json",
-      "integrity": "sha256-B4NQQ+OeGGVhpn/gfMMcCZvPAjjR9EP8YPoABPB+Ebk=",
-      "name": "Marbles (DiceBear) with states",
-      "description": "The CC0 DiceBear Marbles style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of marbles 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size. L0 stills ship as SVG and 64 px PNG: the gradients make 512 px PNGs too heavy for the L0 budget, and the SVG is the vector.",
+      "id": "urn:avatarspec:generator:dicebear-lorelei-neutral-states",
+      "slug": "lorelei-neutral-states",
+      "manifest": "lorelei-neutral-states/avatar.json",
+      "integrity": "sha256-xfFrHFi8U8rEYVl43zXhuth+sTKf/SERElqfZAPaFuU=",
+      "name": "Lorelei Neutral",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Lorelei Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, eyebrows, mouth and a state mark. The definition is a remix of lorelei-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "Lisa Wischofsky, adapted by DiceBear and Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1153,7 +1369,86 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 15463510,
+      "bytes": 2838020,
+      "preview": {
+        "base": "lorelei-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "seed": "scout",
+        "still": {
+          "idle": "idle-512.png",
+          "listening": "listening-512.png",
+          "thinking": "thinking-512.png",
+          "working": "working-512.png",
+          "speaking": "speaking-512.png",
+          "needs-you": "needs-you-512.png",
+          "error": "error-512.png",
+          "offline": "offline-512.png",
+          "glad": "glad-512.png",
+          "curious": "curious-512.png",
+          "sheepish": "sheepish-512.png",
+          "greet": "greet-512.png",
+          "celebrate": "celebrate-512.png"
+        },
+        "loop": {
+          "idle": "idle-512.webp",
+          "listening": "listening-512.webp",
+          "thinking": "thinking-512.webp",
+          "working": "working-512.webp",
+          "speaking": "speaking-512.webp",
+          "needs-you": "needs-you-512.webp",
+          "error": "error-512.webp",
+          "offline": "offline-512.webp",
+          "glad": "glad-512.webp",
+          "curious": "curious-512.webp",
+          "sheepish": "sheepish-512.webp",
+          "greet": "greet-512.webp",
+          "celebrate": "celebrate-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:generator:dicebear-marbles-states",
+      "slug": "marbles-states",
+      "manifest": "marbles-states/avatar.json",
+      "integrity": "sha256-X/TLD7W4XV5bFKBWNspw1mLLYLApX90Pqo+6vggiJr4=",
+      "name": "Marbles",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Marbles style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of marbles 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size. L0 stills ship as SVG and 64 px PNG: the gradients make 512 px PNGs too heavy for the L0 budget, and the SVG is the vector.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "generative",
+        "talks"
+      ],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "renderer": "dicebear-definition/3",
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [
+        "glad",
+        "curious",
+        "sheepish"
+      ],
+      "events": [
+        "greet",
+        "celebrate"
+      ],
+      "minPx": 16,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 15464467,
       "preview": {
         "base": "marbles-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1190,135 +1485,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:example:minimal-l0",
-      "slug": "minimal-l0",
-      "manifest": "minimal-l0/avatar.json",
-      "integrity": "sha256-cL1ZOi7NT2RoLE8iKbYHdAPU8JFWsZMvTFBAe42I0HA=",
-      "name": "Disc",
-      "description": "The smallest complete L0 package: one hand-drawn disc face per core state and mood, as SVG and as PNG at 64, 128 and 512 px. Marks carry needs-you, error, offline and thinking, so no state relies on colour alone.",
-      "format": "2d",
-      "capabilities": [],
-      "levels": [
-        "L0"
-      ],
-      "states": [
-        "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 16,
-      "ground": "#F2C14E",
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 250758,
-      "preview": {
-        "base": "minimal-l0/",
-        "still": {
-          "idle": "disc-idle.svg",
-          "listening": "disc-listening.svg",
-          "thinking": "disc-thinking.svg",
-          "working": "disc-working.svg",
-          "speaking": "disc-speaking.svg",
-          "needs-you": "disc-needs-you.svg",
-          "error": "disc-error.svg",
-          "offline": "disc-offline.svg",
-          "glad": "disc-glad.svg",
-          "curious": "disc-curious.svg",
-          "sheepish": "disc-sheepish.svg"
-        },
-        "loop": {}
-      }
-    },
-    {
-      "id": "urn:avatarspec:generator:dicebear-moods-states",
-      "slug": "moods-states",
-      "manifest": "moods-states/avatar.json",
-      "integrity": "sha256-qnWzlmurWedlM5zE3lHfrm7FICGKRWqqneaauf0vwwM=",
-      "name": "Moods (DiceBear) with states",
-      "description": "The CC0 DiceBear Moods style given the eight core states and three moods as option overrides: the seed sets every identity part, each state pins only the eyes, the mouth and a state mark. The definition is a remix of moods 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
-      "format": "2d",
-      "capabilities": [
-        "generative",
-        "talks"
-      ],
-      "levels": [
-        "L0",
-        "L1"
-      ],
-      "renderer": "dicebear-definition/3",
-      "states": [
-        "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 16,
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 4897315,
-      "preview": {
-        "base": "moods-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
-        "seed": "scout",
-        "still": {
-          "idle": "idle-512.png",
-          "listening": "listening-512.png",
-          "thinking": "thinking-512.png",
-          "working": "working-512.png",
-          "speaking": "speaking-512.png",
-          "needs-you": "needs-you-512.png",
-          "error": "error-512.png",
-          "offline": "offline-512.png",
-          "glad": "glad-512.png",
-          "curious": "curious-512.png",
-          "sheepish": "sheepish-512.png"
-        },
-        "loop": {
-          "idle": "idle-512.webp",
-          "listening": "listening-512.webp",
-          "thinking": "thinking-512.webp",
-          "working": "working-512.webp",
-          "speaking": "speaking-512.webp",
-          "needs-you": "needs-you-512.webp",
-          "error": "error-512.webp",
-          "offline": "offline-512.webp",
-          "glad": "glad-512.webp",
-          "curious": "curious-512.webp",
-          "sheepish": "sheepish-512.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:generator:dicebear-notionists-neutral-states",
-      "slug": "notionists-neutral-states",
-      "manifest": "notionists-neutral-states/avatar.json",
-      "integrity": "sha256-LfwPf5pmJcadzl+Qasq/WuFaidEPG2klo6LcqAzY3t4=",
-      "name": "Notionists Neutral (DiceBear) with states",
-      "description": "The CC0 DiceBear Notionists Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of notionists-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "id": "urn:avatarspec:generator:dicebear-notionists-states",
+      "slug": "notionists-states",
+      "manifest": "notionists-states/avatar.json",
+      "integrity": "sha256-xTTC++e/Z91mOy6ggVelhefrh1I4vL4mduYBW09Czsw=",
+      "name": "Notionists",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Notionists style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of notionists 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "Zoish, adapted by DiceBear and Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1348,14 +1522,15 @@
         "greet",
         "celebrate"
       ],
-      "minPx": 16,
+      "minPx": 48,
+      "stage": "#d6d2f6",
       "license": {
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 2818247,
+      "bytes": 5176988,
       "preview": {
-        "base": "notionists-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "base": "notionists-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -1390,12 +1565,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:generator:dicebear-notionists-states",
-      "slug": "notionists-states",
-      "manifest": "notionists-states/avatar.json",
-      "integrity": "sha256-tCkNeytU55VazrRGA4DCr94tT9lQBBA4bqOTkvuZLfY=",
-      "name": "Notionists (DiceBear) with states",
-      "description": "The CC0 DiceBear Notionists style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of notionists 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "id": "urn:avatarspec:generator:dicebear-notionists-neutral-states",
+      "slug": "notionists-neutral-states",
+      "manifest": "notionists-neutral-states/avatar.json",
+      "integrity": "sha256-hYaYsjhpPayeYsWRm2oUms29GHAMSNSL4asRYxYN34Q=",
+      "name": "Notionists Neutral",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Notionists Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of notionists-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "Zoish, adapted by DiceBear and Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1425,14 +1602,14 @@
         "greet",
         "celebrate"
       ],
-      "minPx": 48,
+      "minPx": 16,
       "license": {
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 5175619,
+      "bytes": 2819583,
       "preview": {
-        "base": "notionists-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "base": "notionists-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -1470,9 +1647,11 @@
       "id": "urn:avatarspec:generator:dicebear-open-peeps-states",
       "slug": "open-peeps-states",
       "manifest": "open-peeps-states/avatar.json",
-      "integrity": "sha256-pQxMGQuje/ZKRVwEyvFIqrmeACftGcp6xKr/5/x0S+E=",
-      "name": "Open Peeps (DiceBear) with states",
+      "integrity": "sha256-aoecEfKK9mia9yJRNgdqPcut1Ejl3Oo1biG4VKv6QkQ=",
+      "name": "Open Peeps",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Open Peeps style given the eight core states and three moods as option overrides: the seed sets every identity part, each state pins only the combined expression part and a state mark. The definition is a remix of open-peeps 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "Pablo Stanley, adapted by DiceBear and Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1500,11 +1679,12 @@
       ],
       "events": [],
       "minPx": 48,
+      "stage": "#ffd98a",
       "license": {
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 6181777,
+      "bytes": 6183105,
       "preview": {
         "base": "open-peeps-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1537,12 +1717,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:generator:dicebear-pixel-art-neutral-states",
-      "slug": "pixel-art-neutral-states",
-      "manifest": "pixel-art-neutral-states/avatar.json",
-      "integrity": "sha256-oua1lzjUO0YabfNRn/QtPmYM5XqBxbsqyldaAScVFUk=",
-      "name": "Pixel Art Neutral (DiceBear) with states",
-      "description": "The CC0 DiceBear Pixel Art Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "id": "urn:avatarspec:generator:dicebear-pixel-art-states",
+      "slug": "pixel-art-states",
+      "manifest": "pixel-art-states/avatar.json",
+      "integrity": "sha256-OYm0roLcauiYpEoNDpWFB+WXgRKmmjV5ybB/CNitRF0=",
+      "name": "Pixel Art",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Pixel Art style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1573,13 +1755,14 @@
         "celebrate"
       ],
       "minPx": 16,
+      "stage": "#c5e0f5",
       "license": {
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 753938,
+      "bytes": 911177,
       "preview": {
-        "base": "pixel-art-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "base": "pixel-art-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -1614,12 +1797,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:generator:dicebear-pixel-art-states",
-      "slug": "pixel-art-states",
-      "manifest": "pixel-art-states/avatar.json",
-      "integrity": "sha256-2CN7SCdynz4bOHGoE0GmJfdUU9bGxOVZpzb3NaATKSE=",
-      "name": "Pixel Art (DiceBear) with states",
-      "description": "The CC0 DiceBear Pixel Art style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "id": "urn:avatarspec:generator:dicebear-pixel-art-neutral-states",
+      "slug": "pixel-art-neutral-states",
+      "manifest": "pixel-art-neutral-states/avatar.json",
+      "integrity": "sha256-jQpaqrS3VXiVRJKIArZVtTTBYcZNzUOhMn9b5NRTY2I=",
+      "name": "Pixel Art Neutral",
+      "summary": "One style, eleven expressions, endless faces.",
+      "description": "The CC0 DiceBear Pixel Art Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixel-art-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1654,9 +1839,9 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 910175,
+      "bytes": 754915,
       "preview": {
-        "base": "pixel-art-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "base": "pixel-art-neutral-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",
@@ -1694,9 +1879,11 @@
       "id": "urn:avatarspec:generator:dicebear-pixelbot-states",
       "slug": "pixelbot-states",
       "manifest": "pixelbot-states/avatar.json",
-      "integrity": "sha256-1C2aJdVFaFYUTHVbjr+TCSqyCCftskqyPsEOa1/eOFQ=",
-      "name": "Pixelbot (DiceBear) with states",
+      "integrity": "sha256-oiOxFPAMtaqP7B9JEHnryWqz5YsGAFCFwml3YNFoAZY=",
+      "name": "Pixelbot",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Pixelbot style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of pixelbot 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1731,7 +1918,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 5862582,
+      "bytes": 5863576,
       "preview": {
         "base": "pixelbot-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1768,82 +1955,14 @@
       }
     },
     {
-      "id": "urn:avatarspec:example:polybot-l3",
-      "slug": "polybot-l3",
-      "manifest": "polybot-l3/avatar.json",
-      "integrity": "sha256-Bj7Wlcyf9KKXS1we4d3AB1oni3ucldxcXefDqsbJKYY=",
-      "name": "Polybot",
-      "description": "A small CC0 robot as a rigged 3D package, with stills and loops rendered from the same model for 2D hosts.",
-      "format": "3d",
-      "capabilities": [
-        "talks",
-        "walks"
-      ],
-      "levels": [
-        "L0",
-        "L1",
-        "L3"
-      ],
-      "states": [
-        "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad",
-        "curious",
-        "sheepish"
-      ],
-      "events": [],
-      "minPx": 64,
-      "ground": "#F1EFEA",
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 4581839,
-      "preview": {
-        "base": "polybot-l3/",
-        "still": {
-          "idle": "polybot-idle-512.png",
-          "listening": "polybot-listening-512.png",
-          "thinking": "polybot-thinking-512.png",
-          "working": "polybot-working-512.png",
-          "speaking": "polybot-speaking-512.png",
-          "needs-you": "polybot-needs-you-512.png",
-          "error": "polybot-error-512.png",
-          "offline": "polybot-offline-512.png",
-          "glad": "polybot-glad-512.png",
-          "curious": "polybot-curious-512.png",
-          "sheepish": "polybot-sheepish-512.png"
-        },
-        "loop": {
-          "idle": "polybot-idle-192.webp",
-          "listening": "polybot-listening-192.webp",
-          "thinking": "polybot-thinking-192.webp",
-          "working": "polybot-working-192.webp",
-          "speaking": "polybot-speaking-192.webp",
-          "needs-you": "polybot-needs-you-192.webp",
-          "error": "polybot-error-192.webp",
-          "offline": "polybot-offline-192.webp",
-          "glad": "polybot-glad-192.webp",
-          "curious": "polybot-curious-192.webp",
-          "sheepish": "polybot-sheepish-192.webp"
-        }
-      }
-    },
-    {
       "id": "urn:avatarspec:generator:dicebear-shape-face-states",
       "slug": "shape-face-states",
       "manifest": "shape-face-states/avatar.json",
-      "integrity": "sha256-ILUXYn0ClnLwSN9Fiml+7LhyWQYKbIIEcUdjdA64fyo=",
-      "name": "Shape Face (DiceBear) with states",
+      "integrity": "sha256-kGw6sLRauwfSFmDn73QzRS4rXP7RuJYJ4pCT76Kj7VI=",
+      "name": "Shape Face",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Shape Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of shape-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1878,7 +1997,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 2673365,
+      "bytes": 2674328,
       "preview": {
         "base": "shape-face-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1918,9 +2037,11 @@
       "id": "urn:avatarspec:generator:dicebear-sprouts-states",
       "slug": "sprouts-states",
       "manifest": "sprouts-states/avatar.json",
-      "integrity": "sha256-lPeSC7kB0DEEJjAjkDSsHqbpi33bKAnu8uz1UzH05ck=",
-      "name": "Sprouts (DiceBear) with states",
+      "integrity": "sha256-6SdOuN2CMwoX+xoqqP6h4hXLBJpyzU/bAj6Dt1BjYQg=",
+      "name": "Sprouts",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Sprouts style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of sprouts 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -1955,7 +2076,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 5157728,
+      "bytes": 5158720,
       "preview": {
         "base": "sprouts-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -1995,9 +2116,11 @@
       "id": "urn:avatarspec:generator:dicebear-thumbs-states",
       "slug": "thumbs-states",
       "manifest": "thumbs-states/avatar.json",
-      "integrity": "sha256-nkg3sQ1cl49u69yEYyU562QRkC+pOgcJj9K/UGCJnww=",
-      "name": "Thumbs (DiceBear) with states",
+      "integrity": "sha256-VlUP0GjMF7fV3gH0j81xFBuOgA2WiQYygHveKgxsZb0=",
+      "name": "Thumbs",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Thumbs style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of thumbs 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -2032,7 +2155,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 3067686,
+      "bytes": 3068676,
       "preview": {
         "base": "thumbs-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -2069,90 +2192,22 @@
       }
     },
     {
-      "id": "urn:avatarspec:example:toon-adventurer",
-      "slug": "toon-adventurer",
-      "manifest": "toon-adventurer/avatar.json",
-      "integrity": "sha256-8u5tKB6ciDIorLIDUxLRMVgoJg+wRKrE1MaD16p5Z6Q=",
-      "name": "Toon Adventurer",
-      "description": "An L2 (embodied 2D) sample: Kenney's CC0 Toon Characters Female adventurer as one sprite atlas, walking left and right, with a body clip, an L0 still and an L1 loop for each of the eight core states, glad, and a greet. Stills and loops are cut from the same atlas frames the body plays. Side view only: the art faces east and is mirrored for west. Large-size only (48 px and up).",
+      "id": "urn:avatarspec:blockbuddies:0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720",
+      "slug": "blockbuddies/trench-trawler",
+      "manifest": "blockbuddies/trench-trawler/avatar.json",
+      "integrity": "sha256-oNox25B32Fl+NNMnVuwQP7knsguzfD04HOzFFlorH4M=",
+      "name": "Trench Trawler",
+      "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
+      "description": "Trench Trawler, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
+      "author": "144 Studio",
       "format": "2d",
-      "capabilities": [
-        "walks"
-      ],
+      "capabilities": [],
       "levels": [
         "L0",
-        "L1",
-        "L2"
+        "L1"
       ],
       "states": [
         "idle",
-        "listening",
-        "thinking",
-        "working",
-        "speaking",
-        "needs-you",
-        "error",
-        "offline"
-      ],
-      "moods": [
-        "glad"
-      ],
-      "events": [
-        "greet"
-      ],
-      "minPx": 48,
-      "license": {
-        "art": "CC0-1.0",
-        "code": "Apache-2.0"
-      },
-      "bytes": 1622805,
-      "preview": {
-        "base": "toon-adventurer/",
-        "still": {
-          "idle": "l0/idle-512.png",
-          "listening": "l0/listening-512.png",
-          "thinking": "l0/thinking-512.png",
-          "working": "l0/working-512.png",
-          "speaking": "l0/speaking-512.png",
-          "needs-you": "l0/needs-you-512.png",
-          "error": "l0/error-512.png",
-          "offline": "l0/offline-512.png",
-          "glad": "l0/glad-512.png"
-        },
-        "loop": {
-          "idle": "l1/idle.webp",
-          "listening": "l1/listening.webp",
-          "thinking": "l1/thinking.webp",
-          "working": "l1/working.webp",
-          "speaking": "l1/speaking.webp",
-          "needs-you": "l1/needs-you.webp",
-          "error": "l1/error.webp",
-          "offline": "l1/offline.webp",
-          "glad": "l1/glad.webp",
-          "greet": "l1/greet.webp"
-        }
-      }
-    },
-    {
-      "id": "urn:avatarspec:example:understudy",
-      "slug": "understudy",
-      "manifest": "understudy/avatar.json",
-      "integrity": "sha256-6weBOM1PEphEElBGP8vdWsOEN4SaUrgUWcHT7M2fLAg=",
-      "name": "Understudy",
-      "description": "A rigged 3D character made for Avatar Spec, with a face that shows emotions, and stills and loops rendered from the same model for 2D hosts.",
-      "format": "3d",
-      "capabilities": [
-        "talks",
-        "walks"
-      ],
-      "levels": [
-        "L0",
-        "L1",
-        "L3"
-      ],
-      "states": [
-        "idle",
-        "listening",
         "thinking",
         "working",
         "speaking",
@@ -2166,40 +2221,38 @@
         "sheepish"
       ],
       "events": [],
-      "minPx": 64,
-      "ground": "#BFE0EF",
+      "minPx": 16,
+      "ground": "#9b9322",
       "license": {
         "art": "CC0-1.0",
-        "code": "Apache-2.0"
+        "code": "MIT"
       },
-      "bytes": 4241215,
+      "bytes": 1591193,
       "preview": {
-        "base": "understudy/",
+        "base": "blockbuddies/trench-trawler/",
         "still": {
-          "idle": "understudy-idle-512.png",
-          "listening": "understudy-listening-512.png",
-          "thinking": "understudy-thinking-512.png",
-          "working": "understudy-working-512.png",
-          "speaking": "understudy-speaking-512.png",
-          "needs-you": "understudy-needs-you-512.png",
-          "error": "understudy-error-512.png",
-          "offline": "understudy-offline-512.png",
-          "glad": "understudy-glad-512.png",
-          "curious": "understudy-curious-512.png",
-          "sheepish": "understudy-sheepish-512.png"
+          "idle": "tile.svg",
+          "thinking": "tile-thinking.svg",
+          "working": "tile-working.svg",
+          "speaking": "tile-speaking.svg",
+          "needs-you": "tile-needs-you.svg",
+          "error": "tile-error.svg",
+          "offline": "tile-offline.svg",
+          "glad": "tile-glad.svg",
+          "curious": "tile-curious.svg",
+          "sheepish": "tile-sheepish.svg"
         },
         "loop": {
-          "idle": "understudy-idle-192.webp",
-          "listening": "understudy-listening-192.webp",
-          "thinking": "understudy-thinking-192.webp",
-          "working": "understudy-working-192.webp",
-          "speaking": "understudy-speaking-192.webp",
-          "needs-you": "understudy-needs-you-192.webp",
-          "error": "understudy-error-192.webp",
-          "offline": "understudy-offline-192.webp",
-          "glad": "understudy-glad-192.webp",
-          "curious": "understudy-curious-192.webp",
-          "sheepish": "understudy-sheepish-192.webp"
+          "idle": "tile-idle-512.webp",
+          "thinking": "tile-thinking-512.webp",
+          "working": "tile-working-512.webp",
+          "speaking": "tile-speaking-512.webp",
+          "needs-you": "tile-needs-you-512.webp",
+          "error": "tile-error-512.webp",
+          "offline": "tile-offline-512.webp",
+          "glad": "tile-glad-512.webp",
+          "curious": "tile-curious-512.webp",
+          "sheepish": "tile-sheepish-512.webp"
         }
       }
     },
@@ -2207,9 +2260,11 @@
       "id": "urn:avatarspec:generator:dicebear-voxel-art-states",
       "slug": "voxel-art-states",
       "manifest": "voxel-art-states/avatar.json",
-      "integrity": "sha256-QVEBPx7DY0SgpiCgFHb35vP7CBDP9v+WhPyT64KZHCc=",
-      "name": "Voxel Art (DiceBear) with states",
+      "integrity": "sha256-Xm/tAWYm5iqsHkgFPUgB87kbdaZh9T040bmwqEkdtoo=",
+      "name": "Voxel Art",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Voxel Art style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, mouth and a state mark. The definition is a remix of voxel-art 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -2244,7 +2299,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 3565381,
+      "bytes": 3566377,
       "preview": {
         "base": "voxel-art-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
@@ -2284,9 +2339,11 @@
       "id": "urn:avatarspec:generator:dicebear-voxel-bot-states",
       "slug": "voxel-bot-states",
       "manifest": "voxel-bot-states/avatar.json",
-      "integrity": "sha256-EiRb5BmmYutycwC01iBMWUw4hNnLpKY1+Ofnw2x4JMA=",
-      "name": "Voxel Bot (DiceBear) with states",
+      "integrity": "sha256-YhoCt5tmhOWzEYqZ5REctusGgKYs26vGACde+Fxd+Rk=",
+      "name": "Voxel Bot",
+      "summary": "One style, eleven expressions, endless faces.",
       "description": "The CC0 DiceBear Voxel Bot style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the mouth and a state mark. The definition is a remix of voxel-bot 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up).",
+      "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
         "generative",
@@ -2321,7 +2378,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 3082041,
+      "bytes": 3083037,
       "preview": {
         "base": "voxel-bot-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",

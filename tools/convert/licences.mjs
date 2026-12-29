@@ -81,7 +81,7 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 
 | Package | Made by | Licence |
 |---|---|---|
-| [\`minimal-l0/\`](minimal-l0/) | 144 Studio, drawn by hand in [\`tools/convert/inputs/minimal-l0/make.mjs\`](tools/convert/inputs/minimal-l0/make.mjs) | \`CC0 1.0\` |
+| [\`minimal-l0/\`](minimal-l0/) | Avatar Spec contributors, drawn by hand in [\`tools/convert/inputs/minimal-l0/make.mjs\`](tools/convert/inputs/minimal-l0/make.mjs) | \`CC0 1.0\` |
 ${others.join('\n')}${others.length ? '\n' : ''}`;
 writeFileSync(join(ROOT, 'LICENCES.md'), md);
 console.log(`LICENCES.md: ${rows.length} generator package(s), ${others.length + 1} other(s)${bad ? `, ${bad} FAILED` : ''}`);

@@ -3,7 +3,8 @@
   "avatarSpec": "0.1",
   "kind": "generator",
   "id": "urn:avatarspec:generator:dicebear-lorelei-neutral-states",
-  "name": "Lorelei Neutral (DiceBear) with states",
+  "name": "Lorelei Neutral",
+  "summary": "One style, eleven expressions, endless faces.",
   "description": "The CC0 DiceBear Lorelei Neutral style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes, eyebrows, mouth and a state mark. The definition is a remix of lorelei-neutral 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Reads at every size.",
   "levels": [
     "L0",
@@ -22,7 +23,7 @@
       "version": "11.2.1",
       "license": "CC0-1.0",
       "url": "https://www.dicebear.com/styles/lorelei-neutral/",
-      "remixer": "144 Studio (Avatar Spec)"
+      "remixer": "Avatar Spec contributors"
     },
     "descriptor": "lorelei-neutral-states.options.json",
     "expressionParts": [
@@ -275,8 +276,48 @@
       "embodiment": "anyone"
     }
   },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Lisa Wischofsky",
+            "url": "https://www.instagram.com/lischi_art/"
+          }
+        ],
+        "title": "Lorelei Neutral",
+        "url": "https://www.figma.com/community/file/1198749693280469639",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "by": [
+          {
+            "name": "DiceBear",
+            "url": "https://www.dicebear.com"
+          }
+        ],
+        "title": "Lorelei Neutral",
+        "url": "https://www.dicebear.com/styles/lorelei-neutral/",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": null
+      },
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Added movement for blinking and talking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+      }
+    ]
+  },
   "integrity": {
-    "lorelei-neutral-states.definition.json": "sha256-MKJEVUPrqua7afQu0HWmo15zknijkwNQi0fQB82meU8=",
+    "lorelei-neutral-states.definition.json": "sha256-pxS4I6/XYgdpaK0a0+0R/p6lBv5id+Ywa+eQA+23swc=",
     "lorelei-neutral-states.options.json": "sha256-5nSd2eqdCsglCjLvXum7Qz4knlh3zbGgV5hqQroW4hE=",
     "samples/index.json": "sha256-xCv7Ho8QBSOMkx24rqhke+w3jLDX40S8sf71XQ4RHYQ=",
     "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-9xCKyW1JTm5v6ql3ZsVS+nl5BbIU2b9XXRO38nqb8HQ=",
