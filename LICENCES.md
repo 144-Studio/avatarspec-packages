@@ -47,3 +47,7 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | [`toon-adventurer/`](toon-adventurer/) | Toon Adventurer; provenance in [`toon-adventurer/LICENCES.md`](toon-adventurer/LICENCES.md) | `CC0 1.0` |
 | [`understudy/`](understudy/) | Understudy; provenance in [`understudy/LICENCES.md`](understudy/LICENCES.md) | `CC0 1.0` |
 | [`blockbuddies/`](blockbuddies/) | Gritty Sphinx, Heavy Kakapo, Trench Trawler; provenance in [`tools/convert/inputs/blockbuddies/LICENCES.md`](tools/convert/inputs/blockbuddies/LICENCES.md) | `CC0 1.0` |
+
+## Font used to draw pictures
+
+Text in a drawing is turned into pictures with Geist SemiBold, from the npm package [`geist`](https://www.npmjs.com/package/geist) 1.9.2: [`tools/convert/fonts/Geist-SemiBold.ttf`](tools/convert/fonts/Geist-SemiBold.ttf). The font is not CC0: it is under the SIL Open Font License 1.1, in [`Geist-LICENSE.txt`](tools/convert/fonts/Geist-LICENSE.txt) beside it. No package contains the font.

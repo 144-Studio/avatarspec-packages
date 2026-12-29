@@ -10,49 +10,49 @@
       "name": "scout",
       "hash": "3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b",
       "index": "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json",
-      "sha256": "3d275f17bcad412e87aac8d574bc2971203e01ed672fc0e87b089b0df613f8bf"
+      "sha256": "0de3e97f72df50b21a7bf00fb8016b412043e0030b36f905e7309d632e7c9d9b"
     },
     {
       "name": "nova",
       "hash": "19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a",
       "index": "samples/19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a/index.json",
-      "sha256": "4c93aa6a96c8252b050655f9efcdba43ab428051dd5b5608b9b019a90be0f36c"
+      "sha256": "e0c645881172d8ed57815bd99b4aec7dfc3b2058b21c1e2e011623f8333c6c2d"
     },
     {
       "name": "echo",
       "hash": "092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d",
       "index": "samples/092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d/index.json",
-      "sha256": "ebc6d4c62db4ec7e6ddf4116a24f51531f4124381899fe36e9dd56d1fd7ae87a"
+      "sha256": "8aa8e8670050da2068680d6d92fe51c7aaed7706ae9a80bcd6bc46a3de57186b"
     },
     {
       "name": "moss",
       "hash": "9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057",
       "index": "samples/9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057/index.json",
-      "sha256": "19e85255db7cef7b1d05f649b0f775028716273f66a06015765cbffc530d2183"
+      "sha256": "b5fa7ec8d530a8dc747d75dd90df8a0c0d62a556f0e183f6eb0764730b06a32a"
     },
     {
       "name": "pip",
       "hash": "fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9",
       "index": "samples/fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9/index.json",
-      "sha256": "67836175014f3529d85cbf0a2dd811340916dc43d37466ceeff622eae1f27ded"
+      "sha256": "b161d804ed65c6057d3c143291add9f16b1a4898262ed3f139390e06fba19d05"
     },
     {
       "name": "quill",
       "hash": "c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2",
       "index": "samples/c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2/index.json",
-      "sha256": "9be66b711259d0f5b9e16b2b7211346b9b92beb3c8beed2de095dc2c76e3de33"
+      "sha256": "541e958f58257ba77f9f079059292cd490502dc92031950fd7c2b2c8544bd15e"
     },
     {
       "name": "juniper",
       "hash": "17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569",
       "index": "samples/17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569/index.json",
-      "sha256": "64073ff0e28e5d0b1da2f4cc98e6e85cbc2c3b247d60db29fc28ba1ccbfbab41"
+      "sha256": "d659d5aa18dedd019d0d7e72b249bd7aa645dd71b5bee7a7bb4f91719863cccb"
     },
     {
       "name": "atlas",
       "hash": "7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9",
       "index": "samples/7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9/index.json",
-      "sha256": "c6f428ca6957780cb19aa061d57fc94b9d6269ed81ecfae2cf5a901d91af01e4"
+      "sha256": "879a257acc12e91d8577d93d188b7dd292abe536790745337a3a72c7d211c3d1"
     }
   ]
 }

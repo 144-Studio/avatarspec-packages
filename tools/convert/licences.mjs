@@ -82,7 +82,11 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | Package | Made by | Licence |
 |---|---|---|
 | [\`minimal-l0/\`](minimal-l0/) | Avatar Spec contributors, drawn by hand in [\`tools/convert/inputs/minimal-l0/make.mjs\`](tools/convert/inputs/minimal-l0/make.mjs) | \`CC0 1.0\` |
-${others.join('\n')}${others.length ? '\n' : ''}`;
+${others.join('\n')}${others.length ? '\n' : ''}
+## Font used to draw pictures
+
+Text in a drawing is turned into pictures with Geist SemiBold, from the npm package [\`geist\`](https://www.npmjs.com/package/geist) 1.9.2: [\`tools/convert/fonts/Geist-SemiBold.ttf\`](tools/convert/fonts/Geist-SemiBold.ttf). The font is not CC0: it is under the SIL Open Font License 1.1, in [\`Geist-LICENSE.txt\`](tools/convert/fonts/Geist-LICENSE.txt) beside it. No package contains the font.
+`;
 writeFileSync(join(ROOT, 'LICENCES.md'), md);
 console.log(`LICENCES.md: ${rows.length} generator package(s), ${others.length + 1} other(s)${bad ? `, ${bad} FAILED` : ''}`);
 process.exit(bad ? 1 : 0);

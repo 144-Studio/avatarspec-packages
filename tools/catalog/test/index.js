@@ -176,16 +176,6 @@ test('a history that does not agree with the license is refused', (t) => {
   assert.throws(() => build(root), (e) => { assert.deepEqual(e.message.split('\n').map((l) => l.split(':')[0]).sort(), ['credit', 'differs', 'own', 'unread']); return true; });
 });
 
-test('a face drawn with text shows its SVG', (t) => {
-  const { root } = repo(t, [['gen', character('gen', { kind: 'generator', assets: undefined }), {
-    'samples/index.json': { avatars: [{ name: 'x', hash: 'aa', index: 'samples/aa/index.json' }] },
-    'samples/aa/index.json': { files: { 'idle.svg': '', 'idle-512.png': '', 'idle-512.webp': '' } },
-    'samples/aa/idle.svg': '<svg><text>E</text></svg>', 'samples/aa/idle-512.png': 'x', 'samples/aa/idle-512.webp': 'x',
-  }]]);
-  const { still, loop } = build(root).packages[0].preview;
-  assert.deepEqual({ still, loop }, { still: { idle: 'idle.svg' }, loop: {} });
-});
-
 test('the author line names the maker first, then everyone who adapted it', () => {
   const by = (...names) => ({ by: names.map((name) => ({ name })) });
   assert.equal(authorLine({ steps: [by('A')] }), 'A');
