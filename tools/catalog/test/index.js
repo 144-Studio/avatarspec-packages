@@ -282,7 +282,26 @@ test('a published sample keeps its address and its bytes', () => {
   assert.deepEqual(check(rest, { 'p/samples/a.svg': '1' }), []);
   assert.match(check({ ...rest, 'p/samples/a.svg': '1', 'p/samples/old.svg': '2' }, { 'p/samples/old.svg': '1' })[0], /already serves another file/);
   // Taking the promise out of the manifest does not take it back.
-  assert.equal(brokenPromises(before, tree({ ...rest, 'p/samples/a.svg': '2' }, []), new Map()).length, 1);
+  const dropped = (files, frozen = {}) => brokenPromises(before, tree(files, []), new Map(Object.entries(frozen)));
+  assert.equal(dropped({ ...rest, 'p/samples/a.svg': '2' }).length, 2);
+  assert.match(dropped({ ...rest, 'p/samples/a.svg': '1' }).join(), /^p\/avatar\.json no longer says/, 'even when no sample changed');
+  assert.match(dropped(rest).join(), /^p\/samples\/a\.svg is gone, and the site has no frozen copy/);
+  assert.deepEqual(dropped(rest, { 'p/samples/a.svg': '1' }), [], 'its old samples are all gone, and frozen');
+});
+
+test('a folder named with --spec is the one used, or an error', (t) => {
+  const { root } = repo(t, []), spec = mkdtempSync(join(tmpdir(), 'spec-'));
+  t.after(() => rmSync(spec, { recursive: true, force: true }));
+  mkdirSync(join(spec, 'schema', '0.1'), { recursive: true }); writeFileSync(join(spec, 'schema', '0.1', 'avatar.json'), '{}');
+  const lib = new URL('../../convert/lib/spec.mjs', import.meta.url).href;
+  const find = (args, env = {}) => spawnSync(process.execPath, ['--input-type=module', '-e', `import { specRoot } from ${JSON.stringify(lib)}; const a = ${JSON.stringify(args)}; console.log(specRoot(a), a.length);`], { encoding: 'utf8', env: { ...process.env, AVATARSPEC_SPEC: '', ...env } });
+  assert.equal(find(['x', '--spec', spec]).stdout.trim(), `${spec} 1`);
+  assert.equal(find([], { AVATARSPEC_SPEC: spec }).stdout.trim(), `${spec} 0`);
+  for (const [args, env] of [[['--spec', root], { AVATARSPEC_SPEC: spec }], [['--spec'], { AVATARSPEC_SPEC: spec }], [[], { AVATARSPEC_SPEC: root }]]) {
+    const { status, stderr } = find(args, env);
+    assert.equal(status, 2, JSON.stringify(args));
+    assert.match(stderr, /no Avatar Spec checkout found/);
+  }
 });
 
 test('only a blend mode or an opacity may move to the references around it', () => {

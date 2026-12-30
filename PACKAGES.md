@@ -61,7 +61,7 @@ The other styles follow the same pattern; the table above says which read at eve
 
 ## The minimal L0 package
 
-`minimal-l0/` is the floor of the specification: an `instance` with one still per core state and mood. Each still ships as SVG and as PNG at 64, 128 and 512 px, with a label per state and an `integrity` entry for every file. The faces are drawn by hand in [`../tools/convert/inputs/minimal-l0/make.mjs`](tools/convert/inputs/minimal-l0/make.mjs). Marks carry `thinking`, `needs-you`, `error` and `offline`, so no state is told by colour alone.
+`minimal-l0/` is the floor of the specification: an `instance` with one still per core state and mood. Each still ships as SVG and as PNG at 64, 128 and 512 px, with a label per state and an `integrity` entry for every file. The faces are drawn by hand in [`../tools/convert/inputs/minimal-l0/make.mjs`](tools/convert/inputs/minimal-l0/make.mjs). Marks carry `thinking`, `needs-you`, `error` and `offline`, so no state is told by color alone.
 
 ## The L2 sprite package
 
@@ -86,7 +86,7 @@ The converter writes every result into `checks.json`. A build exits non-zero if 
 | `rule-a` | With animation off, `idle` is byte-identical to the upstream style at the pinned version for 1,000 seeds, `<metadata>` excluded (§7.3 a). A remix that moves a blend mode or an opacity is compared pixel for pixel instead, at 512 px in a browser that `checks.json` names, and every choice made from the seed must be the same |
 | `rule-a-frame0` | With animation on, every animated wrapper sits at the rest transform at t = 0 with fill `none`. With its `<style>` and wrappers removed, each animated render is byte-equal to its still (100 seeds) |
 | `rule-b`, `rule-b-names` | Between states only the expression parts change in the resolved record (1,000 seeds). Expressions name only those parts' variants, the state-only part's probability and animation switches |
-| `rule-c`, `rule-d` | No `tags`. No pinned variant `hides` an identity part. No colour group is set |
+| `rule-c`, `rule-d` | No `tags`. No pinned variant `hides` an identity part. No color group is set |
 | `rule-e`, `timelines` | The remix adds only probability-0 components, weight-0 variants and part timelines, and may move a blend mode or an opacity from the groups in a component to the references around it. Each timeline is named, has its switch, starts at the rest transform and has fill `none` |
 | `descriptor`, `marks-talk` | Options validate against the descriptor. `attentionMarks` and `talkFrames` name real variants. `talkFrames.open` is the `speaking` still |
 | `svg-definition`, `svg-output` | §7.4: no script, event handler, external reference (including `@import` and non-fragment `url()`), `<foreignObject>` or SMIL, in any definition fragment or generated SVG |
@@ -130,5 +130,5 @@ To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the 
 ## Corrected pictures
 
 - `initial-face-states/`, December 2026: the PNG, WebP and APNG pictures had no mouth. They were corrected at the same addresses, so fetch them again if you kept a copy. The SVGs did not change.
-- `initial-face-states/` 0.2.0, December 2026: every sample now shows the first letter of its name, where it used to show a letter from a code made from the name. Colours, eyes and layout did not change. The new pictures are at the same addresses.
-- `initial-face-states/` 0.3.0, December 2026: Firefox showed the eyes and the letter of the SVGs in black, and now shows their colours. Other browsers show the same picture as before. The new pictures have new addresses, in `samples/0.3.0/`; the earlier ones stay where they are on avatarspec.org.
+- `initial-face-states/` 0.2.0, December 2026: every sample now shows the first letter of its name, where it used to show a letter from a code made from the name. Colors, eyes and layout did not change. The new pictures are at the same addresses.
+- `initial-face-states/` 0.3.0, December 2026: Firefox showed the eyes and the letter of the SVGs in black, and now shows their colors. Other browsers show the same picture as before. The new pictures have new addresses, in `samples/0.3.0/`; the earlier ones stay where they are on avatarspec.org.

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The promise of `"immutable": true` in a package's urls: a sample file that has been published never changes at its
 // address. It may leave the package only if the site keeps serving it, from the same bytes in the specification
-// repository's site/frozen/packages/. Redrawn samples go in a new folder, such as samples/0.3.0/.
+// repository's site/frozen/packages/. Redrawn samples go in a new folder, such as samples/0.3.0/. A package keeps the
+// promise for as long as it holds a sample published under it.
 //
 //   node tools/catalog/published.mjs <commit>     compare HEAD with an earlier commit of this repository
 //   option: --spec <dir>   the specification checkout (default: the folder this repository is mounted in)
@@ -25,6 +26,9 @@ export function brokenPromises(before, after, frozen) {
     if (after.files.has(path)) out.push(`${path} changed. Published samples keep their bytes: put the new ones in a new folder`);
     else if (!frozen.has(path)) out.push(`${path} is gone, and the site has no frozen copy of it`);
     else if (frozen.get(path) !== id) out.push(`${path} is gone, and the site's frozen copy of it is not the same`);
+  }
+  for (const slug of before.promised) {
+    if (!after.promised.includes(slug) && [...before.files.keys()].some((path) => path.startsWith(`${slug}/samples/`) && after.files.has(path))) out.push(`${slug}/avatar.json no longer says "immutable": true, but the package still holds samples published with that promise`);
   }
   // An address that only the frozen copy still serves may not be used again for something else.
   for (const [path, id] of after.files) if (!before.files.has(path) && frozen.has(path) && frozen.get(path) !== id) out.push(`${path} is new, but the site already serves another file at that address`);
