@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import * as TL from './lib/timeline.mjs';
 import { BUDGET, definitionProblems, manifestPaths, pathProblem, svgProblems } from './lib/checks.mjs';
+import { drawsInitial, withInitial } from './lib/initial.mjs';
 import { PACKAGES_ROOT, specRoot } from './lib/spec.mjs';
 import { ORIGINS, OURS, dicebearOrigin } from '../origin/origin.mjs';
 
@@ -247,6 +248,8 @@ async function buildStyle(styleName, report) {
   lic === 'CC0 1.0' ? report.ok('licence', `upstream meta.license is "${lic}", creator "${upDef.meta.creator.name}" kept`) : report.fail('licence', `upstream licence is ${lic}`);
 
   const up = new Style(upDef), rx = new Style(rxDef);
+  // A style that draws an initial draws the name's own, not the one of its seed.
+  const styleFor = (name) => (cfg.initial ? new Style(withInitial(rxDef, name)) : rx);
   const descriptor = new OptionsDescriptor(rx).toJSON();
   const defFile = `${cfg.style}-states.definition.json`, descFile = `${cfg.style}-states.options.json`;
   const files = new Map(); // relative path → Buffer (everything written into the package)
@@ -340,6 +343,14 @@ async function buildStyle(styleName, report) {
   bLeaks ? report.fail('rule-b', `${bLeaks} identity changes, e.g. ${[...leakNames].slice(0, 5).join(', ')}`) : report.ok('rule-b', `across ${modes.length} rows × ${SEED_COUNT} seeds, only ${[...parts].join('/')} (and animation switches) differ in the resolved record`);
   f0Fail ? report.fail('rule-a-frame0', `${f0Fail}/${f0Checked} animated renders fail`) : f0Checked ? report.ok('rule-a-frame0', `${f0Checked} animated renders (${Math.min(100, SEED_COUNT)} seeds): all ${f0Wrappers} wrappers at the rest transform at t = 0 with fill none, and with <style> and wrappers removed each is byte-equal to its still`) : report.ok('rule-a-frame0', 'no row switches on a timeline in this style');
 
+  if (cfg.initial) {
+    const noText = (s) => s.replace(/(<text[^>]*>)[^<]*/g, '$1');
+    const drawn = (style, name) => new Avatar(style, { seed: sha256hex(name), ...cfg.options }).toString();
+    const moved = seeds.filter((name) => noText(drawn(styleFor(name), name)) !== noText(drawn(rx, name)));
+    if (cfg.initial !== 'name' || !drawsInitial(rxDef)) report.fail('initial', 'initial must be "name", in a style that draws one');
+    else moved.length ? report.fail('initial', `more than the letter changes for ${moved.length}/${SEED_COUNT} names`) : report.ok('initial', `the name's own letter changes nothing else, for ${SEED_COUNT}/${SEED_COUNT} names`);
+  }
+
   // Samples.
   const bake = cfg.bake, S = bake.seconds, fps = bake.fps, nFrames = Math.round(S * fps);
   const bounds = Array.from({ length: nFrames + 1 }, (_, i) => Math.round((i * 1000) / fps));
@@ -352,13 +363,14 @@ async function buildStyle(styleName, report) {
   for (const name of SAMPLE_NAMES) {
     const hash = sha256hex(name);
     const dir = `samples/${hash}`;
+    const own = styleFor(name);
     const listed = [];
     // The L0 set budget counts the eight core states; moods and events are reported as a warning.
     let setBytes = 0, setSvg = 0, setPng = 0, allSvg = 0, allPng = 0, l1Webp = 0, l1Apng = 0;
     for (const mode of modes) {
       const expr = cfg.expressions[mode];
       const baseOpts = { seed: hash, ...cfg.options };
-      const stillSvg = new Avatar(rx, { ...baseOpts, ...stillOf(expr) }).toString();
+      const stillSvg = new Avatar(own, { ...baseOpts, ...stillOf(expr) }).toString();
       svgIssues.push(...svgProblems(stillSvg).map((p) => `${name}/${mode}.svg: ${p}`));
       const core = STATES.includes(mode);
       const sv = put(`${dir}/${mode}.svg`, stillSvg); listed.push(`${mode}.svg`); allSvg += sv.length; if (core) { setBytes += sv.length; setSvg += sv.length; } maxSvg = Math.max(maxSvg, sv.length);
@@ -379,8 +391,8 @@ async function buildStyle(styleName, report) {
       const talk = mode === 'speaking' && cfg.talkFrames;
       const animOpts = { ...baseOpts, ...expr };
       if (talk) delete animOpts.talkAnimation;
-      const variants = [new Avatar(rx, animOpts).toString()];
-      if (talk) variants.push(new Avatar(rx, { ...animOpts, [talkKey]: cfg.talkFrames.closed }).toString());
+      const variants = [new Avatar(own, animOpts).toString()];
+      if (talk) variants.push(new Avatar(own, { ...animOpts, [talkKey]: cfg.talkFrames.closed }).toString());
       const prepared = variants.map((svg) => {
         svgIssues.push(...svgProblems(svg).map((p) => `${name}/${mode} animated: ${p}`));
         const anims = TL.parseAnimations(svg);
@@ -471,7 +483,8 @@ async function buildStyle(styleName, report) {
       upstream: { ...cfg.upstream, remixer: REMIXER },
       descriptor: descFile,
       expressionParts: cfg.expressionParts,
-      version: `${cfg.package} 0.1.0`,
+      version: `${cfg.package} ${cfg.version ?? '0.1.0'}`,
+      ...(cfg.initial ? { initial: cfg.initial } : {}),
       options: cfg.options,
       expressions: cfg.expressions,
       bake: cfg.bake,
@@ -488,7 +501,7 @@ async function buildStyle(styleName, report) {
     label: LABEL,
     motion: { reducedMotion: 'frame0', maxFps: 30 },
     license: { code: 'Apache-2.0', art: 'CC0-1.0', url: 'https://www.dicebear.com/licenses/', permissions: PERMISSIONS },
-    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url, cfg.expressions),
+    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url, cfg.expressions, cfg.initial),
     integrity: Object.fromEntries([defFile, descFile, 'samples/index.json', ...topIndex.avatars.map((a) => a.index)].map((f) => [f, sri(files.get(f))])),
   };
   finishManifest(out, manifest, files, report);

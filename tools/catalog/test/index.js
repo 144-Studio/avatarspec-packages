@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FILE, SETTINGS, build, findPackages, text } from '../catalog.mjs';
+import { initialOf, withInitial } from '../../convert/lib/initial.mjs';
 import { SETS, mouthProblem, restIsIdle } from '../../mouth/mouth.mjs';
 import { ORIGINS, authorLine, remixChanges } from '../../origin/origin.mjs';
 import { line, webAddress } from '../../origin/text.mjs';
@@ -224,6 +225,33 @@ test('a remix story lists only what the remix changed', () => {
   assert.match(story, /^Added small marks that show a state: a question mark and zzz\. Added movement for talking\. Changed the timing of the style's own blinking\./);
   assert.doesNotMatch(remixChanges(up, remix, { idle: {}, speaking: {} }), /movement/, 'a movement no state switches on');
   assert.doesNotMatch(remixChanges(up, up, { speaking }), /Added|timing/);
+  assert.match(remixChanges(up, up, {}, 'name'), /^Made the letter the first one of the name\..* Apart from the letter, the idle face looks/);
+});
+
+test('the initial is one letter or digit of the name, or a dash', () => {
+  const names = {
+    scout: 'S', 'élodie': 'É', 'e\u0301lodie': 'É', 'ßeta': 'S', 'ﬁona': 'F', '7up': '7', 'Ⅳ': 'I', '٣': '٣', 'x\u030Cy': 'X', "'Okina": 'O', 'ʻIolani': 'I', '🚀 Nova': 'N', '<b>': 'B', '&amp;': 'A',
+    '李雷': '李', '김민준': '김', '\u1100\u1161': '가', 'дмитрий': 'Д', 'محمد': 'م', '\uFDFA': 'ص', 'ანა': 'ა', '\u{10428}': '\u{10400}',
+    '\u202Eada': 'A', '\u200Bada': 'A', '\u3164ada': 'A', '\uD800ada': 'A', '\u0301ada': 'A', '\nada': 'A',
+    '': '-', ' ': '-', '🚀': '-', '<&>': '-', '\u3164': '-', '\uD800': '-', '\u0301': '-',
+  };
+  for (const [name, letter] of Object.entries(names)) assert.equal(initialOf(name), letter, JSON.stringify(name));
+  for (const none of [undefined, null]) assert.equal(initialOf(none), '-');
+  const value = { type: 'variable', name: 'initial' }, font = { type: 'variable', name: 'fontFamily' };
+  assert.deepEqual(withInitial({ a: [{ value }], font }, 'ada'), { a: [{ value: 'A' }], font });
+});
+
+test('a package that draws the initial shows it in every sample', () => {
+  const root = fileURLToPath(new URL('../../..', import.meta.url)), found = [];
+  for (const slug of findPackages(root)) {
+    if (JSON.parse(readFileSync(join(root, slug, 'avatar.json'), 'utf8')).renderer?.initial !== 'name') continue;
+    found.push(slug);
+    for (const { name, hash } of JSON.parse(readFileSync(join(root, slug, 'samples/index.json'), 'utf8')).avatars) {
+      const files = JSON.parse(readFileSync(join(root, slug, 'samples', hash, 'index.json'), 'utf8')).files;
+      for (const f of Object.keys(files).filter((f) => f.endsWith('.svg'))) assert.equal(readFileSync(join(root, slug, 'samples', hash, f), 'utf8').match(/<text[^>]*>([^<]*)</)?.[1], initialOf(name), `${name}/${f}`);
+    }
+  }
+  assert.deepEqual(found, ['initial-face-states']);
 });
 
 test('every package in this repository says where it came from', () => {

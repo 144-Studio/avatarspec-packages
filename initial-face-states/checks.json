@@ -82,6 +82,11 @@
       "detail": "400 animated renders (100 seeds): all 800 wrappers at the rest transform at t = 0 with fill none, and with <style> and wrappers removed each is byte-equal to its still"
     },
     {
+      "id": "initial",
+      "status": "pass",
+      "detail": "the name's own letter changes nothing else, for 1000/1000 names"
+    },
+    {
       "id": "svg-output",
       "status": "pass",
       "detail": "all 104 still SVGs and every animated render pass the §7.4 content rule"
@@ -104,7 +109,7 @@
     {
       "id": "budget",
       "status": "pass",
-      "detail": "largest: 64 px still 1.8 KB (≤ 20 KB), 512 px still 14.7 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 86.8 KB PNG and 19.3 KB SVG (≤ 512 KB per format), loop 9.8 KB (≤ 512 KiB), L1 set per avatar and format 73.3 KB (≤ 2 MB)"
+      "detail": "largest: 64 px still 1.8 KB (≤ 20 KB), 512 px still 15.1 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 90.9 KB PNG and 19.3 KB SVG (≤ 512 KB per format), loop 9.7 KB (≤ 512 KiB), L1 set per avatar and format 74.8 KB (≤ 2 MB)"
     },
     {
       "id": "budget-clips",
@@ -134,7 +139,7 @@
     {
       "id": "size",
       "status": "pass",
-      "detail": "533 files, 2.12 MB"
+      "detail": "533 files, 2.16 MB"
     }
   ]
 }
