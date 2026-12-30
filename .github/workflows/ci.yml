@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: 144-Studio/avatarspec
-          ref: ef4e675e8afc1705018435eb372be5322d71fe3c
+          ref: bd634ee5be571ea4ca427b2a3f973f5bbb516bd4
           path: spec
           persist-credentials: false
 
