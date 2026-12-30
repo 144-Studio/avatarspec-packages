@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: 144-Studio/avatarspec
-          ref: af4370c451b3a19c6118bedef29a41eb9dad16e9
+          ref: ef4e675e8afc1705018435eb372be5322d71fe3c
           path: spec
           persist-credentials: false
 
@@ -27,6 +27,7 @@ jobs:
         with:
           path: spec/packages
           persist-credentials: false
+          fetch-depth: 2 # the commit before this one too, for "Published samples"
 
       - name: Set up Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -51,6 +52,11 @@ jobs:
 
       - name: Package list tests
         run: node --test packages/tools/catalog/test/
+        working-directory: spec
+
+      # On a pull request HEAD is GitHub's merge of it, so HEAD^1 is the branch it goes into.
+      - name: Published samples keep their addresses
+        run: node packages/tools/catalog/published.mjs HEAD^1
         working-directory: spec
 
       - name: Package list is up to date

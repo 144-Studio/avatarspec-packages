@@ -963,10 +963,10 @@
       "id": "urn:avatarspec:generator:dicebear-initial-face-states",
       "slug": "initial-face-states",
       "manifest": "initial-face-states/avatar.json",
-      "integrity": "sha256-dSpFlLkWmj26aUxY858UssY8GS5iJNkCfiicFxq8T3s=",
+      "integrity": "sha256-N9GYV9ccOOWgjnKfT+S3TiBzlG/vS7ecW5cO8TQTx1w=",
       "name": "Initial Face",
       "summary": "One style, eleven expressions, endless faces.",
-      "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream apart from the letter, which is the first letter or digit of the name. Large-size only (48 px and up). The letter uses the viewer's own fonts, so its shape can vary.",
+      "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1. It adds a probability-0 'mark' component with weight-0 variants and part timelines, and moves the face's blend mode and opacity to the references around it, so that Firefox draws its colors too. In a browser that draws upstream correctly, idle looks identical to it apart from the letter, which is the first letter or digit of the name. Large-size only (48 px and up). The letter uses the viewer's own fonts, so its shape can vary.",
       "author": "DiceBear, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
@@ -1001,9 +1001,9 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 2165770,
+      "bytes": 2172414,
       "preview": {
-        "base": "initial-face-states/samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
+        "base": "initial-face-states/samples/0.3.0/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/",
         "seed": "scout",
         "still": {
           "idle": "idle-512.png",

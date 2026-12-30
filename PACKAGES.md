@@ -41,7 +41,7 @@ Each package folder holds an `avatar.json` and, except `polybot-l3/` and `unders
 
 A DiceBear style gives every seed a face but knows nothing about state. These packages add states the way SPEC.md §7.3 describes, without a new algorithm:
 
-- **`<style>-states.definition.json`** is a remix of the upstream style at DiceBear 11.2.1. It only adds: a `mark` component at `probability: 0` whose variants (`question`, `bang`, `dots`, `cross`, `zzz`) are all `weight: 0`, and part timelines (`blink`, `talk`) that emit nothing until their `<name>Animation` switch is on. The original artist stays in `meta.creator`, so the SVG `<metadata>` keeps crediting them.
+- **`<style>-states.definition.json`** is a remix of the upstream style at DiceBear 11.2.1. It only adds: a `mark` component at `probability: 0` whose variants (`question`, `bang`, `dots`, `cross`, `zzz`) are all `weight: 0`, and part timelines (`blink`, `talk`) that emit nothing until their `<name>Animation` switch is on. Initial Face's also moves a blend mode and an opacity to the references around the face, because Firefox leaves out the blend mode inside a group that is moved or turned, and showed the eyes and the letter in black. The original artist stays in `meta.creator`, so the SVG `<metadata>` keeps crediting them.
 - **`<style>-states.options.json`** is the options descriptor the DiceBear core builds for the remix. `renderer.options` and every `renderer.expressions[state]` validate against it.
 - **`renderer.expressions`** maps each state and mood to a DiceBear options object that pins only the style's expression parts (`renderer.expressionParts`). Rendering state S is `new Avatar(definition, { seed, ...options, ...expressions[S] })` on a vanilla core.
 - **`samples/`** holds eight sample avatars, one folder per avatar named by the seed hash (`sha256` of the name, as `seed` declares). The names are `scout`, `nova`, `echo`, `moss`, `pip`, `quill`, `juniper` and `atlas`. For each state, mood and event in `renderer.expressions` a folder has:
@@ -50,6 +50,8 @@ A DiceBear style gives every seed a face but knows nothing about state. These pa
   - `<mode>-512.webp` and `<mode>-512.apng`, the baked L1 loops.
 
   `index.json` in each folder lists every file with its `sha256`, as `urls.index` requires. `samples/index.json` lists the avatars and the hash of each index. The manifest's `integrity` covers the definition, the descriptor and every index, and the indexes cover every sample file.
+
+A published sample never changes at its address (`urls.immutable`). When samples are redrawn, the new ones go in a folder named after the package version, such as `samples/0.3.0/`, and `urls` names that folder. The package holds only its current samples; avatarspec.org keeps serving the earlier ones. **A package with such a folder needs `<as-avatar>` 0.1.2 or newer.** Today that is `initial-face-states/`. If you host the package yourself, update `as-avatar.js` too: an older one looks in `samples/`, finds nothing and shows an emoji.
 
 How the loops are baked: each loop runs 4 s at 24 fps (`renderer.bake`), and identical frames are merged into one longer frame. Frame 0 is the state's rest pose: the converter checks that the baked frame 0 is byte-equal to the still SVG, and that it matches the 512 px L0 PNG pixel for pixel. A blink on a 6.5 s clock is placed at the end of the 4 s loop, so the loop stays seamless and frame 0 stays at rest. `speaking` alternates the `talkFrames` variants every 125 ms (4 Hz) in place of the live `talk` timeline. A state with no part timeline holds one frame. Whole-tile moves (`tilt`, `bob` and the other `renderer.hostMotion` entries) are the host's job and are not baked in.
 
@@ -71,7 +73,7 @@ The other styles follow the same pattern; the table above says which read at eve
 
 ## Mouths for talking
 
-Five drawn packages carry the mouth pictures they talk with, in `mouth.json`: `minimal-l0/`, `toon-adventurer/` and the three in `blockbuddies/`. The manifest names the file and its mouth set in `mouth` (SPEC.md §7.10, experimental). The file is in the draft format of the specification's voice player, and it is a copy of the one in `demo/voice/faces/` there.
+Five drawn packages carry the mouth pictures they talk with, in `mouth.json`: `minimal-l0/`, `toon-adventurer/` and the three in `blockbuddies/`. The manifest names the file and its mouth set in `mouth` (SPEC.md §7.10, experimental). The file is in the draft format of the specification's voice player, and it is a copy of the one in the specification repository, in `demo/voice/faces/`.
 
 Building one of these packages again leaves the mouth out. To put it back, run `node tools/mouth/mouth.mjs <package>` and then `node tools/catalog/catalog.mjs`. The package list says "talks" only when the file has a picture for every shape of its set.
 
@@ -81,11 +83,11 @@ The converter writes every result into `checks.json`. A build exits non-zero if 
 
 | Check | Rule |
 |---|---|
-| `rule-a` | With animation off, `idle` is byte-identical to the upstream style at the pinned version for 1,000 seeds, `<metadata>` excluded (§7.3 a) |
+| `rule-a` | With animation off, `idle` is byte-identical to the upstream style at the pinned version for 1,000 seeds, `<metadata>` excluded (§7.3 a). A remix that moves a blend mode or an opacity is compared pixel for pixel instead, at 512 px in a browser that `checks.json` names, and every choice made from the seed must be the same |
 | `rule-a-frame0` | With animation on, every animated wrapper sits at the rest transform at t = 0 with fill `none`. With its `<style>` and wrappers removed, each animated render is byte-equal to its still (100 seeds) |
 | `rule-b`, `rule-b-names` | Between states only the expression parts change in the resolved record (1,000 seeds). Expressions name only those parts' variants, the state-only part's probability and animation switches |
 | `rule-c`, `rule-d` | No `tags`. No pinned variant `hides` an identity part. No colour group is set |
-| `rule-e`, `timelines` | The remix adds only probability-0 components, weight-0 variants and part timelines. Each timeline is named, has its switch, starts at the rest transform and has fill `none` |
+| `rule-e`, `timelines` | The remix adds only probability-0 components, weight-0 variants and part timelines, and may move a blend mode or an opacity from the groups in a component to the references around it. Each timeline is named, has its switch, starts at the rest transform and has fill `none` |
 | `descriptor`, `marks-talk` | Options validate against the descriptor. `attentionMarks` and `talkFrames` name real variants. `talkFrames.open` is the `speaking` still |
 | `svg-definition`, `svg-output` | §7.4: no script, event handler, external reference (including `@import` and non-fragment `url()`), `<foreignObject>` or SMIL, in any definition fragment or generated SVG |
 | `l1-frame0`, `l1-loops` | Frame 0 of every WebP and APNG loop equals the L0 still. Loops are ≤ 5 s and seamless, and states with motion stay animated |
@@ -104,6 +106,10 @@ node convert.mjs moods            # or named styles (moods, cats, …), or minim
 node convert.mjs --all --seeds 100   # a quicker run of rules a and b
 ```
 
+Initial Face also needs `--browser <path to Chromium>`, and so does `--all`: its pictures are compared with DiceBear's in that browser. It must be one that draws DiceBear's style correctly, so not Firefox.
+
+`node tools/catalog/published.mjs <commit>` compares the samples with those of an earlier commit. It fails if one changed at its address, or is gone while the specification repository has no identical copy in `site/frozen/`. CI runs it on every change.
+
 `--deps <dir>` points the converter at a different folder whose `node_modules` holds the same dependencies. The converter validates each manifest against the specification's schema, which it reads from the Avatar Spec checkout this repository is mounted in (the folder above it); run standalone, pass `--spec <dir>` or set `AVATARSPEC_SPEC` to a checkout of the specification. Builds are deterministic: the same inputs give byte-identical packages.
 
 The sprite package rebuilds with `node tools/sprite/build.mjs --src <the pack's Tilesheet folder>`, using the same dependencies and the same `--spec`; see its [README](toon-adventurer/README.md).
@@ -112,7 +118,7 @@ The Block Buddies packages rebuild with `node tools/convert/inputs/blockbuddies/
 
 The 3D package rebuilds from a checkout of the specification with this repository at `packages/`, because its clip data and its renderer's stage are in the specification's `demo/3d/`: `node packages/tools/vrm/export-clips.mjs`, then `node packages/tools/vrm/render-fallbacks.mjs --browser <path to Chromium>`.
 
-To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the state table, `expressionParts`, `attentionMarks`, `talkFrames`, `talkPart`, `hostMotion`, `display` and `bake`) and its remix under `tools/convert/inputs/`, then run `node convert.mjs <style>`. Several styles build in one gated run with `node convert.mjs bears cats dogs`, or `--batch <file>` (a JSON array of names, or one per line); the run exits non-zero if any check fails in any style.
+To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the state table, `expressionParts`, `attentionMarks`, `talkFrames`, `talkPart`, `hostMotion`, `display`, `bake`, and `samples` for redrawn samples, such as `"0.3.0"`) and its remix under `tools/convert/inputs/`, then run `node convert.mjs <style>`. Several styles build in one gated run with `node convert.mjs bears cats dogs`, or `--batch <file>` (a JSON array of names, or one per line); the run exits non-zero if any check fails in any style.
 
 - `identityParts` (optional) lists parts drawn per seed that a state must never pin, such as `cheeks`; the `expression-parts` check fails if one appears in `expressionParts`.
 - The mark is optional. A remix with no `mark` component ships no `attentionMarks`, and `needs-you`, `error` and `offline` rely on the host badge (§8.2); the build warns.
@@ -125,3 +131,4 @@ To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the 
 
 - `initial-face-states/`, December 2026: the PNG, WebP and APNG pictures had no mouth. They were corrected at the same addresses, so fetch them again if you kept a copy. The SVGs did not change.
 - `initial-face-states/` 0.2.0, December 2026: every sample now shows the first letter of its name, where it used to show a letter from a code made from the name. Colours, eyes and layout did not change. The new pictures are at the same addresses.
+- `initial-face-states/` 0.3.0, December 2026: Firefox showed the eyes and the letter of the SVGs in black, and now shows their colours. Other browsers show the same picture as before. The new pictures have new addresses, in `samples/0.3.0/`; the earlier ones stay where they are on avatarspec.org.

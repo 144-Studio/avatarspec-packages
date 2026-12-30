@@ -79,10 +79,16 @@ const folders = (d, at) => list(d, at).filter((e) => e.isDirectory() && !e.name.
 const filesIn = (d, at = '') => list(d, at || './').flatMap((e) => (e.isDirectory() ? filesIn(join(d, e.name), `${at}${e.name}/`) : [`${at}${e.name}`]));
 const shownFiles = (files) => files.filter((f) => !f.split('/').some((part) => part.startsWith('.')));
 
+/** The folder of a generator's current samples: the one `urls.index` names, such as samples/0.3.0/, if `integrity` lists its index. */
+function samplesFolder(manifest) {
+  const named = /\/(samples\/(?:[^/{}]+\/)*)\{hash\}\/index\.json$/.exec(manifest.urls?.index ?? '')?.[1];
+  return named && Object.hasOwn(manifest.integrity ?? {}, `${named}index.json`) ? safe(named) : 'samples/';
+}
+
 /** Fails if the manifest gives no hash for a file. A sample's pictures have theirs in the sample's own index. */
 function checkHashes(dir, manifest, files) {
   const has = new Set(Object.keys(manifest.integrity ?? {}));
-  for (const f of files) if (has.has(f) && /^samples\/[^/]+\/index\.json$/.test(f)) for (const g of Object.keys(readJson(join(dir, f)).files)) has.add(f.replace(/index\.json$/, '') + g);
+  for (const f of files) if (has.has(f) && /^samples\/.+\/index\.json$/.test(f)) for (const g of Object.keys(readJson(join(dir, f)).files ?? {})) has.add(f.replace(/index\.json$/, '') + g);
   const missing = files.filter((f) => !has.has(f) && !NO_HASH.has(f));
   if (missing.length) throw new Error(`has no hash for ${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ` and ${missing.length - 3} more` : ''}`);
 }
@@ -98,8 +104,8 @@ function pictures({ dir, manifest }) {
   const still = {}, loop = {};
   let base = '', seed;
   if (manifest.kind === 'generator') {
-    const sample = readJson(join(dir, 'samples/index.json')).avatars[0];
-    base = `samples/${safe(sample.hash)}/`;
+    const folder = samplesFolder(manifest), sample = readJson(join(dir, folder, 'index.json')).avatars[0];
+    base = `${folder}${safe(sample.hash)}/`;
     seed = line(sample.name, 'the name of the first sample', 200);
     const { files } = readJson(join(dir, safe(sample.index)));
     const modes = Object.keys(files).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4));

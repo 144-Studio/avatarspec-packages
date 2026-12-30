@@ -3,9 +3,10 @@
   "package": "initial-face-states",
   "style": "initial-face",
   "name": "Initial Face",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "samples": "0.3.0",
   "initial": "name",
-  "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream apart from the letter, which is the first letter or digit of the name. Large-size only (48 px and up). The letter uses the viewer's own fonts, so its shape can vary.",
+  "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1. It adds a probability-0 'mark' component with weight-0 variants and part timelines, and moves the face's blend mode and opacity to the references around it, so that Firefox draws its colors too. In a browser that draws upstream correctly, idle looks identical to it apart from the letter, which is the first letter or digit of the name. Large-size only (48 px and up). The letter uses the viewer's own fonts, so its shape can vary.",
   "definition": "inputs/initial-face-states.definition.json",
   "upstream": {
     "style": "initial-face",
