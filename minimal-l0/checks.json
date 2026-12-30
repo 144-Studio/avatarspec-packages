@@ -29,17 +29,22 @@
     {
       "id": "integrity",
       "status": "pass",
-      "detail": "44 integrity entries match the files"
+      "detail": "45 integrity entries match the files"
     },
     {
       "id": "json",
       "status": "pass",
-      "detail": "all 1 JSON files parse"
+      "detail": "all 2 JSON files parse"
     },
     {
       "id": "size",
       "status": "pass",
-      "detail": "46 files, 0.25 MB"
+      "detail": "47 files, 0.26 MB"
+    },
+    {
+      "id": "mouth",
+      "status": "pass",
+      "detail": "mouth.json draws all 6 shapes of shapes-6, on the idle picture; 5.3 KB (≤ 128 KB)"
     }
   ]
 }

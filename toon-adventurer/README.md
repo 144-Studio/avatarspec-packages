@@ -13,6 +13,7 @@ The art is **Kenney's Toon Characters 1, Female adventurer**, CC0 1.0. It is use
 | `body/sheet.json` | The atlas data in TexturePacker JSON (array) form, with an `animations` map: animation name → ordered frame names. It validates against [`demo/sprite/atlas.schema.json`](https://github.com/144-Studio/avatarspec/blob/main/demo/sprite/atlas.schema.json), which lives with the sprite demo in the specification repository |
 | `l0/<mode>.png`, `l0/<mode>-{64,128,512}.png` | The L0 stills. Each is the mode's pose, centred and standing on the bottom edge of a transparent square. `<mode>.png` is the native 256 px square |
 | `l1/<mode>.webp`, `l1/<mode>.apng` | The L1 loops, 512 px. They are baked from the same animations the body plays |
+| `mouth.json` | The mouth pictures it talks with (`mouth` in the manifest): the idle picture, close up, with seven drawn mouth shapes over the painted mouth. [`tools/mouth/mouth.mjs`](../tools/mouth/mouth.mjs) adds it after the build |
 | `checks.json` | The report of the build's checks |
 
 ## The body

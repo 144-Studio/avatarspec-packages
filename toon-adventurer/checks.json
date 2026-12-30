@@ -41,12 +41,17 @@
     {
       "id": "l2-budget",
       "status": "pass",
-      "detail": "package 1612771 B ≤ 4000000 B"
+      "detail": "package 1688634 B ≤ 4000000 B"
     },
     {
       "id": "nesting",
       "status": "pass",
       "detail": "every core state and glad has an L0 still and an L1 loop; L2 adds the body (SPEC.md §6.2)"
+    },
+    {
+      "id": "mouth",
+      "status": "pass",
+      "detail": "mouth.json draws all 7 shapes of shapes-7, on the idle picture; 66.5 KB (≤ 128 KB)"
     }
   ]
 }

@@ -36,12 +36,17 @@
     {
       "id": "integrity",
       "status": "pass",
-      "detail": "51 integrity entries cover every file and match"
+      "detail": "52 integrity entries cover every file and match"
     },
     {
       "id": "size",
       "status": "pass",
-      "detail": "53 files, 1.60 MB"
+      "detail": "54 files, 1.63 MB"
+    },
+    {
+      "id": "mouth",
+      "status": "pass",
+      "detail": "mouth.json draws all 7 shapes of blockbuddies-7, on the idle picture; 28.9 KB (≤ 128 KB)"
     }
   ]
 }

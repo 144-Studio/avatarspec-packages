@@ -69,6 +69,12 @@ The other styles follow the same pattern; the table above says which read at eve
 
 `understudy/` is the L3 sample with a face: a VRM 1.0 model made for Avatar Spec, with emotions, gaze and mouth shapes. It is built the same way, in the `rich` budget tier. Its [README](understudy/README.md) lists the expressions and clips. To rebuild it, run `tools/vrm/export-clips.mjs` and then `tools/vrm/render-fallbacks.mjs`, both with `--package understudy`.
 
+## Mouths for talking
+
+Five drawn packages carry the mouth pictures they talk with, in `mouth.json`: `minimal-l0/`, `toon-adventurer/` and the three in `blockbuddies/`. The manifest names the file and its mouth set in `mouth` (SPEC.md §7.10, experimental). The file is in the draft format of the specification's voice player, and it is a copy of the one in `demo/voice/faces/` there.
+
+Building one of these packages again leaves the mouth out. To put it back, run `node tools/mouth/mouth.mjs <package>` and then `node tools/catalog/catalog.mjs`. The package list says "talks" only when the file has a picture for every shape of its set.
+
 ## What the converter checks
 
 The converter writes every result into `checks.json`. A build exits non-zero if any check fails.

@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FILE, SETTINGS, build, findPackages, text } from '../catalog.mjs';
+import { SETS, mouthProblem, restIsIdle } from '../../mouth/mouth.mjs';
 import { ORIGINS, authorLine, remixChanges } from '../../origin/origin.mjs';
 import { line, webAddress } from '../../origin/text.mjs';
 
@@ -43,6 +44,34 @@ test('labels come from the package', (t) => {
   ]);
   const by = Object.fromEntries(build(root).packages.map((p) => [p.slug, [p.format, p.capabilities]]));
   assert.deepEqual(by, { drawn: ['2d', []], full: ['3d', ['talks', 'walks']], silent: ['3d', []] });
+});
+
+const faceFile = (set, more = {}) => ({ set, mouths: Object.fromEntries(SETS[set].map((s) => [s, `<path id="${s}"/>`])), ...more });
+
+test('a drawn package talks when its mouth file has every shape', (t) => {
+  const made = (mouth, file, name = 'mouth.json') => [character(`m:${name}`, { mouth }), { 'idle.png': 'x', [name]: file }], one = (...a) => repo(t, [['a', ...made(...a)]]).root;
+  const mouth = { set: 'shapes-6', file: 'mouth.json' };
+  for (const set of Object.keys(SETS)) assert.deepEqual(build(one({ ...mouth, set }, faceFile(set))).packages[0].capabilities, ['talks'], set);
+  const { wide, ...five } = faceFile('shapes-6').mouths;
+  for (const [why, ...a] of [
+    [/every shape/, mouth, { set: 'shapes-6', mouths: five }], [/every shape/, mouth, { set: 'shapes-6', mouths: { ...five, wide: [] } }], [/two shapes the same/, mouth, { set: 'shapes-6', mouths: { ...five, wide: five.open } }],
+    [/another set/, mouth, faceFile('shapes-7')], [/not a mouth set/, { ...mouth, set: 'zq' }, faceFile('shapes-6')], [/not a mouth set/, { ...mouth, set: 'constructor' }, faceFile('shapes-6')],
+    [/not JSON/, mouth, '<svg/>'], [/no mouths/, mouth, '[]'], [/over 128 KB/, mouth, faceFile('shapes-6', { rest: 'x'.repeat(128_000) })],
+    [/unsafe path/, { ...mouth, file: '../mouth.json' }, faceFile('shapes-6')], [/unsafe path/, 'smile', faceFile('shapes-6')], [/unsafe path/, null, faceFile('shapes-6')],
+  ]) assert.throws(() => build(one(...a)), why);
+});
+
+test('the mouths in this repository are drawn on the idle picture of their package', () => {
+  const root = fileURLToPath(new URL('../../..', import.meta.url)), found = [];
+  for (const slug of findPackages(root)) {
+    const dir = join(root, slug), manifest = JSON.parse(readFileSync(join(dir, 'avatar.json'), 'utf8'));
+    if (!manifest.mouth) continue;
+    const bytes = readFileSync(join(dir, manifest.mouth.file));
+    assert.equal(mouthProblem(manifest.mouth, bytes), null, slug);
+    assert.ok(restIsIdle(dir, manifest, JSON.parse(bytes)), slug);
+    found.push(slug);
+  }
+  assert.deepEqual(found, ['blockbuddies/gritty-sphinx', 'blockbuddies/heavy-kakapo', 'blockbuddies/trench-trawler', 'minimal-l0', 'toon-adventurer']);
 });
 
 test('a generator is generative, and its card shows its first sample', (t) => {
