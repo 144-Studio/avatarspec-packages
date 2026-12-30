@@ -24,7 +24,7 @@
     {
       "id": "rule-e",
       "status": "pass",
-      "detail": "structure unchanged apart from 1 new probability-0 component(s), 5 weight-0 variant(s) and 1 canvas reference(s) to them"
+      "detail": "structure unchanged apart from 1 new probability-0 component(s), 5 weight-0 variant(s) and 1 canvas reference(s) to them; the blend mode and opacity inside head moved to its canvas references, with nothing else changed"
     },
     {
       "id": "timelines",
@@ -69,7 +69,7 @@
     {
       "id": "rule-a",
       "status": "pass",
-      "detail": "idle with animation off is byte-identical to upstream initial-face 11.2.1 for 1000/1000 seeds (<metadata> excluded)"
+      "detail": "idle with animation off equals upstream initial-face 11.2.1 pixel for pixel for 1000/1000 seeds, drawn at 512 px in Chrome 159.0.8154.113; every choice made from the seed is the same"
     },
     {
       "id": "rule-b",
@@ -109,7 +109,7 @@
     {
       "id": "budget",
       "status": "pass",
-      "detail": "largest: 64 px still 1.8 KB (≤ 20 KB), 512 px still 15.1 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 90.9 KB PNG and 19.3 KB SVG (≤ 512 KB per format), loop 9.7 KB (≤ 512 KiB), L1 set per avatar and format 74.8 KB (≤ 2 MB)"
+      "detail": "largest: 64 px still 1.8 KB (≤ 20 KB), 512 px still 15.1 KB (≤ 100 KB), SVG 2.8 KB (≤ 128 KB), L0 set per avatar (8 core states) 90.9 KB PNG and 19.8 KB SVG (≤ 512 KB per format), loop 9.7 KB (≤ 512 KiB), L1 set per avatar and format 74.8 KB (≤ 2 MB)"
     },
     {
       "id": "budget-clips",
@@ -139,7 +139,7 @@
     {
       "id": "size",
       "status": "pass",
-      "detail": "533 files, 2.16 MB"
+      "detail": "533 files, 2.17 MB"
     }
   ]
 }

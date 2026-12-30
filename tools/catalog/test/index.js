@@ -7,6 +7,8 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FILE, SETTINGS, build, findPackages, text } from '../catalog.mjs';
+import { brokenPromises } from '../published.mjs';
+import { undoBlendMove } from '../../convert/lib/blend.mjs';
 import { initialOf, withInitial } from '../../convert/lib/initial.mjs';
 import { SETS, mouthProblem, restIsIdle } from '../../mouth/mouth.mjs';
 import { ORIGINS, authorLine, remixChanges } from '../../origin/origin.mjs';
@@ -225,7 +227,8 @@ test('a remix story lists only what the remix changed', () => {
   assert.match(story, /^Added small marks that show a state: a question mark and zzz\. Added movement for talking\. Changed the timing of the style's own blinking\./);
   assert.doesNotMatch(remixChanges(up, remix, { idle: {}, speaking: {} }), /movement/, 'a movement no state switches on');
   assert.doesNotMatch(remixChanges(up, up, { speaking }), /Added|timing/);
-  assert.match(remixChanges(up, up, {}, 'name'), /^Made the letter the first one of the name\..* Apart from the letter, the idle face looks/);
+  assert.match(remixChanges(up, up, {}, 'name'), /^Made the letter match the first one in the name\..* Apart from the letter, the idle face looks the same as DiceBear's\.$/);
+  assert.match(remixChanges(up, up, {}, 'name', true), /so that Firefox shows their colors too\..* the same as DiceBear's does in Chrome\.$/);
 });
 
 test('the initial is one letter or digit of the name, or a dash', () => {
@@ -246,12 +249,61 @@ test('a package that draws the initial shows it in every sample', () => {
   for (const slug of findPackages(root)) {
     if (JSON.parse(readFileSync(join(root, slug, 'avatar.json'), 'utf8')).renderer?.initial !== 'name') continue;
     found.push(slug);
-    for (const { name, hash } of JSON.parse(readFileSync(join(root, slug, 'samples/index.json'), 'utf8')).avatars) {
-      const files = JSON.parse(readFileSync(join(root, slug, 'samples', hash, 'index.json'), 'utf8')).files;
-      for (const f of Object.keys(files).filter((f) => f.endsWith('.svg'))) assert.equal(readFileSync(join(root, slug, 'samples', hash, f), 'utf8').match(/<text[^>]*>([^<]*)</)?.[1], initialOf(name), `${name}/${f}`);
+    const folder = /\/(samples\/.*)\{hash\}/.exec(JSON.parse(readFileSync(join(root, slug, 'avatar.json'), 'utf8')).urls.index)[1];
+    for (const { name, hash } of JSON.parse(readFileSync(join(root, slug, folder, 'index.json'), 'utf8')).avatars) {
+      const files = JSON.parse(readFileSync(join(root, slug, folder, hash, 'index.json'), 'utf8')).files;
+      for (const f of Object.keys(files).filter((f) => f.endsWith('.svg'))) assert.equal(readFileSync(join(root, slug, folder, hash, f), 'utf8').match(/<text[^>]*>([^<]*)</)?.[1], initialOf(name), `${name}/${f}`);
     }
   }
   assert.deepEqual(found, ['initial-face-states']);
+});
+
+test('samples in a folder of their own are the ones shown, and need their hashes too', (t) => {
+  const files = {
+    'samples/0.3.0/index.json': { avatars: [{ name: 'scout', hash: 'aa', index: 'samples/0.3.0/aa/index.json' }] },
+    'samples/0.3.0/aa/index.json': { files: { 'idle.svg': '' } }, 'samples/0.3.0/aa/idle.svg': 'x',
+  };
+  const integrity = { 'samples/0.3.0/index.json': 'sha256-x', 'samples/0.3.0/aa/index.json': 'sha256-x' };
+  const gen = (more) => character('gen', { kind: 'generator', assets: undefined, urls: { index: 'https://example.com/packages/gen/samples/0.3.0/{hash}/index.json' }, integrity, ...more });
+  assert.equal(build(repo(t, [['gen', gen(), files]]).root).packages[0].preview.base, 'gen/samples/0.3.0/aa/');
+  assert.throws(() => build(repo(t, [['gen', gen(), { ...files, 'samples/0.3.0/aa/extra.svg': 'x' }]]).root), /has no hash for samples\/0\.3\.0\/aa\/extra\.svg/);
+});
+
+test('a published sample keeps its address and its bytes', () => {
+  const tree = (files, promised = ['p']) => ({ files: new Map(Object.entries(files)), promised });
+  const before = tree({ 'p/samples/a.svg': '1', 'p/avatar.json': '1', 'q/samples/a.svg': '1' });
+  const check = (after, frozen = {}) => brokenPromises(before, tree(after), new Map(Object.entries(frozen)));
+  const rest = { 'p/avatar.json': '2', 'q/samples/a.svg': '2' };
+  assert.deepEqual(check({ ...rest, 'p/samples/a.svg': '1', 'p/samples/0.3.0/a.svg': '2' }), [], 'new files, and files with no promise');
+  assert.match(check({ ...rest, 'p/samples/a.svg': '2' })[0], /changed/);
+  assert.match(check({ ...rest, 'p/samples/a.svg': '2' }, { 'p/samples/a.svg': '1' })[0], /changed/, 'a frozen copy does not allow a change');
+  assert.match(check(rest)[0], /is gone, and the site has no frozen copy/);
+  assert.match(check(rest, { 'p/samples/a.svg': '2' })[0], /not the same/);
+  assert.deepEqual(check(rest, { 'p/samples/a.svg': '1' }), []);
+  assert.match(check({ ...rest, 'p/samples/a.svg': '1', 'p/samples/old.svg': '2' }, { 'p/samples/old.svg': '1' })[0], /already serves another file/);
+  // Taking the promise out of the manifest does not take it back.
+  assert.equal(brokenPromises(before, tree({ ...rest, 'p/samples/a.svg': '2' }, []), new Map()).length, 1);
+});
+
+test('only a blend mode or an opacity may move to the references around it', () => {
+  const face = { name: 'face', type: 'component' }, g = (attributes, child = face) => ({ name: 'g', type: 'element', attributes, children: [child] });
+  const ref = (more) => ({ name: 'head', type: 'component', attributes: { transform: 'translate(1 2)', ...more } });
+  const blend = { style: 'mix-blend-mode:overlay' }, fade = { opacity: '.5' };
+  const style = (canvas, elements, more = {}) => ({ canvas: { elements: canvas }, components: { head: { variants: { default: { elements }, alt: { elements: [face], weight: 0 }, ...more } } } });
+  const up = style([ref()], [g(blend), g(fade)]), mark = { name: 'mark', type: 'component' };
+  const good = style([ref(blend), ref(fade), mark], [face]), undone = undoBlendMove(up, good);
+  assert.deepEqual(undone, { definition: style([ref(), mark], [g(blend), g(fade)]), moved: ['head'] });
+  assert.deepEqual(good.components.head.variants.default.elements, [face], 'the remix itself is left alone');
+  for (const [why, remix, from = up] of [
+    ['nothing moved', style([ref()], [g(blend), g(fade)])],
+    ['the other order', style([ref(fade), ref(blend)], [face])],
+    ['a lost layer', style([ref(blend)], [face])],
+    ['another value', style([ref(blend), ref({ opacity: '.6' })], [face])],
+    ['something more on a reference', style([ref({ ...blend, id: 'x' }), ref(fade)], [face])],
+    ['another child', style([ref(blend), ref(fade)], [{ ...face, name: 'eyes' }])],
+    ['another style property', style([ref({ style: 'fill:red' }), ref(fade)], [face]), style([ref()], [g({ style: 'fill:red' }), g(fade)])],
+    ['a second variant a seed can choose', style([ref(blend), ref(fade)], [face], { other: { elements: [face] } }), style([ref()], [g(blend), g(fade)], { other: { elements: [face] } })],
+  ]) assert.deepEqual(undoBlendMove(from, remix), { definition: remix, moved: [] }, why);
 });
 
 test('every package in this repository says where it came from', () => {

@@ -10,7 +10,8 @@
 //   options: --seeds <n> (rule a/b seed count, default 1000), --deps <dir> (folder whose
 //            node_modules holds the pinned dependencies; default: this folder), --spec <dir> (the
 //            Avatar Spec checkout whose schema the manifests are validated against; default: the folder
-//            this repository is mounted in, see lib/spec.mjs)
+//            this repository is mounted in, see lib/spec.mjs), --browser <path> (a Chromium that compares
+//            the pictures of a remix that moves a blend mode or an opacity, see lib/blend.mjs)
 //
 // A new style needs only tools/convert/styles/<style>.json (the state table) and the remix it names
 // under inputs/. The mark, the talk frames and the timelines are optional: a style with no `mark`
@@ -27,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import * as TL from './lib/timeline.mjs';
 import { BUDGET, definitionProblems, manifestPaths, pathProblem, svgProblems } from './lib/checks.mjs';
+import { PIXELS, comparePixels, undoBlendMove } from './lib/blend.mjs';
 import { drawsInitial, withInitial } from './lib/initial.mjs';
 import { PACKAGES_ROOT, specRoot } from './lib/spec.mjs';
 import { ORIGINS, OURS, dicebearOrigin } from '../origin/origin.mjs';
@@ -41,10 +43,11 @@ const flag = (name, dflt) => { const i = argv.indexOf(name); if (i < 0) return d
 const SEED_COUNT = Number(flag('--seeds', '1000'));
 const depsArg = flag('--deps', null);
 const batchArg = flag('--batch', null);
+const browserArg = flag('--browser', null);
 const ALL = argv.includes('--all');
 const batch = batchArg ? readBatch(batchArg) : [];
 const targets = [...new Set(ALL ? [...readdirSync(join(HERE, 'styles')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)), 'minimal-l0'] : [...batch, ...argv.filter((a) => !a.startsWith('--'))])];
-if (!targets.length) { console.error('usage: convert.mjs --all | --batch <file> | <style>… | minimal-l0  [--seeds n] [--deps dir] [--spec dir]'); process.exit(2); }
+if (!targets.length) { console.error('usage: convert.mjs --all | --batch <file> | <style>… | minimal-l0  [--seeds n] [--deps dir] [--spec dir] [--browser path]'); process.exit(2); }
 const unknown = targets.filter((t) => t !== 'minimal-l0' && !existsSync(join(HERE, 'styles', `${t}.json`)));
 if (unknown.length) { console.error(`no state table in tools/convert/styles/ for: ${unknown.join(', ')}`); process.exit(2); }
 // A build deletes and rewrites the folder its state table names, so every name is checked before the first build:
@@ -53,6 +56,9 @@ const badNames = targets.filter((t) => t !== 'minimal-l0').flatMap((t) => {
   const name = JSON.parse(readFileSync(join(HERE, 'styles', `${t}.json`), 'utf8')).package;
   return typeof name === 'string' && /^[a-z0-9-]+$/.test(name) && name !== 'tools' ? [] : [`${t}.json: ${JSON.stringify(name) ?? 'missing'}`];
 });
+// Redrawn samples go in a folder of their own, named after the package version that brought them.
+const badFolders = targets.filter((t) => t !== 'minimal-l0').filter((t) => !/^(?:\d+\.\d+\.\d+)?$/.test(JSON.parse(readFileSync(join(HERE, 'styles', `${t}.json`), 'utf8')).samples ?? ''));
+if (badFolders.length) { console.error(`"samples" must be a version such as 0.3.0: ${badFolders.join(', ')}`); process.exit(2); }
 if (badNames.length) { console.error(`"package" must be a folder name of a-z, 0-9 and -, other than "tools":\n  ${badNames.join('\n  ')}`); process.exit(2); }
 
 function readBatch(file) {
@@ -147,7 +153,7 @@ function stripAnimations(node, where, out) {
   return r;
 }
 
-function checkRemix(up, rx, report, descriptor) {
+function checkRemix(up, rx, report, descriptor, moved) {
   const problems = [];
   const upA = [], rxA = [];
   const U = stripAnimations(up, '', upA), R = stripAnimations(rx, '', rxA);
@@ -174,7 +180,7 @@ function checkRemix(up, rx, report, descriptor) {
     for (const [v, val] of Object.entries(rv)) if (!uv[v]) { addedVariants++; if (val.weight !== 0) problems.push(`added variant ${c}.${v} has weight ${val.weight}`); }
   }
   for (const c of Object.keys(U.components)) if (!R.components[c]) problems.push(`component ${c} removed`);
-  problems.length ? report.fail('rule-e', problems.slice(0, 6).join('; ')) : report.ok('rule-e', `structure unchanged apart from ${addedComponents} new probability-0 component(s), ${addedVariants} weight-0 variant(s) and ${addedCanvas.length} canvas reference(s) to them`);
+  problems.length ? report.fail('rule-e', problems.slice(0, 6).join('; ')) : report.ok('rule-e', `structure unchanged apart from ${addedComponents} new probability-0 component(s), ${addedVariants} weight-0 variant(s) and ${addedCanvas.length} canvas reference(s) to them${moved.length ? `; the blend mode and opacity inside ${moved.join(', ')} moved to its canvas references, with nothing else changed` : ''}`);
 
   // Timelines: added ones (new names, or appended to existing elements) and modified upstream ones.
   const upBy = new Map(upA.map((a) => [a.where, a.list]));
@@ -232,17 +238,19 @@ async function firstFrame(webp, apng, size) {
 // ---------- one style package ----------
 async function buildStyle(styleName, report) {
   const cfg = JSON.parse(readFileSync(join(HERE, 'styles', `${styleName}.json`), 'utf8'));
-  const out = join(PACKAGES, cfg.package);
+  const out = join(PACKAGES, cfg.package), samples = cfg.samples ? `samples/${cfg.samples}/` : 'samples/';
   rmSync(out, { recursive: true, force: true });
-  mkdirSync(join(out, 'samples'), { recursive: true });
+  mkdirSync(join(out, samples), { recursive: true });
 
   const upDef = JSON.parse(readFileSync(require.resolve(`@dicebear/styles/${cfg.upstream.style}.json`), 'utf8'));
   const rxDef = JSON.parse(readFileSync(join(HERE, cfg.definition), 'utf8'));
   if (STYLES_VERSION !== cfg.upstream.version) report.fail('pin', `installed @dicebear/styles ${STYLES_VERSION}, package pins ${cfg.upstream.version}`);
   else report.ok('pin', `@dicebear/core ${CORE_VERSION}, @dicebear/styles ${STYLES_VERSION}`);
+  // The remix as it would be without the one change §7.3 rule (e) allows to the style's own drawing.
+  const { definition: unmoved, moved } = undoBlendMove(upDef, rxDef);
   // The shipped definition names the remix in $comment; meta (and so the SVG <metadata>) keeps crediting the artist.
   const added = [rxDef.components?.mark && !upDef.components?.mark ? "a probability-0 'mark' component with weight-0 variants" : null, JSON.stringify(rxDef).includes('"animations"') ? 'part timelines' : null].filter(Boolean);
-  rxDef.$comment = `${upDef.$comment ? upDef.$comment + ' ' : ''}Remix for Avatar Spec states by ${REMIXER}: adds only ${added.join(', and ') || 'nothing'} (SPEC.md §7.3 rule e).`;
+  rxDef.$comment = `${upDef.$comment ? upDef.$comment + ' ' : ''}Remix for Avatar Spec states by ${REMIXER}: adds only ${added.join(', and ') || 'nothing'}${moved.length ? `, and moves the blend mode and opacity inside '${moved.join("', '")}' to the canvas references around it` : ''} (SPEC.md §7.3 rule e).`;
   if (rxDef.meta?.license && rxDef.meta.source && rxDef.meta.creator) rxDef.meta.license.text = `Remix of „${rxDef.meta.source.name}” (${rxDef.meta.source.url}) by „${rxDef.meta.creator.name}”, licensed under „${rxDef.meta.license.name}”. States remix for Avatar Spec, CC0 1.0.`;
   const lic = upDef.meta?.license?.name;
   lic === 'CC0 1.0' ? report.ok('licence', `upstream meta.license is "${lic}", creator "${upDef.meta.creator.name}" kept`) : report.fail('licence', `upstream licence is ${lic}`);
@@ -261,7 +269,7 @@ async function buildStyle(styleName, report) {
   const dp = definitionProblems(rxDef);
   dp.length ? report.fail('svg-definition', dp.slice(0, 5).join('; ')) : report.ok('svg-definition', 'no script, handler, external reference, foreignObject or SMIL in any definition fragment');
 
-  checkRemix(upDef, rxDef, report, descriptor);
+  checkRemix(upDef, unmoved, report, descriptor, moved);
 
   // Table checks: expression parts, descriptor, rule b (static), rule c, rule d.
   const parts = new Set(cfg.expressionParts);
@@ -311,12 +319,18 @@ async function buildStyle(styleName, report) {
   const seeds = Array.from({ length: SEED_COUNT }, (_, i) => `avatarspec-test-${i}`);
   const modes = Object.keys(cfg.expressions);
   let aFail = 0, bLeaks = 0, bShifts = 0, f0Checked = 0, f0Fail = 0, f0Wrappers = 0;
-  const leakNames = new Set(), shiftNames = new Set();
+  const leakNames = new Set(), shiftNames = new Set(), pairs = [];
   // A part's own record keys (eyesVariant, eyesRotate, …) may change; a longer name that only shares the prefix may not.
   const isPartKey = (k) => [...parts].some((p) => k === p || (k.startsWith(p) && /[A-Z]/.test(k[p.length] || ''))) || /^animation|Animation(Speed|Delay)?$/.test(k);
   for (const [i, seed] of seeds.entries()) {
     const idleStill = noMeta(new Avatar(rx, { seed, ...cfg.options, ...stillOf(cfg.expressions.idle) }).toString());
-    if (idleStill !== noMeta(new Avatar(up, { seed }).toString())) aFail++;
+    const original = new Avatar(up, { seed });
+    if (moved.length) {
+      // Compared by pixels below. Here: every choice the style makes from the seed is still the same.
+      const now = new Avatar(rx, { seed, ...cfg.options, ...stillOf(cfg.expressions.idle) }).toJSON().options;
+      if (Object.entries(original.toJSON().options).some(([k, v]) => !isDeepStrictEqual(v, now[k]))) aFail++;
+      pairs.push([noMeta(original.toString()), idleStill]);
+    } else if (idleStill !== noMeta(original.toString())) aFail++;
     const base = new Avatar(rx, { seed, ...cfg.options, ...cfg.expressions.idle }).toJSON().options;
     for (const S of modes) {
       const rec = new Avatar(rx, { seed, ...cfg.options, ...cfg.expressions[S] }).toJSON().options;
@@ -338,7 +352,16 @@ async function buildStyle(styleName, report) {
       }
     }
   }
-  aFail ? report.fail('rule-a', `idle differs from upstream ${cfg.upstream.style} ${cfg.upstream.version} for ${aFail}/${SEED_COUNT} seeds`) : report.ok('rule-a', `idle with animation off is byte-identical to upstream ${cfg.upstream.style} ${cfg.upstream.version} for ${SEED_COUNT}/${SEED_COUNT} seeds (<metadata> excluded)`);
+  if (moved.length) {
+    const upstream = `upstream ${cfg.upstream.style} ${cfg.upstream.version}`;
+    if (aFail) report.fail('rule-a', `the seed chooses something else than in ${upstream} for ${aFail}/${SEED_COUNT} seeds`);
+    else if (!browserArg) report.fail('rule-a', 'this remix moves a blend mode or an opacity, so its pictures must be compared in a browser: pass --browser <path to Chromium>');
+    else {
+      const { different, browser } = await comparePixels(browserArg, join(HERE, '.temp'), pairs);
+      different ? report.fail('rule-a', `idle differs from ${upstream} for ${different}/${SEED_COUNT} seeds, at ${PIXELS} px in ${browser}`)
+        : report.ok('rule-a', `idle with animation off equals ${upstream} pixel for pixel for ${SEED_COUNT}/${SEED_COUNT} seeds, drawn at ${PIXELS} px in ${browser}; every choice made from the seed is the same`);
+    }
+  } else aFail ? report.fail('rule-a', `idle differs from upstream ${cfg.upstream.style} ${cfg.upstream.version} for ${aFail}/${SEED_COUNT} seeds`) : report.ok('rule-a', `idle with animation off is byte-identical to upstream ${cfg.upstream.style} ${cfg.upstream.version} for ${SEED_COUNT}/${SEED_COUNT} seeds (<metadata> excluded)`);
   if (bShifts) report.warn('rule-b-presence', `${bShifts} identity keys appear or disappear with a pinned variant (not counted as leaks), e.g. ${[...shiftNames].slice(0, 5).join(', ')}`);
   bLeaks ? report.fail('rule-b', `${bLeaks} identity changes, e.g. ${[...leakNames].slice(0, 5).join(', ')}`) : report.ok('rule-b', `across ${modes.length} rows × ${SEED_COUNT} seeds, only ${[...parts].join('/')} (and animation switches) differ in the resolved record`);
   f0Fail ? report.fail('rule-a-frame0', `${f0Fail}/${f0Checked} animated renders fail`) : f0Checked ? report.ok('rule-a-frame0', `${f0Checked} animated renders (${Math.min(100, SEED_COUNT)} seeds): all ${f0Wrappers} wrappers at the rest transform at t = 0 with fill none, and with <style> and wrappers removed each is byte-equal to its still`) : report.ok('rule-a-frame0', 'no row switches on a timeline in this style');
@@ -362,7 +385,7 @@ async function buildStyle(styleName, report) {
   const topIndex = { avatarSpec: '0.1', package: cfg.package, seed: { input: 'name', derive: 'sha256' }, avatars: [] };
   for (const name of SAMPLE_NAMES) {
     const hash = sha256hex(name);
-    const dir = `samples/${hash}`;
+    const dir = `${samples}${hash}`;
     const own = styleFor(name);
     const listed = [];
     // The L0 set budget counts the eight core states; moods and events are reported as a warning.
@@ -445,7 +468,7 @@ async function buildStyle(styleName, report) {
     put(`${dir}/index.json`, json(index));
     topIndex.avatars.push({ name, hash, index: `${dir}/index.json`, sha256: sha256hex(files.get(`${dir}/index.json`)) });
   }
-  put('samples/index.json', json(topIndex));
+  put(`${samples}index.json`, json(topIndex));
 
   svgIssues.length ? report.fail('svg-output', [...new Set(svgIssues)].slice(0, 5).join('; ')) : report.ok('svg-output', `all ${SAMPLE_NAMES.length * modes.length} still SVGs and every animated render pass the §7.4 content rule`);
   if (texts) textIssues.length ? report.fail('text', `the text does not show in ${textIssues.slice(0, 5).join(', ')}`) : report.ok('text', `the text shows in the pictures of all ${texts} stills that have some`);
@@ -493,16 +516,16 @@ async function buildStyle(styleName, report) {
       ...(cfg.hostMotion ? { hostMotion: cfg.hostMotion } : {}),
     },
     urls: {
-      L0: `https://avatarspec.org/packages/${cfg.package}/samples/{hash}/{mode}-{size}.png`,
-      L1: `https://avatarspec.org/packages/${cfg.package}/samples/{hash}/{mode}-{size}.webp`,
-      index: `https://avatarspec.org/packages/${cfg.package}/samples/{hash}/index.json`,
+      L0: `https://avatarspec.org/packages/${cfg.package}/${samples}{hash}/{mode}-{size}.png`,
+      L1: `https://avatarspec.org/packages/${cfg.package}/${samples}{hash}/{mode}-{size}.webp`,
+      index: `https://avatarspec.org/packages/${cfg.package}/${samples}{hash}/index.json`,
       immutable: true,
     },
     label: LABEL,
     motion: { reducedMotion: 'frame0', maxFps: 30 },
     license: { code: 'Apache-2.0', art: 'CC0-1.0', url: 'https://www.dicebear.com/licenses/', permissions: PERMISSIONS },
-    origin: dicebearOrigin(upDef, rxDef, cfg.upstream.url, cfg.expressions, cfg.initial),
-    integrity: Object.fromEntries([defFile, descFile, 'samples/index.json', ...topIndex.avatars.map((a) => a.index)].map((f) => [f, sri(files.get(f))])),
+    origin: dicebearOrigin(upDef, unmoved, cfg.upstream.url, cfg.expressions, cfg.initial, moved.length > 0),
+    integrity: Object.fromEntries([defFile, descFile, `${samples}index.json`, ...topIndex.avatars.map((a) => a.index)].map((f) => [f, sri(files.get(f))])),
   };
   finishManifest(out, manifest, files, report);
   return { out, files };

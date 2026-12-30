@@ -22,7 +22,16 @@
     "name": "head",
     "type": "component",
     "attributes": {
-     "transform": "translate(13 16)"
+     "transform": "translate(13 16)",
+     "style": "mix-blend-mode:overlay"
+    }
+   },
+   {
+    "name": "head",
+    "type": "component",
+    "attributes": {
+     "transform": "translate(13 16)",
+     "opacity": ".5"
     }
    },
    {
@@ -351,30 +360,8 @@
     "default": {
      "elements": [
       {
-       "name": "g",
-       "type": "element",
-       "attributes": {
-        "style": "mix-blend-mode:overlay"
-       },
-       "children": [
-        {
-         "name": "face",
-         "type": "component"
-        }
-       ]
-      },
-      {
-       "name": "g",
-       "type": "element",
-       "attributes": {
-        "opacity": ".5"
-       },
-       "children": [
-        {
-         "name": "face",
-         "type": "component"
-        }
-       ]
+       "name": "face",
+       "type": "component"
       }
      ]
     }
