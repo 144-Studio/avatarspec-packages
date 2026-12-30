@@ -60,7 +60,7 @@ export function dicebearOrigin(upstream, remix, page, expressions, initial, move
 
 const blockBuddy = {
   steps: [{ by: [{ name: '144 Studio' }], title: 'Block Buddies', url: 'https://blockbuddies.io/', ...CC0 }],
-  note: 'The pictures are exact copies of the published ones. The license does not cover the Block Buddies names and logo; TRADEMARKS.md says how they may be used.',
+  note: 'The pictures are exact copies of the published ones. The talking mouths were added. The license does not cover the Block Buddies names and logo; TRADEMARKS.md says how they may be used.',
 };
 
 /** The packages that do not come from DiceBear. */
