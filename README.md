@@ -15,6 +15,7 @@ The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the
 - [`LICENCES.md`](LICENCES.md): the art licence of every package, with its evidence.
 - [`tools/convert/`](tools/convert/): the converter that turns a DiceBear style and a state table into a generator package.
 - [`tools/catalog/`](tools/catalog/): the script that writes the list. Its order, title and owner are in `settings.json` there. It stops when a text or a licence breaks the rules. In the list, `author` is a short line for people to read; a program that needs to know who made what reads `origin` in the package's `avatar.json`.
+- [`tools/mouth/`](tools/mouth/): adds the mouth pictures a drawn package talks with.
 - [`tools/origin/`](tools/origin/): where each package's art came from, and the text rules.
 - [`tools/sprite/`](tools/sprite/): the build of the sprite package.
 - [`tools/vrm/`](tools/vrm/): the clip exporter and the still and loop renderer of the 3D packages.

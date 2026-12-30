@@ -9,7 +9,8 @@
 //   (or set BLOCKBUDDIES_PUBLISHED instead of --from). With no --all or --only it builds the three example
 //   packages the repository carries (EXAMPLES); --all builds every published buddy, best with --out <dir>.
 //
-// Writes blockbuddies/<buddy>/ (avatar.json, checks.json, the files).
+// Writes blockbuddies/<buddy>/ (avatar.json, checks.json, the files). Afterwards tools/mouth/mouth.mjs adds the mouth
+// the three examples talk with.
 // Exits non-zero if any check fails. Build-time only: nothing here runs in a host.
 //
 // Licence: Apache-2.0 (this script). The art it copies is Block Buddies art; see LICENCES.md here.
@@ -155,7 +156,7 @@ async function buildBuddy(hash, report) {
 
   const manifest = {
     $schema: 'https://avatarspec.org/schema/0.1/avatar.json',
-    $comment: 'Art: Block Buddies by 144 Studio, released under CC0 1.0. Every file is copied unchanged from the published tree named in upstream and matches the sha256 that /r/PUBLISHED.json records for it. The names and marks are not licensed (TRADEMARKS.md). listening has no pose of its own and falls back to idle.',
+    $comment: 'Art: Block Buddies by 144 Studio, released under CC0 1.0. Every picture file is copied unchanged from the published tree named in upstream and matches the sha256 that /r/PUBLISHED.json records for it. The names and marks are not licensed (TRADEMARKS.md). listening has no pose of its own and falls back to idle.',
     avatarSpec: '0.1',
     kind: 'instance',
     id: `urn:avatarspec:blockbuddies:${hash}`,

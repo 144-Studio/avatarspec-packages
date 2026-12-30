@@ -10,6 +10,7 @@ Each package has:
 
 - **L0**: one SVG still per core state and mood (`tile.svg` for idle, `tile-<mode>.svg` for the rest) and PNGs at 128, 256 and 512 px (`<still>-<size>.png`). `listening` has no pose of its own and falls back to idle.
 - **L1**: one 3 s animated WebP loop per state and mood at 512 px (`tile-<mode>-512.webp`), 30 fps at most. Frame 0 is the 512 px still.
+- `mouth.json`, the mouth pictures it talks with (`mouth`): the seven shapes the Block Buddies package draws, on the published pictures. The three examples have it; [`tools/mouth/mouth.mjs`](../../../mouth/mouth.mjs) adds it after the build.
 - `TRADEMARKS.md`, the Block Buddies trademark note (`license.marks`).
 - `avatar.json`, with an `integrity` entry for every file, and `checks.json`, the checks it passed.
 
@@ -21,7 +22,7 @@ The art is CC0 1.0. The names and marks are not licensed. [`LICENCES.md`](LICENC
 
 ## Where the files come from
 
-Nothing is rendered here. Every file is copied from the immutable trees published at `blockbuddies.io/r/`, and checked against the sha256 that `/r/PUBLISHED.json` records for it:
+Nothing is rendered here. Every picture file is copied from the immutable trees published at `blockbuddies.io/r/`, and checked against the sha256 that `/r/PUBLISHED.json` records for it:
 
 | Files | Tree | Renderer |
 |---|---|---|

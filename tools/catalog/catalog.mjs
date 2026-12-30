@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mouthProblem } from '../mouth/mouth.mjs';
 import { authorLine } from '../origin/origin.mjs';
 import { checkOrigin, hexColor, items, line, tagList, word } from '../origin/text.mjs';
 
@@ -20,9 +21,17 @@ const NO_HASH = new Set(['avatar.json', 'checks.json', 'README.md', 'LICENCES.md
 export const format = (p) => (p.manifest.body?.model ? '3d' : '2d');
 export const CAPABILITIES = {
   generative: (p) => p.manifest.kind === 'generator',
-  talks: (p) => !!p.manifest.renderer?.talkFrames || modelTalks(p),
+  talks: (p) => !!p.manifest.renderer?.talkFrames || drawnMouth(p) || modelTalks(p),
   walks: (p) => !!p.manifest.body?.clips?.['locomotion.walk'],
 };
+
+// A drawn face talks when its mouth file has a picture for every shape of the set it names (SPEC.md §7.10).
+function drawnMouth({ dir, manifest: { mouth } }) {
+  if (mouth === undefined) return false;
+  const problem = mouthProblem(mouth, readFileSync(join(dir, safe(mouth?.file))));
+  if (problem) throw new Error(problem);
+  return true;
+}
 
 // A model talks when all five VRM vowel shapes move something (VRM 1.0, or 0.x).
 function modelTalks({ dir, manifest }) {

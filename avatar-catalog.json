@@ -83,13 +83,14 @@
       "id": "urn:avatarspec:example:toon-adventurer",
       "slug": "toon-adventurer",
       "manifest": "toon-adventurer/avatar.json",
-      "integrity": "sha256-n4yR+AB9zsoU6+I0B450QobBynKPgVT3SkOGPJCYmuo=",
+      "integrity": "sha256-6KVczovifSFLW1kqwnSTTYC/sATfnalg/ocVkYyV7DM=",
       "name": "Toon Adventurer",
       "summary": "A whole little person, drawn frame by frame.",
       "description": "An L2 (embodied 2D) sample: Kenney's CC0 Toon Characters Female adventurer as one sprite atlas, walking left and right, with a body clip, an L0 still and an L1 loop for each of the eight core states, glad, and a greet. Stills and loops are cut from the same atlas frames the body plays. Side view only: the art faces east and is mirrored for west. Large-size only (48 px and up).",
       "author": "Kenney, adapted by Avatar Spec contributors",
       "format": "2d",
       "capabilities": [
+        "talks",
         "walks"
       ],
       "levels": [
@@ -119,7 +120,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 1623720,
+      "bytes": 1690761,
       "preview": {
         "base": "toon-adventurer/",
         "still": {
@@ -224,13 +225,15 @@
       "id": "urn:avatarspec:blockbuddies:0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1",
       "slug": "blockbuddies/heavy-kakapo",
       "manifest": "blockbuddies/heavy-kakapo/avatar.json",
-      "integrity": "sha256-GFejR6dkuU5INbGXGwR6xjQGPFBSmBSypUvqAceBcPU=",
+      "integrity": "sha256-iuyhEI7PJvEQtKt62JmhfCRQ928W3TF3JceT96LUKbY=",
       "name": "Heavy Kakapo",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Heavy Kakapo, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
       "author": "144 Studio",
       "format": "2d",
-      "capabilities": [],
+      "capabilities": [
+        "talks"
+      ],
       "levels": [
         "L0",
         "L1"
@@ -256,7 +259,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1405721,
+      "bytes": 1433331,
       "preview": {
         "base": "blockbuddies/heavy-kakapo/",
         "still": {
@@ -289,13 +292,15 @@
       "id": "urn:avatarspec:example:minimal-l0",
       "slug": "minimal-l0",
       "manifest": "minimal-l0/avatar.json",
-      "integrity": "sha256-L60GErwDanZyXTgfAQvTe5pE46GDBVIe79xneyafInE=",
+      "integrity": "sha256-yM8eEp+I6g/fnj8NNtZEIELPVuAjGRrWE7rg1uFZvIM=",
       "name": "Disc",
       "summary": "The smallest kind of package: eleven drawings, and that’s all of it.",
       "description": "The smallest complete L0 package: one hand-drawn disc face per core state and mood, as SVG and as PNG at 64, 128 and 512 px. Marks carry needs-you, error, offline and thinking, so no state relies on colour alone.",
       "author": "Avatar Spec contributors",
       "format": "2d",
-      "capabilities": [],
+      "capabilities": [
+        "talks"
+      ],
       "levels": [
         "L0"
       ],
@@ -321,7 +326,7 @@
         "art": "CC0-1.0",
         "code": "Apache-2.0"
       },
-      "bytes": 251230,
+      "bytes": 256865,
       "preview": {
         "base": "minimal-l0/",
         "still": {
@@ -891,13 +896,15 @@
       "id": "urn:avatarspec:blockbuddies:0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d",
       "slug": "blockbuddies/gritty-sphinx",
       "manifest": "blockbuddies/gritty-sphinx/avatar.json",
-      "integrity": "sha256-EsTj+EQ8z60gVeIa+uRh0UcBUcg/py3PCk2tCOdH6n4=",
+      "integrity": "sha256-NtgAqtd3onXTfHIU8uNhdtJ4NvRhLhzPIaIL1DBc1fI=",
       "name": "Gritty Sphinx",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Gritty Sphinx, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
       "author": "144 Studio",
       "format": "2d",
-      "capabilities": [],
+      "capabilities": [
+        "talks"
+      ],
       "levels": [
         "L0",
         "L1"
@@ -923,7 +930,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1597601,
+      "bytes": 1626814,
       "preview": {
         "base": "blockbuddies/gritty-sphinx/",
         "still": {
@@ -2209,13 +2216,15 @@
       "id": "urn:avatarspec:blockbuddies:0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720",
       "slug": "blockbuddies/trench-trawler",
       "manifest": "blockbuddies/trench-trawler/avatar.json",
-      "integrity": "sha256-oNox25B32Fl+NNMnVuwQP7knsguzfD04HOzFFlorH4M=",
+      "integrity": "sha256-B4AqwBYdoyuJITO4Wp1mZljonwew+M4SfP5zJ8+XOUI=",
       "name": "Trench Trawler",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Trench Trawler, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
       "author": "144 Studio",
       "format": "2d",
-      "capabilities": [],
+      "capabilities": [
+        "talks"
+      ],
       "levels": [
         "L0",
         "L1"
@@ -2241,7 +2250,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1591193,
+      "bytes": 1620619,
       "preview": {
         "base": "blockbuddies/trench-trawler/",
         "still": {

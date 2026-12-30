@@ -153,6 +153,10 @@
   "color": {
     "stage": "#bcd9b4"
   },
+  "mouth": {
+    "set": "shapes-7",
+    "file": "mouth.json"
+  },
   "license": {
     "code": "Apache-2.0",
     "art": "CC0-1.0",
@@ -250,6 +254,7 @@
     "l1/thinking.apng": "sha256-vuKpkMWPQqMCkl4K3eGYgAgP1O2T7aN4tSos93b/Oy0=",
     "l1/thinking.webp": "sha256-WB6wtTdt48owLT3YHTMWlvFvc/JdHumJ3P27fl5nn8w=",
     "l1/working.apng": "sha256-NhshaqDC1T6zHYcmZkfyhuBlQZAuKxpTK8nf6e0nq+A=",
-    "l1/working.webp": "sha256-13N3gg7ZCq9Uu5GUt+nNsnzfTsmhukacBMJ4Lvo+ugc="
+    "l1/working.webp": "sha256-13N3gg7ZCq9Uu5GUt+nNsnzfTsmhukacBMJ4Lvo+ugc=",
+    "mouth.json": "sha256-D+Db/54i+Fy2dqDuq54nNFLox+vQOerRWJSRQOTX7Gg="
   }
 }
