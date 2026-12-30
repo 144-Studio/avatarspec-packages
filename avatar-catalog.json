@@ -225,7 +225,7 @@
       "id": "urn:avatarspec:blockbuddies:0xa4ba1050a1ff5d102175009377ac45f5c3a39b4322b879f99a5719a2f577cdb1",
       "slug": "blockbuddies/heavy-kakapo",
       "manifest": "blockbuddies/heavy-kakapo/avatar.json",
-      "integrity": "sha256-iuyhEI7PJvEQtKt62JmhfCRQ928W3TF3JceT96LUKbY=",
+      "integrity": "sha256-5mViX3zlQ7CuA3vKe6SrWlVIziqpSu3ZgvK1zCdlvIM=",
       "name": "Heavy Kakapo",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Heavy Kakapo, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
@@ -259,7 +259,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1433331,
+      "bytes": 1433362,
       "preview": {
         "base": "blockbuddies/heavy-kakapo/",
         "still": {
@@ -896,7 +896,7 @@
       "id": "urn:avatarspec:blockbuddies:0x03d6d9012baa15f868e7f44cb6d4f2a04339288c9b96423b430835efd96a176d",
       "slug": "blockbuddies/gritty-sphinx",
       "manifest": "blockbuddies/gritty-sphinx/avatar.json",
-      "integrity": "sha256-NtgAqtd3onXTfHIU8uNhdtJ4NvRhLhzPIaIL1DBc1fI=",
+      "integrity": "sha256-tZOJm7ef8323BGkCC78XghIFQBTJQ1SXeBMClaHGgjs=",
       "name": "Gritty Sphinx",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Gritty Sphinx, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
@@ -930,7 +930,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1626814,
+      "bytes": 1626845,
       "preview": {
         "base": "blockbuddies/gritty-sphinx/",
         "still": {
@@ -2216,7 +2216,7 @@
       "id": "urn:avatarspec:blockbuddies:0xc142dbcccf64a86e52a8db0cf89b652705037cccee2b6087338ea15496d51720",
       "slug": "blockbuddies/trench-trawler",
       "manifest": "blockbuddies/trench-trawler/avatar.json",
-      "integrity": "sha256-B4AqwBYdoyuJITO4Wp1mZljonwew+M4SfP5zJ8+XOUI=",
+      "integrity": "sha256-c4YWJQz9HYxxq7ekfsUOhq0DH4Rb9rxZ90nTuL82XM8=",
       "name": "Trench Trawler",
       "summary": "One character, drawn from a few big shapes. It keeps an eye on you.",
       "description": "Trench Trawler, a Block Buddy (genome v1, names v1). Stills from bb-render 1.8.1 (speaking from 1.10.0); loops from the 1.9.0 animation export.",
@@ -2250,7 +2250,7 @@
         "art": "CC0-1.0",
         "code": "MIT"
       },
-      "bytes": 1620619,
+      "bytes": 1620650,
       "preview": {
         "base": "blockbuddies/trench-trawler/",
         "still": {
