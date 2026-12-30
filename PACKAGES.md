@@ -55,7 +55,7 @@ How the loops are baked: each loop runs 4 s at 24 fps (`renderer.bake`), and ide
 
 Moods reads at every size. Lorelei and Open Peeps tell only four of the eight states apart at 24 px, by their marks, so they declare `display.minPx: 48` and ship as large-size only. Open Peeps draws its eyes and mouth as a single `expression` part. So it has no blink, and its eyes change with each talk frame.
 
-The other styles follow the same pattern; the table above says which read at every size. The newer packages also give `greet` and `celebrate` their own expressions. Where eye count or eye shape is part of the identity (Clay, Critters, Voxel Bot), states pin only the mouth and the mark, and Initial Face pins only the eyes and the mark, because its mouth is the initial. Upstream ambient timelines (a cat's tail wag, a sprout's sway) stay in the definitions and are never switched on.
+The other styles follow the same pattern; the table above says which read at every size. The newer packages also give `greet` and `celebrate` their own expressions. Where eye count or eye shape is part of the identity (Clay, Critters, Voxel Bot), states pin only the mouth and the mark, and Initial Face pins only the eyes and the mark, because its mouth is the initial. That letter is the first letter or digit of the name (`renderer.initial`, SPEC.md §7.10, experimental); the package's pictures draw it in Geist, and an app that draws the face itself uses the viewer's own fonts. Upstream ambient timelines (a cat's tail wag, a sprout's sway) stay in the definitions and are never switched on.
 
 ## The minimal L0 package
 
@@ -124,3 +124,4 @@ To convert another DiceBear style, add `tools/convert/styles/<style>.json` (the 
 ## Corrected pictures
 
 - `initial-face-states/`, December 2026: the PNG, WebP and APNG pictures had no mouth. They were corrected at the same addresses, so fetch them again if you kept a copy. The SVGs did not change.
+- `initial-face-states/` 0.2.0, December 2026: every sample now shows the first letter of its name, where it used to show a letter from a code made from the name. Colours, eyes and layout did not change. The new pictures are at the same addresses.

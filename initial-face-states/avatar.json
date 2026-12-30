@@ -5,7 +5,7 @@
   "id": "urn:avatarspec:generator:dicebear-initial-face-states",
   "name": "Initial Face",
   "summary": "One style, eleven expressions, endless faces.",
-  "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream. Large-size only (48 px and up). The letter comes from a code made from the name, so it usually isn't the name's first letter.",
+  "description": "The CC0 DiceBear Initial Face style given the eight core states, three moods and two events as option overrides: the seed sets every identity part, each state pins only the eyes and a state mark. The definition is a remix of initial-face 11.2.1 that only adds a probability-0 'mark' component with weight-0 variants and part timelines, so idle renders identical to upstream apart from the letter, which is the first letter or digit of the name. Large-size only (48 px and up). The letter uses the viewer's own fonts, so its shape can vary.",
   "levels": [
     "L0",
     "L1"
@@ -34,7 +34,8 @@
       "eyes",
       "mark"
     ],
-    "version": "initial-face-states 0.1.0",
+    "version": "initial-face-states 0.2.0",
+    "initial": "name",
     "options": {
       "blinkAnimationDelay": [
         0,
@@ -229,21 +230,21 @@
         ],
         "license": "CC0-1.0",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Changed the timing of the style's own blinking. Chose which of the style's expressions each state and mood uses. The idle face looks the same as DiceBear's."
+        "changes": "Added small marks that show a state: a question mark, an exclamation mark, three dots, a cross and zzz. Changed the timing of the style's own blinking. Made the letter the first one of the name. Chose which of the style's expressions each state and mood uses. Apart from the letter, the idle face looks the same as DiceBear's."
       }
     ]
   },
   "integrity": {
     "initial-face-states.definition.json": "sha256-oxC/2ztfAzOb6FPrcxI1nMMzwmrduTZuX87ibPziiro=",
     "initial-face-states.options.json": "sha256-n6TIGDBu0ViXBBTQxkoz//GJ1T1beXCZRWhxtjGXAdw=",
-    "samples/index.json": "sha256-TzHrg09OjMUSW5oCdWuMG+Cj+GIsisHfQq74h9Oe01I=",
-    "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-DePpf3LfULIae/APuAFrQSBD4AMLNvkF5zCdYy58nZs=",
-    "samples/19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a/index.json": "sha256-4MZFiBFy2O1XgVvZm0rsffw7IFiyHB4uARYj+DM8bC0=",
-    "samples/092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d/index.json": "sha256-iqjoZwBQ2iBoaA1tkv5Rx6rtdwaumoC81rxGo95XGGs=",
-    "samples/9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057/index.json": "sha256-tfp+yNUwqNx0fXXdkN+KDA1ipVbw4YP26wdkcwsGoyo=",
-    "samples/fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9/index.json": "sha256-sWHYBO1lxgV9PBQyka3Z8WsaSJgmLtPxOTkOBvuhnQU=",
-    "samples/c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2/index.json": "sha256-VB6Vj1gle6d/nweQWSks1JBQLckgMZUP18KyyFRL0V4=",
-    "samples/17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569/index.json": "sha256-1lnVqhje3QGdDX5yskm9eqZF3XG1vuenu0+RcZhjzMs=",
-    "samples/7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9/index.json": "sha256-h5oleswS6R2Fd9k9GIt90pKr5TZ5B0Uzejpyx9IRw9E="
+    "samples/index.json": "sha256-C0/ENGPiRwXcHOnmrql1KYmgdanZOKjYeGR3iyjQhBw=",
+    "samples/3608e4bd0e693177369e17f48cdf750eb962b86aaac1bf6b50c7a46d52f7d94b/index.json": "sha256-l6oJPsEUZ6cc+MgO1bwqy/CRUuGmiEO9LmDFrf+Rl6s=",
+    "samples/19e05df6b2e5fb94f3ee7eed2c02d340a1128a00231f5f6949641a143ab3b57a/index.json": "sha256-cLxugtVx4CV3lB0phKJTMhBy9x0OWpm+IjwwID5FRBA=",
+    "samples/092c79e8f80e559e404bcf660c48f3522b67aba9ff1484b0367e1a4ddef7431d/index.json": "sha256-6+FJLNBMVQzgZFwTvYiOdAh66oIs50NvqQxbVzV1xew=",
+    "samples/9e135ab954828446379a956e7e12eb7254a482059c765a4e055b617ffe624057/index.json": "sha256-KK9xCY2xEnLIUG9KM1YyMufJ/nyvg0Jy/Qo0eelmDSY=",
+    "samples/fed5038bf2f427ab2ec84f85881f103c0e946e8d6252b8731f99ab0cb57729d9/index.json": "sha256-vgogDXfOlQi2vVOSUIlRM3y6ChnW40WwYqQJBdhvBBQ=",
+    "samples/c5924fae93560d14aac075b10d3439131ad462e5fa6ef949ba4d24de4d63b4d2/index.json": "sha256-jXeJnkXJ0oda4e7oNTjPzmsTUtiTpCe727T9fvxJq0g=",
+    "samples/17840323ea59b5e1c1383d90f5e688fe7441b1de61ff8679d37f16591f261569/index.json": "sha256-ms4ZXCxbBwWuOWE9CyNVZo0wbDMzAyRtDJ3gWV9f/mE=",
+    "samples/7c82602500857aa6ed0cf38c4c3e4ec645bdcaa82c00b9155eb08be100c778a9/index.json": "sha256-3+2n+9HlWRQyGtsVXazEhK+yY8xEX+7R7jIXrWr4t+c="
   }
 }

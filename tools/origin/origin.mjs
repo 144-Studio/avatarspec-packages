@@ -25,7 +25,7 @@ function timelines(node, where = '', out = new Map()) {
 }
 
 /** What our remix adds to a DiceBear style, read from the two definitions. A movement counts only if a state or mood switches it on. */
-export function remixChanges(upstream, remix, expressions) {
+export function remixChanges(upstream, remix, expressions, initial) {
   const used = (name) => Object.values(expressions).some((e) => e[`${name}Animation`] === true);
   const before = timelines(upstream), after = timelines(remix), added = new Set(), retimed = new Set();
   for (const [where, a] of after) {
@@ -39,18 +39,19 @@ export function remixChanges(upstream, remix, expressions) {
     marks.length && `Added small marks that show a state: ${list(marks.map((m) => word(MARK, m)))}.`,
     added.size && `Added movement for ${moves(added)}.`,
     retimed.size && `Changed the timing of the style\'s own ${moves(retimed)}.`,
-    'Chose which of the style\'s expressions each state and mood uses. The idle face looks the same as DiceBear\'s.',
+    initial && 'Made the letter the first one of the name.',
+    `Chose which of the style's expressions each state and mood uses. ${initial ? 'Apart from the letter, the' : 'The'} idle face looks the same as DiceBear's.`,
   ].filter(Boolean).join(' ');
 }
 
 /** The origin of a DiceBear package. The style's own credits name an earlier artist, or DiceBear itself. */
-export function dicebearOrigin(upstream, remix, page, expressions) {
+export function dicebearOrigin(upstream, remix, page, expressions, initial) {
   const { creator, source, license } = upstream.meta;
   if (license.name !== 'CC0 1.0') throw new Error(`the style's licence is ${license.name}`);
   const dicebear = { by: [{ name: DICEBEAR, url: 'https://www.dicebear.com' }], title: source.name, url: page, ...CC0 };
   const steps = creator.name === DICEBEAR ? [dicebear]
     : [{ by: [{ name: creator.name, url: creator.url }], title: source.name, url: source.url, ...CC0 }, { ...dicebear, changes: null }];
-  return { steps: [...steps, { by: [OURS], ...CC0, changes: remixChanges(upstream, remix, expressions) }] };
+  return { steps: [...steps, { by: [OURS], ...CC0, changes: remixChanges(upstream, remix, expressions, initial) }] };
 }
 
 const blockBuddy = {
