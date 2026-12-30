@@ -2,6 +2,8 @@
 
 The sample avatar packages of the [Avatar Spec](https://avatarspec.org), and the tools that build them. The specification repository mounts this repository at `packages/`, pinned by commit, and serves every package from there.
 
+**Making an avatar?** Read [Make an avatar](https://avatarspec.org/docs/authors/). You don't need this repository for that. **Changing a sample or a tool here?** Read [`AGENTS.md`](AGENTS.md).
+
 ## What is here
 
 - One folder per package, each with its `avatar.json` at the root and a `checks.json` reporting the checks it passed when it was built:
