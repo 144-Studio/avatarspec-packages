@@ -656,6 +656,73 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:clover",
+      "slug": "clover",
+      "manifest": "clover/avatar.json",
+      "integrity": "sha256-6RV7RTDr3/+7MkUm3xveHI2c/OmG8Xyi12cbdfY3GoU=",
+      "name": "Clover",
+      "version": "0.1.0",
+      "summary": "A green pixel teapot with a pink lid and two small feet.",
+      "description": "A teapot drawn on a grid of 24 by 24. Its handle turns into an ear to listen, its lid lifts while steam gathers into a thought, it pours a cup to work, blows its lid into the air when it needs you, cracks and leaks when something goes wrong, and wears a cosy when it's offline. It walks on two short legs and runs with steam behind it.",
+      "tags": [
+        "object",
+        "teapot",
+        "pixel-art",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 109230,
+      "preview": {
+        "base": "clover/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-critters-states",
       "slug": "critters-states",
       "manifest": "critters-states/avatar.json",
@@ -956,6 +1023,74 @@
           "glad": "tile-glad-512.webp",
           "curious": "tile-curious-512.webp",
           "sheepish": "tile-sheepish-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:heft",
+      "slug": "heft",
+      "manifest": "heft/avatar.json",
+      "integrity": "sha256-IkX25uJgsnuEwAQWjF5yycF/6IwgNegIp+DWKQ6bKec=",
+      "name": "Heft",
+      "version": "0.1.0",
+      "summary": "A shiny chrome kettlebell that rocks from side to side to walk.",
+      "description": "A round kettlebell in polished blue chrome, with a handle you can see through. It leans in to sound waves, looks up at a trail of bubbles to think, stacks bricks to work, and slumps when it's offline. Its handle cracks when something goes wrong, and a big exclamation mark means it needs you. It's too heavy to jump, so it rocks along.",
+      "tags": [
+        "object",
+        "kettlebell",
+        "chrome",
+        "3d",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2385136,
+      "preview": {
+        "base": "heft/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
@@ -1976,6 +2111,141 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:purl",
+      "slug": "purl",
+      "manifest": "purl/avatar.json",
+      "integrity": "sha256-LrDeqd8AFTqFKiBNOX4SThek6MhPSC21JpRNCZopL9k=",
+      "name": "Purl",
+      "version": "0.1.0",
+      "summary": "A knitted cactus in a plum pot that does its own knitting.",
+      "description": "A cactus made of yarn, every stitch of it drawn by code. It cups a hand to listen, scratches its head while it thinks, knits a pink scarf to work, and hops with both arms up when it needs you. When something goes wrong it's knocked over, pot and all, and when it's offline it wilts and goes gray. It rocks along on the edge of its pot, and hops when it's in a hurry.",
+      "tags": [
+        "plant",
+        "cactus",
+        "knitted",
+        "soft",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 3733365,
+      "preview": {
+        "base": "purl/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:quince",
+      "slug": "quince",
+      "manifest": "quince/avatar.json",
+      "integrity": "sha256-uAsHmI0MSf26P6VmAPXUzqnbmfuddqF5k8F5RQ9qb5c=",
+      "name": "Quince",
+      "version": "0.1.0",
+      "summary": "A small purple fruit bat in a golden ruff, who delivers parcels.",
+      "description": "A fruit bat in pixel art. It cups a wing behind one huge ear to listen, flies a parcel somewhere to work, raises a wing with a question when it needs you, flops onto its belly when something goes wrong, and hangs asleep from its perch when it's offline. It hops along on foot, and flies when it's in a hurry.",
+      "tags": [
+        "animal",
+        "bat",
+        "pixel-art",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 373856,
+      "preview": {
+        "base": "quince/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-shape-face-states",
       "slug": "shape-face-states",
       "manifest": "shape-face-states/avatar.json",
@@ -2130,6 +2400,70 @@
           "sheepish": "sheepish-512.webp",
           "greet": "greet-512.webp",
           "celebrate": "celebrate-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:thatch",
+      "slug": "thatch",
+      "manifest": "thatch/avatar.json",
+      "integrity": "sha256-XpznvGhlnDBflrH2L3W04QwzOc+8y4PErpQnQZrLlu4=",
+      "name": "Thatch",
+      "version": "0.1.0",
+      "summary": "A shaggy green hill creature with horns, floppy ears and a fringe.",
+      "description": "A horned hill creature made of flat shapes, drawn from the shoulders up. It pricks an ear to listen, rolls its eyes up to think, puts its head down to work, and its fringe stands on end when it needs you. When something goes wrong it tips over and its ears droop. Offline, it goes gray and falls asleep.",
+      "tags": [
+        "animal",
+        "creature",
+        "horns",
+        "flat"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2256633,
+      "preview": {
+        "base": "thatch/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
