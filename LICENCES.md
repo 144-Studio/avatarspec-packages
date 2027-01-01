@@ -43,7 +43,12 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | Package | Made by | Licence |
 |---|---|---|
 | [`minimal-l0/`](minimal-l0/) | Avatar Spec contributors, drawn by hand in [`tools/convert/inputs/minimal-l0/make.mjs`](tools/convert/inputs/minimal-l0/make.mjs) | `CC0 1.0` |
+| [`clover/`](clover/) | Clover; provenance in [`clover/LICENCES.md`](clover/LICENCES.md) | `CC0 1.0` |
+| [`heft/`](heft/) | Heft; provenance in [`heft/LICENCES.md`](heft/LICENCES.md) | `CC0 1.0` |
 | [`polybot-l3/`](polybot-l3/) | Polybot; provenance in [`polybot-l3/LICENCES.md`](polybot-l3/LICENCES.md) | `CC0 1.0` |
+| [`purl/`](purl/) | Purl; provenance in [`purl/LICENCES.md`](purl/LICENCES.md) | `CC0 1.0` |
+| [`quince/`](quince/) | Quince; provenance in [`quince/LICENCES.md`](quince/LICENCES.md) | `CC0 1.0` |
+| [`thatch/`](thatch/) | Thatch; provenance in [`thatch/LICENCES.md`](thatch/LICENCES.md) | `CC0 1.0` |
 | [`toon-adventurer/`](toon-adventurer/) | Toon Adventurer; provenance in [`toon-adventurer/LICENCES.md`](toon-adventurer/LICENCES.md) | `CC0 1.0` |
 | [`understudy/`](understudy/) | Understudy; provenance in [`understudy/LICENCES.md`](understudy/LICENCES.md) | `CC0 1.0` |
 | [`blockbuddies/`](blockbuddies/) | Gritty Sphinx, Heavy Kakapo, Trench Trawler; provenance in [`tools/convert/inputs/blockbuddies/LICENCES.md`](tools/convert/inputs/blockbuddies/LICENCES.md) | `CC0 1.0` |
