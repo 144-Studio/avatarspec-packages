@@ -1,0 +1,215 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "avatarSpec": "0.1",
+  "kind": "instance",
+  "id": "urn:avatarspec:example:dollop",
+  "name": "Dollop",
+  "version": "0.1.0",
+  "summary": "A glossy teal blob with two lobes on top, moved by springs. It hops.",
+  "description": "One soft teal shape with a wet shine and two pale eyes. Each state melts an extra part onto it: an ear to listen, a bump that roams its head to think, two hands to work and a waving arm when it needs you. It stretches and sends out rings to speak, caves in and tips over on an error, and melts into a pale mound when offline. It hops left and right.",
+  "tags": [
+    "blob",
+    "gloss",
+    "springs",
+    "soft",
+    "walks"
+  ],
+  "levels": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "display": {
+    "minPx": 32,
+    "below": "badge"
+  },
+  "assets": {
+    "L0": {
+      "formats": [
+        "image/svg+xml",
+        "image/png"
+      ],
+      "files": {
+        "idle": "l0/idle.svg",
+        "listening": "l0/listening.svg",
+        "thinking": "l0/thinking.svg",
+        "working": "l0/working.svg",
+        "speaking": "l0/speaking.svg",
+        "needs-you": "l0/needs-you.svg",
+        "error": "l0/error.svg",
+        "offline": "l0/offline.svg"
+      },
+      "sizes": {
+        "image/png": [
+          64,
+          128,
+          512
+        ]
+      },
+      "purpose": [
+        "any"
+      ]
+    },
+    "L1": {
+      "formats": [
+        "image/webp"
+      ],
+      "loop": {
+        "seconds": 4.8,
+        "frame0": "rest"
+      },
+      "files": {
+        "idle": "l1/idle.webp",
+        "listening": "l1/listening.webp",
+        "thinking": "l1/thinking.webp",
+        "working": "l1/working.webp",
+        "speaking": "l1/speaking.webp",
+        "needs-you": "l1/needs-you.webp",
+        "error": "l1/error.webp",
+        "offline": "l1/offline.webp"
+      }
+    }
+  },
+  "body": {
+    "directions": 2,
+    "order": [
+      "e"
+    ],
+    "mirror": "horizontal",
+    "atlas": {
+      "image": "body/sheet.png",
+      "data": "body/sheet.json",
+      "format": "texturepacker"
+    },
+    "clips": {
+      "locomotion.idle": [
+        "idle"
+      ],
+      "locomotion.walk": [
+        "walk"
+      ],
+      "locomotion.run": [
+        "run"
+      ],
+      "idle": [
+        "idle"
+      ],
+      "listening": [
+        "listening"
+      ],
+      "thinking": [
+        "thinking"
+      ],
+      "working": [
+        "working"
+      ],
+      "speaking": [
+        "speaking"
+      ],
+      "needs-you": [
+        "needs-you"
+      ],
+      "error": [
+        "error"
+      ],
+      "offline": [
+        "offline"
+      ]
+    },
+    "fps": 10
+  },
+  "motion": {
+    "reducedMotion": "frame0",
+    "maxFps": 13
+  },
+  "license": {
+    "art": "CC0-1.0",
+    "code": "Apache-2.0",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  "integrity": {
+    "LICENCES.md": "sha256-R+azD1obBn2QiOqHVnpw4+R1Bri9ZD1EMUHKL/O0Sqw=",
+    "README.md": "sha256-8btr8JTF7Jdv6RT9hWy8pnIYTNTQirRXcph+6a9+DkM=",
+    "body/sheet.json": "sha256-JnA9E18pHDGiCnRMc+KMbdI2BxppmH1U1tbi0MuqPvA=",
+    "body/sheet.png": "sha256-bmPgXRcSX51Q8AZdi8A68FmnLE5Yqco4JnpuNRvnSzc=",
+    "l0/error-128.png": "sha256-wOFMUYYfcG00L5Cko8R5bGy+UUae7QUgrGAHVAOrOks=",
+    "l0/error-512.png": "sha256-PLPV3KM0llSxpgZlipIaWm9fKbj7aVaC6W9PblyTYuM=",
+    "l0/error-64.png": "sha256-yeYrlU0OGH1eRNLrWn5EQC4gJ5L9kNgCANAraXKok7E=",
+    "l0/error.png": "sha256-Scl504h5pNT396br6ZAw/ZyXeKJVqrIpS0VwdLVoX0M=",
+    "l0/error.svg": "sha256-E72Qt16rDl2dnzFWG2eGmtmJhzZY5BEAyeRLQ+jLxm8=",
+    "l0/idle-128.png": "sha256-G3DOp2Ty1RCBe+zEXCKUUvxc152MpWAnUYi7XcFtkwY=",
+    "l0/idle-512.png": "sha256-ZL/hmhmAXRcxB0y7t1L3JXgtVlC9I443CDqO7ftnBdU=",
+    "l0/idle-64.png": "sha256-b+lFr1DuvRsv+MhVyluU6+FPrg+rIqsfJcts4r1SeiE=",
+    "l0/idle.png": "sha256-8M2CuJXJ/XOGN+5vWT6GPywWYGRbCLByQl1HQKjsN8w=",
+    "l0/idle.svg": "sha256-KDtfol5rtL/XUpqlOnNn7HTRhtmIJY0WaEusYKl70DU=",
+    "l0/listening-128.png": "sha256-/ttd0C2/niwcl9t97kraCIUdYGSvLkX2DCxPDYLpfxo=",
+    "l0/listening-512.png": "sha256-jTaYrItDhHU8/nI69IUtZp19ZWk7wpXy+gl9HPiYNwo=",
+    "l0/listening-64.png": "sha256-11vK1h6oT0Fx5nJQ5VI/aTMW4S9+DksdjcyjwgMXvvI=",
+    "l0/listening.png": "sha256-Lj3lbpCRN3tciPCjeqftiILx6ykUov9+PvSMBJWlFYY=",
+    "l0/listening.svg": "sha256-XRx1FWN01rvnofSji3OdkrtXyqZY2QDx6orrfg9rRFk=",
+    "l0/needs-you-128.png": "sha256-jyLdtiW5WZz/CCbZ+STw4/1PxzCR53i7nzxOzSKMeuY=",
+    "l0/needs-you-512.png": "sha256-VSMwYg1IATTfnUvzGnwsZDW9eLFZ5wDoGou4+LhMnNE=",
+    "l0/needs-you-64.png": "sha256-P1NJSQtvjNE3pN4z4heXwx1TzUjtdeRHWWbfNEtjkmg=",
+    "l0/needs-you.png": "sha256-0UWOyv9a7Htx8ap2G1SaAN4HwDi6QB0ROsMvgX8mYBE=",
+    "l0/needs-you.svg": "sha256-DszM640WmAzPIe+JDZYQc8wOdNCO0oDtq0wS2VkMSl8=",
+    "l0/offline-128.png": "sha256-WuszdpYfLsyhUoS3q6+HodJa3kIielDc0abgrQMaMCQ=",
+    "l0/offline-512.png": "sha256-qpC5LzsbAv9lzKxN1Mg/SHmgw5z43j17opU4lVIpp8U=",
+    "l0/offline-64.png": "sha256-Null9fWSXIyhmshVb8OTNcXDPZgMqxpqoogo13qGS30=",
+    "l0/offline.png": "sha256-/Oi+HCOVJSgFzLTH18RmTk3BAzVh/FdtKmcSNq/lO7I=",
+    "l0/offline.svg": "sha256-epT9qF+yAGgBMvVRUQ6fbFZyCVtk7yoC67ojvnekg9o=",
+    "l0/speaking-128.png": "sha256-KGUT1IXRQ7AUVdif2uG7z2Z/CBz5KEN2qc8isNuI1P4=",
+    "l0/speaking-512.png": "sha256-DcmuUdfeZZcqnAyX56BCoJ9rUC9V7nqOuSnaxWB3Mto=",
+    "l0/speaking-64.png": "sha256-DVUEW815iy3r+fmnDdUV6n6TURl6sfpDo+qlwTcPHB4=",
+    "l0/speaking.png": "sha256-Ox9HSiULAAuUnuZIEBGz3Yd9XUsPYphY6R29ypCC+mM=",
+    "l0/speaking.svg": "sha256-2rwn/41r2mm8Ao/PTIMCnEgpZznXIW5VdqS+MFWSxPI=",
+    "l0/thinking-128.png": "sha256-KlZtGyX6YDjlJbVEoFhg15x7lxzPlDENXbL/A/JQ1e8=",
+    "l0/thinking-512.png": "sha256-te1+MJMwLmTRpdMaKU5ZuHefX+juZZlum/br7xxo/O4=",
+    "l0/thinking-64.png": "sha256-XSvLvPlCvTmocvY76RL9i51GqJFumqbjuctHJdHnf4w=",
+    "l0/thinking.png": "sha256-0Glh5r1FIwPDU96HRHEd16Ghrf3NRZba0jGADbiFaCk=",
+    "l0/thinking.svg": "sha256-G11mJM3LQ8N2K/KQHE5y5j6ohQqxDELjJFcxF20KPTs=",
+    "l0/working-128.png": "sha256-p1IewTDustCP9+wrUIPHLuGMdcko/Qhwvm9UOCK7l8Q=",
+    "l0/working-512.png": "sha256-TgZDwppQmElLIM9pMAKIq047k2JF7Sdn7muBX1yh2Nw=",
+    "l0/working-64.png": "sha256-e8Lv521k4GhqZtc8+C+qCuocUG2RDhrEIt5EfUDnNkg=",
+    "l0/working.png": "sha256-saa4SnWI3wNE5nKoJIHXEi2Ba4I2XQHzNhxZQzZaPkM=",
+    "l0/working.svg": "sha256-pK5AcgPbes9S29p2//XLQYZVB3fIlZC6tIdCh1WnV+w=",
+    "l1/error.webp": "sha256-IAGaD4CNsjKm6l+mFNnXN5cKp6m1ASOwvtk9EzBsWrY=",
+    "l1/idle.webp": "sha256-BW8t+pZ/9khhwBnFapvTTbjEBjX4XKrpZgUBchNK+MY=",
+    "l1/listening.webp": "sha256-ADgsOzyYDaQ9SwTgvwnsNoZl/b4qSfAXj78GbdDkq24=",
+    "l1/needs-you.webp": "sha256-6oKk+uLOMDG9ghQXn7NCtw6j89SlA66VxpG5stFPXyw=",
+    "l1/offline.webp": "sha256-Z6Y/TQc0EOubYRw3B9TEsdXqqiCvW2vTivt2WGK+diw=",
+    "l1/speaking.webp": "sha256-pG3bAqsuP3VVLgENPYfyP3SsyKVyLGMdr4EXP0jeVME=",
+    "l1/thinking.webp": "sha256-JE18beLXk3SG5hUMj+XsGYF6QipY1Yz6IR2NgGI3i8k=",
+    "l1/working.webp": "sha256-TWn4twsywlhpUT/5yqmZ2GQH9wP7CTQ4C7s/OnDd6fs="
+  }
+}

@@ -1,6 +1,6 @@
 # Sample packages
 
-Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), two L3 robots whose clips and images come from [`tools/vrm/`](tools/vrm/), and fifteen characters drawn for Avatar Spec. Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
+Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), two L3 robots whose clips and images come from [`tools/vrm/`](tools/vrm/), and nineteen characters drawn for Avatar Spec. Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
 
 | Package | Kind | Levels | Sizes | What it shows |
 |---|---|---|---|---|
@@ -49,6 +49,10 @@ Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a
 | [`tuft/`](tuft/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A furry green acorn that bounces along. |
 | [`glim/`](glim/) | instance | L0, L1 | 24 px and up (`display.minPx`) | A dark glass ball whose light takes a different shape in every state. |
 | [`cubby/`](cubby/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A robot made of boxes, with a screen for a face and a tail that swings. |
+| [`postie/`](postie/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A tortoise with a yellow scarf and a skateboard. |
+| [`neep/`](neep/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A turnip with leaves for hair. The leaves show how it feels. |
+| [`dollop/`](dollop/) | instance | L0, L1, L2 | 32 px and up (`display.minPx`) | A glossy teal blob with two lobes on top, moved by springs. It hops. |
+| [`muffle/`](muffle/) | instance | L0, L1 | 32 px and up (`display.minPx`) | A furry rose mitten with a thumb, moved by springs. |
 
 Each package folder holds an `avatar.json` and, except `polybot-l3/`, `understudy/` and the characters drawn for Avatar Spec, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
 
@@ -88,7 +92,7 @@ The other styles follow the same pattern; the table above says which read at eve
 
 ## The characters drawn for Avatar Spec
 
-All of them walk except `thatch/` and `glim/`, which have stills and loops only, and `drift/`, which swims. Each one that moves has a `body` block and a sheet laid out like the one in `toon-adventurer/`, with `locomotion.idle`, `locomotion.walk` and `locomotion.run`. The sheet faces right, and a player flips it to face left.
+All of them walk except `thatch/`, `glim/` and `muffle/`, which have stills and loops only, and `drift/`, which swims. Each one that moves has a `body` block and a sheet laid out like the one in `toon-adventurer/`, with `locomotion.idle`, `locomotion.walk` and `locomotion.run`. The sheet faces right, and a player flips it to face left.
 
 Each has a still and a loop for the eight core states. The loops are animated WebP, with no APNG copy. The pictures are finished files: the code that drew them isn't in this repository, so they can't be rebuilt from it.
 

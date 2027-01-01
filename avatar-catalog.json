@@ -1162,6 +1162,74 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:dollop",
+      "slug": "dollop",
+      "manifest": "dollop/avatar.json",
+      "integrity": "sha256-EdVf7cq+Via+J90zGBcUaCdUyo/N4EYliPtNGX2XrXw=",
+      "name": "Dollop",
+      "version": "0.1.0",
+      "summary": "A glossy teal blob with two lobes on top, moved by springs. It hops.",
+      "description": "One soft teal shape with a wet shine and two pale eyes. Each state melts an extra part onto it: an ear to listen, a bump that roams its head to think, two hands to work and a waving arm when it needs you. It stretches and sends out rings to speak, caves in and tips over on an error, and melts into a pale mound when offline. It hops left and right.",
+      "tags": [
+        "blob",
+        "gloss",
+        "springs",
+        "soft",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 32,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2632912,
+      "preview": {
+        "base": "dollop/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:example:drift",
       "slug": "drift",
       "manifest": "drift/avatar.json",
@@ -1976,6 +2044,138 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:muffle",
+      "slug": "muffle",
+      "manifest": "muffle/avatar.json",
+      "integrity": "sha256-gesDkuqd4nViGdILqnaUB6G/fDgKAFeq2Ztbsrm6ewc=",
+      "name": "Muffle",
+      "version": "0.1.0",
+      "summary": "A furry rose mitten with a thumb, moved by springs.",
+      "description": "A mitten-shaped body in rose fur, with two pale eyes and loose hair that trails behind it. Each state melts an extra part onto it: an ear to listen, a bump that roams its head to think, two hands to work and a waving arm when it needs you. It stretches and sends out rings to speak, caves in and tips over on an error, and melts into a grey mound when offline.",
+      "tags": [
+        "blob",
+        "plush",
+        "fur",
+        "springs",
+        "soft"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 32,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 1899886,
+      "preview": {
+        "base": "muffle/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:neep",
+      "slug": "neep",
+      "manifest": "neep/avatar.json",
+      "integrity": "sha256-TOW4UIWOr3HNt2alKfC7AK+O+eWZOg5V1iuUGJ/0H+w=",
+      "name": "Neep",
+      "version": "0.1.0",
+      "summary": "A turnip with leaves for hair. The leaves show how it feels.",
+      "description": "A cream and purple turnip drawn in flat shapes. Its leaves do most of the talking: one cups like a hand to an ear when it listens, they all stand straight up when it needs you, and they hang limp when something goes wrong. When it's offline, it topples over and sleeps. It gets about in hops.",
+      "tags": [
+        "plant",
+        "vegetable",
+        "flat",
+        "hops"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2524363,
+      "preview": {
+        "base": "neep/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:example:nibble",
       "slug": "nibble",
       "manifest": "nibble/avatar.json",
@@ -2576,6 +2776,73 @@
           "sheepish": "sheepish-512.webp",
           "greet": "greet-512.webp",
           "celebrate": "celebrate-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:postie",
+      "slug": "postie",
+      "manifest": "postie/avatar.json",
+      "integrity": "sha256-k7e843BPBL2lW3dZBD9SszcgnvUaTqCHvpv1qrYqLqo=",
+      "name": "Postie",
+      "version": "0.1.0",
+      "summary": "A tortoise with a yellow scarf and a skateboard.",
+      "description": "A tortoise made of bold outlined shapes. It holds up an ear trumpet to listen, rides a skateboard to work, rolls onto its back when something goes wrong, and hides in its shell when it's offline. It walks left and right, and takes the skateboard when it's in a hurry.",
+      "tags": [
+        "animal",
+        "tortoise",
+        "flat",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2318267,
+      "preview": {
+        "base": "postie/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
