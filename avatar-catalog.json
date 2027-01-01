@@ -723,6 +723,73 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:crackle",
+      "slug": "crackle",
+      "manifest": "crackle/avatar.json",
+      "integrity": "sha256-lFKvBe/CaCOrD7NlOsZ9TPOeqkf9Myd3SZtOtMpzsEY=",
+      "name": "Crackle",
+      "version": "0.1.0",
+      "summary": "A small pixel radio with a screen for a face, a bendy aerial and blue boots.",
+      "description": "Pixel art on a grid of 32 by 32. The screen is its face. It raises its aerial to listen, its eyes become turning tape reels when it works, and the screen goes gold when it needs you. The aerial snaps when something goes wrong, and it sits down and goes gray when it's offline. It walks and runs left and right.",
+      "tags": [
+        "radio",
+        "robot",
+        "pixel-art",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 83013,
+      "preview": {
+        "base": "crackle/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-critters-states",
       "slug": "critters-states",
       "manifest": "critters-states/avatar.json",
@@ -956,6 +1023,74 @@
           "sheepish": "sheepish-512.webp",
           "greet": "greet-512.webp",
           "celebrate": "celebrate-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:drift",
+      "slug": "drift",
+      "manifest": "drift/avatar.json",
+      "integrity": "sha256-sUdFj4U6Ff8uIcfPFtaMIvm0cY/Iuf5sGEYMLVTFBDA=",
+      "name": "Drift",
+      "version": "0.1.0",
+      "summary": "A small blue jellyfish that says it with its arms.",
+      "description": "A jellyfish made of flat shapes, with a face on its bell and seven soft arms. It cups an arm to listen, blows bubbles while it thinks, throws its arms up when it needs you, tips over when something goes wrong, and sinks into a gray puddle when it's offline. It swims left and right, squeezing its bell to push itself along.",
+      "tags": [
+        "animal",
+        "jellyfish",
+        "sea",
+        "flat",
+        "swims"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2713645,
+      "preview": {
+        "base": "drift/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
@@ -1641,6 +1776,73 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:nibble",
+      "slug": "nibble",
+      "manifest": "nibble/avatar.json",
+      "integrity": "sha256-2IcANhAu3Q2W+RLa7rPMyjd//ikD2WPaXHEUMMKGgzs=",
+      "name": "Nibble",
+      "version": "0.1.0",
+      "summary": "A slice of watermelon with a bite out of one corner, seeds for eyes and yellow shoes.",
+      "description": "A flat slice of watermelon with a smile, arms and legs, and toothmarks in one corner. It cups a hand to listen, puts on a hard hat and hammers to work, hops and waves when it needs you, lands upside down when something goes wrong, and sleeps on its flat side when it's offline. It walks and runs left and right.",
+      "tags": [
+        "fruit",
+        "melon",
+        "flat",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 1848809,
+      "preview": {
+        "base": "nibble/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-notionists-states",
       "slug": "notionists-states",
       "manifest": "notionists-states/avatar.json",
@@ -1869,6 +2071,73 @@
           "glad": "glad-512.webp",
           "curious": "curious-512.webp",
           "sheepish": "sheepish-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:perry",
+      "slug": "perry",
+      "manifest": "perry/avatar.json",
+      "integrity": "sha256-GBU40RcVx71aJQt1hrs3GOhXUMjzq+iUi+t57jTUwU8=",
+      "name": "Perry",
+      "version": "0.1.0",
+      "summary": "A pear with a leaf on top, big eyebrows and small orange shoes.",
+      "description": "A flat green pear with an expressive face. It cups a hand to listen, works on a laptop, hops and waves when it needs you, topples over when something goes wrong, and goes gray and sleeps when it's offline. It walks and runs left and right.",
+      "tags": [
+        "fruit",
+        "pear",
+        "flat",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 1915635,
+      "preview": {
+        "base": "perry/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
@@ -2321,6 +2590,73 @@
           "sheepish": "sheepish-512.webp",
           "greet": "greet-512.webp",
           "celebrate": "celebrate-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:skip",
+      "slug": "skip",
+      "manifest": "skip/avatar.json",
+      "integrity": "sha256-HRhyU9Pl3/rblNKH0bc9O7+zv+smBwp/0EoUzUy0Ssw=",
+      "name": "Skip",
+      "version": "0.1.0",
+      "summary": "A round pebble with a purple hoop that turns into whatever it needs.",
+      "description": "A smooth teal pebble with big eyes and a hoop around its middle. The hoop becomes sound waves when it listens or talks, beads when it thinks and a turning cog when it works. It snaps when something goes wrong, and lies on the ground when it's offline. Skip hops left and right, and rolls inside the hoop when it's in a hurry.",
+      "tags": [
+        "stone",
+        "flat",
+        "round",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 1859043,
+      "preview": {
+        "base": "skip/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
