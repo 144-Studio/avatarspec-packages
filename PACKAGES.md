@@ -1,6 +1,6 @@
 # Sample packages
 
-Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), two L3 robots whose clips and images come from [`tools/vrm/`](tools/vrm/), and five characters drawn for Avatar Spec. Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
+Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a minimal instance, built by the converter in [`tools/convert/`](tools/convert/), an L2 sprite built by [`tools/sprite/`](tools/sprite/), two L3 robots whose clips and images come from [`tools/vrm/`](tools/vrm/), and ten characters drawn for Avatar Spec. Each is checked against the specification's conformance rules on every build. Code and manifests are Apache-2.0; the art is CC0 1.0 ([`LICENCES.md`](LICENCES.md)).
 
 | Package | Kind | Levels | Sizes | What it shows |
 |---|---|---|---|---|
@@ -39,6 +39,11 @@ Avatar Spec 0.1 sample packages: every CC0 DiceBear face style with states and a
 | [`purl/`](purl/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A knitted cactus in a plum pot that does its own knitting. |
 | [`heft/`](heft/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A shiny chrome kettlebell that rocks from side to side to walk. |
 | [`thatch/`](thatch/) | instance | L0, L1 | 24 px and up (`display.minPx`) | A shaggy green hill creature with horns, floppy ears and a fringe. |
+| [`perry/`](perry/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A pear with a leaf on top, big eyebrows and small orange shoes. |
+| [`crackle/`](crackle/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A small pixel radio with a screen for a face, a bendy aerial and blue boots. |
+| [`nibble/`](nibble/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A slice of watermelon with a bite out of one corner, seeds for eyes and yellow shoes. |
+| [`skip/`](skip/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A round pebble with a purple hoop that turns into whatever it needs. |
+| [`drift/`](drift/) | instance | L0, L1, L2 | 24 px and up (`display.minPx`) | A small blue jellyfish that says it with its arms. |
 
 Each package folder holds an `avatar.json` and, except `polybot-l3/`, `understudy/` and the characters drawn for Avatar Spec, a `checks.json`, the report of the checks it passed when it was built. [`LICENCES.md`](LICENCES.md) lists every package's art licence with its evidence; `node tools/convert/licences.mjs` regenerates it and fails on any style that is not `CC0 1.0` at the pinned version.
 
@@ -78,7 +83,7 @@ The other styles follow the same pattern; the table above says which read at eve
 
 ## The characters drawn for Avatar Spec
 
-Four of them walk: `quince/`, `clover/`, `purl/` and `heft/`. Each has a `body` block and a sheet laid out like the one in `toon-adventurer/`, with `locomotion.idle`, `locomotion.walk` and `locomotion.run`. The sheet faces right, and a player flips it to face left. `thatch/` has stills and loops only.
+All of them walk except `thatch/`, which has stills and loops only, and `drift/`, which swims. Each one that moves has a `body` block and a sheet laid out like the one in `toon-adventurer/`, with `locomotion.idle`, `locomotion.walk` and `locomotion.run`. The sheet faces right, and a player flips it to face left.
 
 Each has a still and a loop for the eight core states. The loops are animated WebP, with no APNG copy. The pictures are finished files: the code that drew them isn't in this repository, so they can't be rebuilt from it.
 
