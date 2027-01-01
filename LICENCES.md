@@ -43,9 +43,12 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | Package | Made by | Licence |
 |---|---|---|
 | [`minimal-l0/`](minimal-l0/) | Avatar Spec contributors, drawn by hand in [`tools/convert/inputs/minimal-l0/make.mjs`](tools/convert/inputs/minimal-l0/make.mjs) | `CC0 1.0` |
+| [`bap/`](bap/) | Bap; provenance in [`bap/LICENCES.md`](bap/LICENCES.md) | `CC0 1.0` |
 | [`clover/`](clover/) | Clover; provenance in [`clover/LICENCES.md`](clover/LICENCES.md) | `CC0 1.0` |
 | [`crackle/`](crackle/) | Crackle; provenance in [`crackle/LICENCES.md`](crackle/LICENCES.md) | `CC0 1.0` |
+| [`cubby/`](cubby/) | Cubby; provenance in [`cubby/LICENCES.md`](cubby/LICENCES.md) | `CC0 1.0` |
 | [`drift/`](drift/) | Drift; provenance in [`drift/LICENCES.md`](drift/LICENCES.md) | `CC0 1.0` |
+| [`glim/`](glim/) | Glim; provenance in [`glim/LICENCES.md`](glim/LICENCES.md) | `CC0 1.0` |
 | [`heft/`](heft/) | Heft; provenance in [`heft/LICENCES.md`](heft/LICENCES.md) | `CC0 1.0` |
 | [`nibble/`](nibble/) | Nibble; provenance in [`nibble/LICENCES.md`](nibble/LICENCES.md) | `CC0 1.0` |
 | [`perry/`](perry/) | Perry; provenance in [`perry/LICENCES.md`](perry/LICENCES.md) | `CC0 1.0` |
@@ -55,6 +58,8 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | [`skip/`](skip/) | Skip; provenance in [`skip/LICENCES.md`](skip/LICENCES.md) | `CC0 1.0` |
 | [`thatch/`](thatch/) | Thatch; provenance in [`thatch/LICENCES.md`](thatch/LICENCES.md) | `CC0 1.0` |
 | [`toon-adventurer/`](toon-adventurer/) | Toon Adventurer; provenance in [`toon-adventurer/LICENCES.md`](toon-adventurer/LICENCES.md) | `CC0 1.0` |
+| [`tuft/`](tuft/) | Tuft; provenance in [`tuft/LICENCES.md`](tuft/LICENCES.md) | `CC0 1.0` |
+| [`twill/`](twill/) | Twill; provenance in [`twill/LICENCES.md`](twill/LICENCES.md) | `CC0 1.0` |
 | [`understudy/`](understudy/) | Understudy; provenance in [`understudy/LICENCES.md`](understudy/LICENCES.md) | `CC0 1.0` |
 | [`blockbuddies/`](blockbuddies/) | Gritty Sphinx, Heavy Kakapo, Trench Trawler; provenance in [`tools/convert/inputs/blockbuddies/LICENCES.md`](tools/convert/inputs/blockbuddies/LICENCES.md) | `CC0 1.0` |
 

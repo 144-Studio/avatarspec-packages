@@ -1,0 +1,155 @@
+{
+  "$schema": "https://avatarspec.org/schema/0.1/avatar.json",
+  "avatarSpec": "0.1",
+  "kind": "instance",
+  "id": "urn:avatarspec:example:glim",
+  "name": "Glim",
+  "version": "0.1.0",
+  "summary": "A dark glass ball whose light takes a different shape in every state.",
+  "description": "A ball of dark blue glass with sea-green light inside, and no face. The light rests as a low pool when idle, opens into a ring to listen, circles as three sparks to think, runs as slanted stripes to work and stands as three bars to speak. It forms an exclamation mark when it needs you, turns red with a crack through it on an error, and is one dim line when offline.",
+  "tags": [
+    "orb",
+    "glass",
+    "light",
+    "abstract",
+    "faceless"
+  ],
+  "levels": [
+    "L0",
+    "L1"
+  ],
+  "label": {
+    "idle": "{name}",
+    "listening": "{name}, listening",
+    "thinking": "{name}, thinking",
+    "working": "{name}, working",
+    "speaking": "{name}, speaking",
+    "needs-you": "{name}, needs you",
+    "error": "{name}, error",
+    "offline": "{name}, offline"
+  },
+  "display": {
+    "minPx": 24,
+    "below": "badge"
+  },
+  "assets": {
+    "L0": {
+      "formats": [
+        "image/png"
+      ],
+      "files": {
+        "idle": "l0/idle.png",
+        "listening": "l0/listening.png",
+        "thinking": "l0/thinking.png",
+        "working": "l0/working.png",
+        "speaking": "l0/speaking.png",
+        "needs-you": "l0/needs-you.png",
+        "error": "l0/error.png",
+        "offline": "l0/offline.png"
+      },
+      "sizes": {
+        "image/png": [
+          64,
+          128,
+          512
+        ]
+      },
+      "purpose": [
+        "any"
+      ]
+    },
+    "L1": {
+      "formats": [
+        "image/webp"
+      ],
+      "loop": {
+        "seconds": 4.8,
+        "frame0": "rest"
+      },
+      "files": {
+        "idle": "l1/idle.webp",
+        "listening": "l1/listening.webp",
+        "thinking": "l1/thinking.webp",
+        "working": "l1/working.webp",
+        "speaking": "l1/speaking.webp",
+        "needs-you": "l1/needs-you.webp",
+        "error": "l1/error.webp",
+        "offline": "l1/offline.webp"
+      }
+    }
+  },
+  "motion": {
+    "reducedMotion": "frame0",
+    "maxFps": 13
+  },
+  "license": {
+    "art": "CC0-1.0",
+    "code": "Apache-2.0",
+    "permissions": {
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "modification": "allowModificationRedistribution",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": true,
+      "embodiment": "anyone"
+    }
+  },
+  "origin": {
+    "steps": [
+      {
+        "by": [
+          {
+            "name": "Avatar Spec contributors",
+            "url": "https://avatarspec.org"
+          }
+        ],
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  "integrity": {
+    "LICENCES.md": "sha256-R+azD1obBn2QiOqHVnpw4+R1Bri9ZD1EMUHKL/O0Sqw=",
+    "README.md": "sha256-n2WeRvfwxQQ+AJh7rYuUSvwtDY5a0ac1brhFa57hQao=",
+    "l0/error-128.png": "sha256-WeVZTAZ7G5yenvu24WRMH4Ktjv5XmY1Hnlr4Vs67byM=",
+    "l0/error-512.png": "sha256-bVoGBxpg7ZtHTCJJJPpRb+q5wSKZ5T2P+RZRUPvLolk=",
+    "l0/error-64.png": "sha256-21ICluHv3V7taB1VVOJs1YCoOqoyph11BhN4Yp88toA=",
+    "l0/error.png": "sha256-xylqIXVT1Y2VrQPy5cpRFp8Fmxit1/PMXklQ7ELtyGs=",
+    "l0/idle-128.png": "sha256-Y3unwsUl3IxxvGPwNQ6fTc4j0mARAdqRAWUHDKW1jYg=",
+    "l0/idle-512.png": "sha256-WAJX0HqA7SjdY2IzGyqopGZEr1HciIjT3y885U6DsLI=",
+    "l0/idle-64.png": "sha256-IPd3mpmQnZ28OJOEmgtQG/OORD3uQPQVZyevGeYUv9U=",
+    "l0/idle.png": "sha256-jzAEGocq4IqaImxsnjg4dKO+1UliD+nXH9wL/I6jNuQ=",
+    "l0/listening-128.png": "sha256-BOWhwoF0+SXpky/BCUmPLDMMjG7zkJ8mTeD6AUKBW+0=",
+    "l0/listening-512.png": "sha256-kVwm8gtR9xojdS1xMONUgPDB7jlVuhsUrJGCGH6jINU=",
+    "l0/listening-64.png": "sha256-47ZSp/ScXLWO5kodEgfjhcgee1hx4J63ixfLeQBb+Vs=",
+    "l0/listening.png": "sha256-CltIYyj38PrACJdPi/OZfV5R3TLMriCyX5Mjt9EMmbM=",
+    "l0/needs-you-128.png": "sha256-4MwDFT9DKfZadFD5FudR7QAjiqkdNqyOxMaDnpJoFBc=",
+    "l0/needs-you-512.png": "sha256-rU49LYmU+RM3owLVPvD5t9EYzBBO2N8SZfiOgQdT/2M=",
+    "l0/needs-you-64.png": "sha256-0zK6vlMLtZHksE/H+uWKWPI+10HLCdsVz7QNh2vHAmQ=",
+    "l0/needs-you.png": "sha256-DLByiFA5U4L4HLfr9oX1dph+LJONdvU+XZ6GtSlSSY4=",
+    "l0/offline-128.png": "sha256-4U/V9O2E0GF8gdSTpDNyPUYEOcz1OUAeWuLtSOI6QEU=",
+    "l0/offline-512.png": "sha256-6BRXRckkxixzSZXmI27B547tEYj7eAtg90ufk9A4nFs=",
+    "l0/offline-64.png": "sha256-Cp2o9wuiLujcNxcI08RLF0WcS/gsFb1qkpJmChclnj8=",
+    "l0/offline.png": "sha256-McpLxBrxqHkGFWurfOGl1NhNcANy8tvoXZJD21t8P+g=",
+    "l0/speaking-128.png": "sha256-jitkQHWp6JuE1MxoSXjRRmwjHdEuN+551DljL9zrg3I=",
+    "l0/speaking-512.png": "sha256-OwfV4fyW9/3a9NXhlO49LoA+6k7xo6ssq96ZZBDq1SQ=",
+    "l0/speaking-64.png": "sha256-8VXabyIyOguMUuEqSPdKtwiwSn8OkW/jVHHjbejOiIo=",
+    "l0/speaking.png": "sha256-SOo5dmqRpN3ofsRZOgupaxw1CZj9mhIvOg+qRJsq9xg=",
+    "l0/thinking-128.png": "sha256-2QADLUmXzPPWEYj7d+RjfJEkVtw7qqJ5lfDxizA4tAk=",
+    "l0/thinking-512.png": "sha256-XpuOd+qsphUyhQZ1w/PhBTrOsUQbT9cnrHdBvl2zjxc=",
+    "l0/thinking-64.png": "sha256-ijhVwAkU0op6q4vydnZ4rDcNs5itDyIl1VD32CH4Tao=",
+    "l0/thinking.png": "sha256-rM6KzhTPAl8e9ttik2FEwD/uANho4y7tpY9BNuIinaU=",
+    "l0/working-128.png": "sha256-OwnqnydBa6A5ZgLccqbRuWBa5aJF5Z+O1thKiJAF3Fo=",
+    "l0/working-512.png": "sha256-g9D+a0q8+xDJiG/yhSHU/66sytByORMGPB59KzvGoRw=",
+    "l0/working-64.png": "sha256-X6ADien/Y2efztxULkGIDlQsQBl2DgUenjjcBj2L/7E=",
+    "l0/working.png": "sha256-hoD7LGk0iCXH23ja/6tdrzMrmdLm5UI6ZSimNrIQDPg=",
+    "l1/error.webp": "sha256-XNpqaMjIVA+NrixFO/Gk4nKIjnjTZJv7Ryw9GX1NMso=",
+    "l1/idle.webp": "sha256-dvPi0oQeNwOttZrEGzRcM8CBYDbklDUkkCF33qmWB4E=",
+    "l1/listening.webp": "sha256-XI07xtr+lJZcb/XdO0eQZwAHa3qZTkEmHGkHynssOGM=",
+    "l1/needs-you.webp": "sha256-Uxqha3prurfBa9LiRrLgs8TYJRS3tLYzXw1J8hcIXVw=",
+    "l1/offline.webp": "sha256-6vW00FjWI8HbEbTLK783epdVcvH8ZrYZkTqFyG0ksJk=",
+    "l1/speaking.webp": "sha256-xTXZ/USgqZ3cbizFOL6xYp6sGQ9FwBDEvAX63vj8+gE=",
+    "l1/thinking.webp": "sha256-xqSHiUmc+qZ1EPVDEd32l2o6O7uNXIR9yFrBBq4b9hM=",
+    "l1/working.webp": "sha256-w+eXkbuXyLOuyVtQAdb9lzKl7Sn6urUbwXiCiAip3SY="
+  }
+}

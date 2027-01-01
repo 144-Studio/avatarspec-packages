@@ -419,6 +419,74 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:bap",
+      "slug": "bap",
+      "manifest": "bap/avatar.json",
+      "integrity": "sha256-ejTTUtLJLABKLN/8unMxdIwDZ2QEdSnEtDVeKUK2KNc=",
+      "name": "Bap",
+      "version": "0.1.0",
+      "summary": "A soft clay bread roll that hops about.",
+      "description": "A plump loaf modeled in orange clay, with round eyes and a small smile. It leans in to sound waves, looks up at a trail of bubbles to think, stacks bricks to work, and slumps flat when it's offline. A chip breaks off when something goes wrong, and a big exclamation mark means it needs you. It gets about by hopping.",
+      "tags": [
+        "food",
+        "bread",
+        "clay",
+        "3d",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2165587,
+      "preview": {
+        "base": "bap/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-bears-states",
       "slug": "bears-states",
       "manifest": "bears-states/avatar.json",
@@ -869,6 +937,73 @@
       }
     },
     {
+      "id": "urn:avatarspec:example:cubby",
+      "slug": "cubby",
+      "manifest": "cubby/avatar.json",
+      "integrity": "sha256-RaMJNF7kZNo67S/eqf/dNXP0jZQpQCR6AZ3rzErzB5k=",
+      "name": "Cubby",
+      "version": "0.1.0",
+      "summary": "A robot made of boxes, with a screen for a face and a tail that swings.",
+      "description": "A teal and yellow robot built from plain boxes, each side drawn in one flat tone. It cups a hand to its ear to listen, bends over a purple block to work, throws both arms up when it needs you, and sits down with its head on its chest when it's offline. It walks and runs, and its tail and antenna swing along.",
+      "tags": [
+        "robot",
+        "boxes",
+        "flat",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2550506,
+      "preview": {
+        "base": "cubby/",
+        "still": {
+          "idle": "l0/idle.svg",
+          "listening": "l0/listening.svg",
+          "thinking": "l0/thinking.svg",
+          "working": "l0/working.svg",
+          "speaking": "l0/speaking.svg",
+          "needs-you": "l0/needs-you.svg",
+          "error": "l0/error.svg",
+          "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
       "id": "urn:avatarspec:generator:dicebear-cutouts-states",
       "slug": "cutouts-states",
       "manifest": "cutouts-states/avatar.json",
@@ -1081,6 +1216,71 @@
           "needs-you": "l0/needs-you.svg",
           "error": "l0/error.svg",
           "offline": "l0/offline.svg"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:glim",
+      "slug": "glim",
+      "manifest": "glim/avatar.json",
+      "integrity": "sha256-rT8ydC8xu949ASww6JgoWAXpOnqEzCgpROCCbXo5pfM=",
+      "name": "Glim",
+      "version": "0.1.0",
+      "summary": "A dark glass ball whose light takes a different shape in every state.",
+      "description": "A ball of dark blue glass with sea-green light inside, and no face. The light rests as a low pool when idle, opens into a ring to listen, circles as three sparks to think, runs as slanted stripes to work and stands as three bars to speak. It forms an exclamation mark when it needs you, turns red with a crack through it on an error, and is one dim line when offline.",
+      "tags": [
+        "orb",
+        "glass",
+        "light",
+        "abstract",
+        "faceless"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [],
+      "levels": [
+        "L0",
+        "L1"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2141541,
+      "preview": {
+        "base": "glim/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
         },
         "loop": {
           "idle": "l1/idle.webp",
@@ -2946,6 +3146,142 @@
           "glad": "tile-glad-512.webp",
           "curious": "tile-curious-512.webp",
           "sheepish": "tile-sheepish-512.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:tuft",
+      "slug": "tuft",
+      "manifest": "tuft/avatar.json",
+      "integrity": "sha256-3ehGLfL4Zgqsgaj82E+IhYVf307NbWfniiNFBfCFPMY=",
+      "name": "Tuft",
+      "version": "0.1.0",
+      "summary": "A furry green acorn that bounces along.",
+      "description": "An acorn with a thick coat of moss-green fur and glossy eyes. It leans in to sound waves, looks up at a trail of fluffy bubbles to think, stacks fluffy bricks to work, and slumps when it's offline. Its cap tears when something goes wrong, and a furry exclamation mark means it needs you. It gets about by bouncing.",
+      "tags": [
+        "plant",
+        "acorn",
+        "fur",
+        "3d",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2961319,
+      "preview": {
+        "base": "tuft/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
+        }
+      }
+    },
+    {
+      "id": "urn:avatarspec:example:twill",
+      "slug": "twill",
+      "manifest": "twill/avatar.json",
+      "integrity": "sha256-Xn7SaX4sTeTUImmJ8KKnBhr/BuPRZu6PsUwa0phLMfI=",
+      "name": "Twill",
+      "version": "0.1.0",
+      "summary": "A pink glass bobbin that walks from one rim to the other.",
+      "description": "A bobbin of clear pink glass that bends the light inside it. It leans in to sound waves, looks up at a trail of bubbles to think, stacks bricks to work, and slumps when it's offline. A rim chips when something goes wrong, and a big exclamation mark means it needs you. It walks by rocking from one rim to the other.",
+      "tags": [
+        "object",
+        "bobbin",
+        "glass",
+        "3d",
+        "walks"
+      ],
+      "author": "Avatar Spec contributors",
+      "format": "2d",
+      "capabilities": [
+        "walks"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "working",
+        "speaking",
+        "needs-you",
+        "error",
+        "offline"
+      ],
+      "moods": [],
+      "events": [],
+      "minPx": 24,
+      "license": {
+        "art": "CC0-1.0",
+        "code": "Apache-2.0"
+      },
+      "bytes": 2946932,
+      "preview": {
+        "base": "twill/",
+        "still": {
+          "idle": "l0/idle-512.png",
+          "listening": "l0/listening-512.png",
+          "thinking": "l0/thinking-512.png",
+          "working": "l0/working-512.png",
+          "speaking": "l0/speaking-512.png",
+          "needs-you": "l0/needs-you-512.png",
+          "error": "l0/error-512.png",
+          "offline": "l0/offline-512.png"
+        },
+        "loop": {
+          "idle": "l1/idle.webp",
+          "listening": "l1/listening.webp",
+          "thinking": "l1/thinking.webp",
+          "working": "l1/working.webp",
+          "speaking": "l1/speaking.webp",
+          "needs-you": "l1/needs-you.webp",
+          "error": "l1/error.webp",
+          "offline": "l1/offline.webp"
         }
       }
     },
