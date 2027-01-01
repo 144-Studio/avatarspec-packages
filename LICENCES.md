@@ -47,12 +47,16 @@ Licence text: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/
 | [`clover/`](clover/) | Clover; provenance in [`clover/LICENCES.md`](clover/LICENCES.md) | `CC0 1.0` |
 | [`crackle/`](crackle/) | Crackle; provenance in [`crackle/LICENCES.md`](crackle/LICENCES.md) | `CC0 1.0` |
 | [`cubby/`](cubby/) | Cubby; provenance in [`cubby/LICENCES.md`](cubby/LICENCES.md) | `CC0 1.0` |
+| [`dollop/`](dollop/) | Dollop; provenance in [`dollop/LICENCES.md`](dollop/LICENCES.md) | `CC0 1.0` |
 | [`drift/`](drift/) | Drift; provenance in [`drift/LICENCES.md`](drift/LICENCES.md) | `CC0 1.0` |
 | [`glim/`](glim/) | Glim; provenance in [`glim/LICENCES.md`](glim/LICENCES.md) | `CC0 1.0` |
 | [`heft/`](heft/) | Heft; provenance in [`heft/LICENCES.md`](heft/LICENCES.md) | `CC0 1.0` |
+| [`muffle/`](muffle/) | Muffle; provenance in [`muffle/LICENCES.md`](muffle/LICENCES.md) | `CC0 1.0` |
+| [`neep/`](neep/) | Neep; provenance in [`neep/LICENCES.md`](neep/LICENCES.md) | `CC0 1.0` |
 | [`nibble/`](nibble/) | Nibble; provenance in [`nibble/LICENCES.md`](nibble/LICENCES.md) | `CC0 1.0` |
 | [`perry/`](perry/) | Perry; provenance in [`perry/LICENCES.md`](perry/LICENCES.md) | `CC0 1.0` |
 | [`polybot-l3/`](polybot-l3/) | Polybot; provenance in [`polybot-l3/LICENCES.md`](polybot-l3/LICENCES.md) | `CC0 1.0` |
+| [`postie/`](postie/) | Postie; provenance in [`postie/LICENCES.md`](postie/LICENCES.md) | `CC0 1.0` |
 | [`purl/`](purl/) | Purl; provenance in [`purl/LICENCES.md`](purl/LICENCES.md) | `CC0 1.0` |
 | [`quince/`](quince/) | Quince; provenance in [`quince/LICENCES.md`](quince/LICENCES.md) | `CC0 1.0` |
 | [`skip/`](skip/) | Skip; provenance in [`skip/LICENCES.md`](skip/LICENCES.md) | `CC0 1.0` |
